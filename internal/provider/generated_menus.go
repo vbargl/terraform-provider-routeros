@@ -5,7 +5,44 @@ package provider
 const generatedSchemaVersion = "7.25.2"
 
 var generatedMenus = []generatedMenu{
-	{name: "interface_bridge", menu: "/interface/bridge", pattern: listPattern, dynamic: true, fields: []generatedField{
+	{name: "dhcp_lease", menu: "/ip/dhcp-server/lease", pattern: listPattern, dynamic: true, strict: true, description: "Manage a static DHCP reservation for a MAC address. Dynamic entries cannot be adopted.", checks: []string(nil), fields: []generatedField{
+		{attr: "address", field: "address", kind: textField, description: "Assigns an individual address to the client", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "mac_address", field: "mac-address", kind: textField, description: "MAC address", mode: requiredField, defaultValue: "", empty: "", normalizer: "mac", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "server", field: "server", kind: textField, description: "Server name which serves this client", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "dhcp_network", menu: "/ip/dhcp-server/network", pattern: listPattern, dynamic: true, strict: true, description: "Manage DHCP options for an IPv4 network. Supply multiple DNS server addresses as a comma-separated string.", checks: []string(nil), fields: []generatedField{
+		{attr: "address", field: "address", kind: textField, description: "Network address", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "gateway", field: "gateway", kind: textField, description: "Default gateway", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "dns_server", field: "dns-server", kind: textField, description: "DNS server address", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "domain", field: "domain", kind: textField, description: "Domain name", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+	}},
+	{name: "dhcp_server", menu: "/ip/dhcp-server", pattern: listPattern, dynamic: true, strict: true, description: "Manage a DHCP server on an existing interface with an existing pool.", checks: []string(nil), fields: []generatedField{
+		{attr: "name", field: "name", kind: textField, description: "Name of DHCP server", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "interface", field: "interface", kind: textField, description: "Interface", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "address_pool", field: "address-pool", kind: textField, description: "IP address pool", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "lease_time", field: "lease-time", kind: textField, description: "Lease time", mode: requiredField, defaultValue: "", empty: "", normalizer: "duration", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "firewall_rule", menu: "/ip/firewall/filter", pattern: orderedListPattern, dynamic: true, strict: true, description: "Manage an IPv4 filter rule with explicit source and destination prefixes and an accept, drop or reject action. Use TCP or UDP to match a source or destination port. connection_state takes a comma-separated list of established, related, new, invalid and untracked; connection_nat_state takes srcnat, dstnat or both. Prefix either with ! to negate it. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.", checks: []string{"ports-need-protocol"}, fields: []generatedField{
+		{attr: "chain", field: "chain", kind: textField, description: "The name of the chain through which packets are traversing", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"accept", "drop", "reject"}, validate: []string(nil), present: false},
+		{attr: "src_address", field: "src-address", kind: textField, description: "Source address with mask", mode: requiredField, defaultValue: "", empty: "0.0.0.0/0", normalizer: "prefix", values: []string(nil), validate: []string{"ipv4-prefix"}, present: false},
+		{attr: "dst_address", field: "dst-address", kind: textField, description: "Destination address with mask", mode: requiredField, defaultValue: "", empty: "0.0.0.0/0", normalizer: "prefix", values: []string(nil), validate: []string{"ipv4-prefix"}, present: false},
+		{attr: "protocol", field: "protocol", kind: textField, description: "Protocol name or number", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "src_port", field: "src-port", kind: textField, description: "Source-port number", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "dst_port", field: "dst-port", kind: textField, description: "Destination port number or range", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "in_interface", field: "in-interface", kind: textField, description: "Interface the packet has entered the router through", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "out_interface", field: "out-interface", kind: textField, description: "Interface the packet has leaved the router through", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "connection_state", field: "connection-state", kind: textField, description: "Interprets the connection tracking analysis data for a particular packet", mode: optionalField, defaultValue: "", empty: "", normalizer: "state-set", values: []string{"established", "related", "new", "invalid", "untracked"}, validate: []string(nil), present: false},
+		{attr: "connection_nat_state", field: "connection-nat-state", kind: textField, description: "", mode: optionalField, defaultValue: "", empty: "", normalizer: "state-set", values: []string{"srcnat", "dstnat"}, validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "yes", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "interface_bridge", menu: "/interface/bridge", pattern: listPattern, dynamic: true, strict: false, description: "", checks: []string(nil), fields: []generatedField{
 		{attr: "admin_mac", field: "admin-mac", kind: textField, description: "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"},
 		{attr: "ageing_time", field: "ageing-time", kind: textField, description: "Time the information about host will be kept in the database"},
 		{attr: "arp", field: "arp", kind: textField, description: "Address Resolution Protocol"},
@@ -63,7 +100,27 @@ var generatedMenus = []generatedMenu{
 		{attr: "transmit_hold_count", field: "transmit-hold-count", kind: textField, description: ""},
 		{attr: "vlan_filtering", field: "vlan-filtering", kind: boolField, description: ""},
 	}},
-	{name: "ip_dns", menu: "/ip/dns", pattern: settingsPattern, dynamic: false, fields: []generatedField{
+	{name: "interface_bridge_port", menu: "/interface/bridge/port", pattern: listPattern, dynamic: true, strict: true, description: "Manage a static port of a RouterOS bridge.", checks: []string(nil), fields: []generatedField{
+		{attr: "bridge", field: "bridge", kind: textField, description: "The bridge interface the respective interface is grouped in", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "interface", field: "interface", kind: textField, description: "Name of the interface", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "edge", field: "edge", kind: textField, description: "", mode: optionalField, defaultValue: "auto", empty: "", normalizer: "", values: []string{"auto", "no", "no-discover", "yes", "yes-discover"}, validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "interface_veth", menu: "/interface/veth", pattern: listPattern, dynamic: false, strict: true, description: "Manage a veth interface for a RouterOS container.", checks: []string(nil), fields: []generatedField{
+		{attr: "name", field: "name", kind: textField, description: "Interface name", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "address", field: "address", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "trimmed-list", values: []string(nil), validate: []string{"prefix-list"}, present: false},
+		{attr: "gateway", field: "gateway", kind: textField, description: "", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string{"ipv4"}, present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "ip_address", menu: "/ip/address", pattern: listPattern, dynamic: true, strict: true, description: "Manage a static IPv4 address on an existing interface.", checks: []string(nil), fields: []generatedField{
+		{attr: "address", field: "address", kind: textField, description: "Local IP address", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "interface", field: "interface", kind: textField, description: "Interface name", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "ip_dns", menu: "/ip/dns", pattern: settingsPattern, dynamic: false, strict: false, description: "", checks: []string(nil), fields: []generatedField{
 		{attr: "address_list_extra_time", field: "address-list-extra-time", kind: durationField, description: "time interval"},
 		{attr: "allow_remote_requests", field: "allow-remote-requests", kind: boolField, description: ""},
 		{attr: "cache_max_ttl", field: "cache-max-ttl", kind: durationField, description: "time interval"},
@@ -82,7 +139,7 @@ var generatedMenus = []generatedMenu{
 		{attr: "verify_doh_cert", field: "verify-doh-cert", kind: boolField, description: ""},
 		{attr: "vrf", field: "vrf", kind: textField, description: ""},
 	}},
-	{name: "ip_dns_static", menu: "/ip/dns/static", pattern: listPattern, dynamic: true, fields: []generatedField{
+	{name: "ip_dns_static", menu: "/ip/dns/static", pattern: listPattern, dynamic: true, strict: false, description: "", checks: []string(nil), fields: []generatedField{
 		{attr: "address", field: "address", kind: textField, description: "IP address"},
 		{attr: "address_list", field: "address-list", kind: textField, description: "string value"},
 		{attr: "cname", field: "cname", kind: textField, description: "string value"},
@@ -103,7 +160,7 @@ var generatedMenus = []generatedMenu{
 		{attr: "ttl", field: "ttl", kind: durationField, description: "Time To Live"},
 		{attr: "type", field: "type", kind: textField, description: ""},
 	}},
-	{name: "ip_firewall_filter", menu: "/ip/firewall/filter", pattern: orderedListPattern, dynamic: true, fields: []generatedField{
+	{name: "ip_firewall_filter", menu: "/ip/firewall/filter", pattern: orderedListPattern, dynamic: true, strict: false, description: "", checks: []string(nil), fields: []generatedField{
 		{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule"},
 		{attr: "address_list", field: "address-list", kind: textField, description: "Address list in which marked address put"},
 		{attr: "address_list_timeout", field: "address-list-timeout", kind: textField, description: "Time interval after which address remove from address list"},
@@ -168,7 +225,53 @@ var generatedMenus = []generatedMenu{
 		{attr: "tos", field: "tos", kind: textField, description: "Specifies a match to the value of Type of Service (ToS) field of IP header"},
 		{attr: "ttl", field: "ttl", kind: textField, description: ""},
 	}},
-	{name: "system_identity", menu: "/system/identity", pattern: settingsPattern, dynamic: false, fields: []generatedField{
+	{name: "ip_pool", menu: "/ip/pool", pattern: listPattern, dynamic: false, strict: true, description: "Manage an IPv4 address pool using RouterOS range syntax.", checks: []string(nil), fields: []generatedField{
+		{attr: "name", field: "name", kind: textField, description: "Name of the IP pool", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "ranges", field: "ranges", kind: textField, description: "IP pool's ranges", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+	}},
+	{name: "ip_route", menu: "/ip/route", pattern: listPattern, dynamic: true, strict: true, description: "Manage a static IPv4 route. Reference an existing routing table if using a table other than main.", checks: []string(nil), fields: []generatedField{
+		{attr: "dst_address", field: "dst-address", kind: textField, description: "Destination address", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "gateway", field: "gateway", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "routing_table", field: "routing-table", kind: textField, description: "", mode: optionalField, defaultValue: "main", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "distance", field: "distance", kind: textField, description: "Administrative distance of the route", mode: optionalField, defaultValue: "1", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "nat_rule", menu: "/ip/firewall/nat", pattern: orderedListPattern, dynamic: true, strict: true, description: "Manage VPN-scoped IPv4 NAT with explicit source and destination prefixes narrower than /0 and a single IPv4 translation target. For srcnat use src-nat or netmap and set out_interface to a WireGuard or ZeroTier interface. For dstnat use dst-nat or netmap and set in_interface to a WireGuard or ZeroTier interface. Use protocol tcp or udp to match src_port or dst_port or to translate to_ports. RouterOS 7.25 NAT has no connection_nat_state match; use it on routeros_firewall_rule. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.", checks: []string{"nat-scope", "ports-need-protocol"}, fields: []generatedField{
+		{attr: "chain", field: "chain", kind: textField, description: "The name of the chain through which packets are traversing", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"srcnat", "dstnat"}, validate: []string(nil), present: false},
+		{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"src-nat", "dst-nat", "netmap"}, validate: []string(nil), present: false},
+		{attr: "src_address", field: "src-address", kind: textField, description: "Source address with mask", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string{"ipv4-prefix-narrow"}, present: false},
+		{attr: "dst_address", field: "dst-address", kind: textField, description: "Destination address with mask", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string{"ipv4-prefix-narrow"}, present: false},
+		{attr: "to_addresses", field: "to-addresses", kind: textField, description: "Address or address range to replace original address of an IP packet with", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string{"ipv4"}, present: false},
+		{attr: "in_interface", field: "in-interface", kind: textField, description: "Interface the packet has entered the router through", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "out_interface", field: "out-interface", kind: textField, description: "Interface the packet has leaved the router through", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "protocol", field: "protocol", kind: textField, description: "Protocol name or number", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "src_port", field: "src-port", kind: textField, description: "Source-port number", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "dst_port", field: "dst-port", kind: textField, description: "Destination port number or range", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "to_ports", field: "to-ports", kind: textField, description: "Port or port range to replace original port of an IP packet with", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "yes", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+	}},
+	{name: "system_identity", menu: "/system/identity", pattern: settingsPattern, dynamic: false, strict: false, description: "", checks: []string(nil), fields: []generatedField{
 		{attr: "name", field: "name", kind: textField, description: "string value"},
+	}},
+	{name: "wireguard_interface", menu: "/interface/wireguard", pattern: listPattern, dynamic: false, strict: true, description: "Create a WireGuard interface with a device-generated identity. Create a separate interface for each generation and coordinate cutover before destroying the old interface.", checks: []string(nil), fields: []generatedField{
+		{attr: "name", field: "name", kind: textField, description: "Interface name", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "listen_port", field: "listen-port", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "mtu", field: "mtu", kind: textField, description: "Maximum Transmit Unit", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
+		{attr: "public_key", field: "public-key", kind: textField, description: "", mode: computedField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: true},
+	}},
+	{name: "wireguard_peer", menu: "/interface/wireguard/peers", pattern: listPattern, dynamic: true, strict: true, description: "Manage a peer on the named interface with a public identity and explicit allowed addresses. Allowed addresses may overlap across separate interfaces.", checks: []string(nil), fields: []generatedField{
+		{attr: "interface", field: "interface", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "public_key", field: "public-key", kind: textField, description: "string value", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "allowed_address", field: "allowed-address", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix-set", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "endpoint_address", field: "endpoint-address", kind: textField, description: "", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "endpoint_port", field: "endpoint-port", kind: textField, description: "", mode: optionalField, defaultValue: "0", empty: "0", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "persistent_keepalive", field: "persistent-keepalive", kind: textField, description: "0s..18h12m15s (time interval)", mode: optionalField, defaultValue: "0s", empty: "0s", normalizer: "duration", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false},
+		{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false},
 	}},
 }

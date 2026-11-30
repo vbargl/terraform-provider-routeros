@@ -4,6 +4,195 @@
     {"menu": "/ip/dns", "pattern": "settings"},
     {"menu": "/ip/dns/static", "pattern": "list"},
     {"menu": "/ip/firewall/filter", "pattern": "ordered-list"},
-    {"menu": "/system/identity", "pattern": "settings"}
+    {"menu": "/system/identity", "pattern": "settings"},
+    {
+      "menu": "/ip/dhcp-server/lease",
+      "pattern": "list",
+      "name": "dhcp_lease",
+      "description": "Manage a static DHCP reservation for a MAC address. Dynamic entries cannot be adopted.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "address", "required": true},
+        {"name": "mac-address", "required": true, "normalize": "mac"},
+        {"name": "server", "required": true},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/dhcp-server/network",
+      "pattern": "list",
+      "name": "dhcp_network",
+      "description": "Manage DHCP options for an IPv4 network. Supply multiple DNS server addresses as a comma-separated string.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "address", "required": true, "normalize": "prefix"},
+        {"name": "gateway", "required": true},
+        {"name": "dns-server"},
+        {"name": "domain"},
+        {"name": "comment"}
+      ]
+    },
+    {
+      "menu": "/ip/dhcp-server",
+      "pattern": "list",
+      "name": "dhcp_server",
+      "description": "Manage a DHCP server on an existing interface with an existing pool.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "interface", "required": true},
+        {"name": "address-pool", "required": true},
+        {"name": "lease-time", "required": true, "normalize": "duration"},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/firewall/filter",
+      "pattern": "ordered-list",
+      "name": "firewall_rule",
+      "description": "Manage an IPv4 filter rule with explicit source and destination prefixes and an accept, drop or reject action. Use TCP or UDP to match a source or destination port. connection_state takes a comma-separated list of established, related, new, invalid and untracked; connection_nat_state takes srcnat, dstnat or both. Prefix either with ! to negate it. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.",
+      "manual_docs": true,
+      "checks": ["ports-need-protocol"],
+      "fields": [
+        {"name": "chain", "required": true},
+        {"name": "action", "required": true, "values": ["accept", "drop", "reject"]},
+        {"name": "src-address", "required": true, "normalize": "prefix", "empty": "0.0.0.0/0", "validate": ["ipv4-prefix"]},
+        {"name": "dst-address", "required": true, "normalize": "prefix", "empty": "0.0.0.0/0", "validate": ["ipv4-prefix"]},
+        {"name": "protocol"},
+        {"name": "src-port"},
+        {"name": "dst-port"},
+        {"name": "in-interface"},
+        {"name": "out-interface"},
+        {"name": "connection-state", "normalize": "state-set", "values": ["established", "related", "new", "invalid", "untracked"]},
+        {"name": "connection-nat-state", "normalize": "state-set", "values": ["srcnat", "dstnat"]},
+        {"name": "comment"},
+        {"name": "disabled", "default": "yes", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/interface/bridge/port",
+      "pattern": "list",
+      "name": "interface_bridge_port",
+      "description": "Manage a static port of a RouterOS bridge.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "bridge", "required": true},
+        {"name": "interface", "required": true},
+        {"name": "edge", "default": "auto", "values": ["auto", "no", "no-discover", "yes", "yes-discover"]},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/interface/veth",
+      "pattern": "list",
+      "name": "interface_veth",
+      "description": "Manage a veth interface for a RouterOS container.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "address", "required": true, "normalize": "trimmed-list", "validate": ["prefix-list"]},
+        {"name": "gateway", "validate": ["ipv4"]},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/address",
+      "pattern": "list",
+      "name": "ip_address",
+      "description": "Manage a static IPv4 address on an existing interface.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "address", "required": true},
+        {"name": "interface", "required": true},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/pool",
+      "pattern": "list",
+      "name": "ip_pool",
+      "description": "Manage an IPv4 address pool using RouterOS range syntax.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "ranges", "required": true},
+        {"name": "comment"}
+      ]
+    },
+    {
+      "menu": "/ip/route",
+      "pattern": "list",
+      "name": "ip_route",
+      "description": "Manage a static IPv4 route. Reference an existing routing table if using a table other than main.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "dst-address", "required": true, "normalize": "prefix"},
+        {"name": "gateway", "required": true},
+        {"name": "routing-table", "default": "main"},
+        {"name": "distance", "default": "1"},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/firewall/nat",
+      "pattern": "ordered-list",
+      "name": "nat_rule",
+      "description": "Manage VPN-scoped IPv4 NAT with explicit source and destination prefixes narrower than /0 and a single IPv4 translation target. For srcnat use src-nat or netmap and set out_interface to a WireGuard or ZeroTier interface. For dstnat use dst-nat or netmap and set in_interface to a WireGuard or ZeroTier interface. Use protocol tcp or udp to match src_port or dst_port or to translate to_ports. RouterOS 7.25 NAT has no connection_nat_state match; use it on routeros_firewall_rule. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.",
+      "manual_docs": true,
+      "checks": ["nat-scope", "ports-need-protocol"],
+      "fields": [
+        {"name": "chain", "required": true, "values": ["srcnat", "dstnat"]},
+        {"name": "action", "required": true, "values": ["src-nat", "dst-nat", "netmap"]},
+        {"name": "src-address", "required": true, "normalize": "prefix", "validate": ["ipv4-prefix-narrow"]},
+        {"name": "dst-address", "required": true, "normalize": "prefix", "validate": ["ipv4-prefix-narrow"]},
+        {"name": "to-addresses", "required": true, "validate": ["ipv4"]},
+        {"name": "in-interface"},
+        {"name": "out-interface"},
+        {"name": "protocol"},
+        {"name": "src-port"},
+        {"name": "dst-port"},
+        {"name": "to-ports"},
+        {"name": "comment"},
+        {"name": "disabled", "default": "yes", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/interface/wireguard",
+      "pattern": "list",
+      "name": "wireguard_interface",
+      "description": "Create a WireGuard interface with a device-generated identity. Create a separate interface for each generation and coordinate cutover before destroying the old interface.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "listen-port", "required": true},
+        {"name": "mtu", "required": true},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]},
+        {"name": "public-key", "computed": true, "present": true}
+      ]
+    },
+    {
+      "menu": "/interface/wireguard/peers",
+      "pattern": "list",
+      "name": "wireguard_peer",
+      "description": "Manage a peer on the named interface with a public identity and explicit allowed addresses. Allowed addresses may overlap across separate interfaces.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "interface", "required": true},
+        {"name": "public-key", "required": true},
+        {"name": "allowed-address", "required": true, "normalize": "prefix-set"},
+        {"name": "endpoint-address"},
+        {"name": "endpoint-port", "default": "0", "empty": "0"},
+        {"name": "persistent-keepalive", "default": "0s", "empty": "0s", "normalize": "duration"},
+        {"name": "comment"},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    }
   ]
 }

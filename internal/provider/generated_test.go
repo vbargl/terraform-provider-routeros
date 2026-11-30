@@ -259,3 +259,26 @@ func TestGeneratedOrderedListPlacesAndMoves(t *testing.T) {
 		t.Fatalf("position not recorded after move: %v", anchor)
 	}
 }
+
+func TestGeneratedRulesNameKnownImplementations(t *testing.T) {
+	for _, menu := range generatedMenus {
+		for _, name := range menu.checks {
+			if checks[name] == nil && applyChecks[name] == nil {
+				t.Errorf("%s: unknown check %s", menu.name, name)
+			}
+		}
+		for _, f := range menu.fields {
+			if _, ok := normalizers[f.normalizer]; f.normalizer != "" && !ok {
+				t.Errorf("%s.%s: unknown normalizer %s", menu.name, f.attr, f.normalizer)
+			}
+			for _, name := range f.validate {
+				if validators[name] == nil {
+					t.Errorf("%s.%s: unknown validator %s", menu.name, f.attr, name)
+				}
+			}
+			if f.mode == looseField && menu.strict || f.mode != looseField && !menu.strict {
+				t.Errorf("%s.%s: field mode does not match the resource", menu.name, f.attr)
+			}
+		}
+	}
+}

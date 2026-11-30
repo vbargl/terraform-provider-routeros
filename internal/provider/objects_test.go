@@ -21,20 +21,20 @@ func (f runFunc) run(ctx context.Context, command ...string) ([]map[string]strin
 	return f(ctx, command...)
 }
 
-func testDefinition(t *testing.T, name string) definition {
+func testDefinition(t *testing.T, name string) generatedMenu {
 	t.Helper()
-	for _, object := range objects {
-		if object.name == name {
-			return object
+	for _, menu := range generatedMenus {
+		if menu.name == name {
+			return menu
 		}
 	}
 	t.Fatalf("no resource named %s", name)
-	return definition{}
+	return generatedMenu{}
 }
 
 func TestWireGuardReadRequestsOnlyPublicFields(t *testing.T) {
-	r := managedObject{
-		definition: testDefinition(t, "wireguard_interface"),
+	r := generatedObject{
+		generatedMenu: testDefinition(t, "wireguard_interface"),
 		client: runFunc(func(_ context.Context, command ...string) ([]map[string]string, string, error) {
 			expected := []string{"/interface/wireguard/print", "=.proplist=.id,name,listen-port,mtu,comment,disabled,public-key", "?.id=*A"}
 			if !slices.Equal(command, expected) {
@@ -51,7 +51,7 @@ func TestWireGuardReadRequestsOnlyPublicFields(t *testing.T) {
 
 func TestReadDoesNotConfuseTransportErrorWithDeletion(t *testing.T) {
 	denied := errors.New("permission denied")
-	r := managedObject{definition: testDefinition(t, "wireguard_interface"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
+	r := generatedObject{generatedMenu: testDefinition(t, "wireguard_interface"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
 		return nil, "", denied
 	})}
 	if _, err := r.read(t.Context(), "*A", ""); !errors.Is(err, denied) {
@@ -60,8 +60,8 @@ func TestReadDoesNotConfuseTransportErrorWithDeletion(t *testing.T) {
 }
 
 func TestImportRejectsDynamicLeases(t *testing.T) {
-	r := managedObject{
-		definition: testDefinition(t, "dhcp_lease"),
+	r := generatedObject{
+		generatedMenu: testDefinition(t, "dhcp_lease"),
 		client: runFunc(func(_ context.Context, args ...string) ([]map[string]string, string, error) {
 			if !strings.Contains(args[1], ",dynamic") {
 				t.Fatal("dynamic status omitted from projection")
@@ -75,8 +75,8 @@ func TestImportRejectsDynamicLeases(t *testing.T) {
 }
 
 func TestImportRejectsDynamicBridgePorts(t *testing.T) {
-	r := managedObject{
-		definition: testDefinition(t, "interface_bridge_port"),
+	r := generatedObject{
+		generatedMenu: testDefinition(t, "interface_bridge_port"),
 		client: runFunc(func(_ context.Context, args ...string) ([]map[string]string, string, error) {
 			if args[0] != "/interface/bridge/port/print" || !strings.Contains(args[1], "bridge,interface,edge,comment,disabled,dynamic") {
 				t.Fatalf("unexpected projection %v", args)
@@ -89,7 +89,7 @@ func TestImportRejectsDynamicBridgePorts(t *testing.T) {
 	}
 }
 
-func objectPlan(t *testing.T, r *managedObject, values map[string]types.String) tfsdk.Plan {
+func objectPlan(t *testing.T, r *generatedObject, values map[string]types.String) tfsdk.Plan {
 	t.Helper()
 	var schema resource.SchemaResponse
 	r.Schema(t.Context(), resource.SchemaRequest{}, &schema)
@@ -128,7 +128,7 @@ func TestConcurrentRuleCreatesLeaveUnconfiguredPositionUnmanaged(t *testing.T) {
 	})
 	var wait sync.WaitGroup
 	for range 2 {
-		r := managedObject{definition: testDefinition(t, "firewall_rule"), client: client, menuLock: lock}
+		r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule"), client: client, menuLock: lock}
 		plan := objectPlan(t, &r, map[string]types.String{
 			"chain": types.StringValue("forward"), "action": types.StringValue("drop"),
 			"src-address": types.StringValue("0.0.0.0/0"), "dst-address": types.StringValue("0.0.0.0/0"),
@@ -151,7 +151,7 @@ func TestConcurrentRuleCreatesLeaveUnconfiguredPositionUnmanaged(t *testing.T) {
 	}
 
 	// After the next rule is inserted, refresh still leaves the first position null.
-	r := managedObject{definition: testDefinition(t, "firewall_rule"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
+	r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
 		return rows, "", nil
 	})}
 	plan := objectPlan(t, &r, map[string]types.String{"id": types.StringValue("*A")})
@@ -170,7 +170,7 @@ func TestRuleUpdateClearsOnlyChangedFieldAndMovesBeforeAnchor(t *testing.T) {
 		{".id": "*A", "chain": "forward", "action": "drop", "disabled": "true", "comment": "old"},
 	}
 	var mutations [][]string
-	r := managedObject{definition: testDefinition(t, "firewall_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+	r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
 		switch words[0] {
 		case "/ip/firewall/filter/print":
 			return rows, "", nil
@@ -218,7 +218,7 @@ func TestRouterValuesCompareEquivalentForms(t *testing.T) {
 		{"firewall_rule", "connection-nat-state", "!dstnat,srcnat", "!srcnat,dstnat"},
 		{"wireguard_peer", "allowed-address", "192.0.2.1, 2001:db8::1/128", "2001:db8::1,192.0.2.1/32"},
 	} {
-		r := managedObject{definition: definition{name: test.name}}
+		r := generatedObject{generatedMenu: testDefinition(t, test.name)}
 		if r.normalize(test.field, test.configured) != r.normalize(test.field, test.observed) {
 			t.Errorf("%s %s: %q and %q did not compare equal", test.name, test.field, test.configured, test.observed)
 		}
@@ -232,7 +232,7 @@ func TestMoveBeforeEnablingAnOrderedRule(t *testing.T) {
 			anchor := map[string]string{".id": "*B"}
 			rows := []map[string]string{anchor, own}
 			var calls []string
-			r := managedObject{definition: testDefinition(t, "firewall_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+			r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
 				calls = append(calls, words[0])
 				switch words[0] {
 				case "/ip/firewall/filter/print":
@@ -276,7 +276,7 @@ func TestMoveBeforeEnablingAnOrderedRule(t *testing.T) {
 
 func TestRuleAnchorAllowsOtherRulesBetween(t *testing.T) {
 	rows := []map[string]string{{".id": "*A"}, {".id": "*B"}, {".id": "*C"}}
-	r := managedObject{definition: testDefinition(t, "firewall_rule"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
+	r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule"), client: runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
 		return rows, "", nil
 	})}
 	for _, id := range []string{"*A", "*B"} {
@@ -294,7 +294,7 @@ func TestRuleAnchorAllowsOtherRulesBetween(t *testing.T) {
 
 func TestValidateConfigChecksKnownValues(t *testing.T) {
 	for _, test := range []struct {
-		definition definition
+		definition generatedMenu
 		values     map[string]types.String
 		wantPath   string
 	}{
@@ -303,7 +303,7 @@ func TestValidateConfigChecksKnownValues(t *testing.T) {
 		{testDefinition(t, "firewall_rule"), map[string]types.String{"place-before": types.StringValue("")}, "place_before"},
 	} {
 		t.Run(test.wantPath, func(t *testing.T) {
-			r := managedObject{definition: test.definition}
+			r := generatedObject{generatedMenu: test.definition}
 			plan := objectPlan(t, &r, test.values)
 			var result resource.ValidateConfigResponse
 			r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &result)
@@ -319,9 +319,9 @@ func TestValidateConfigChecksKnownValues(t *testing.T) {
 }
 
 func TestProviderAliasesShareRuleLocksByEndpoint(t *testing.T) {
-	r1 := managedObject{definition: testDefinition(t, "firewall_rule")}
-	r2 := managedObject{definition: testDefinition(t, "firewall_rule")}
-	for _, r := range []*managedObject{&r1, &r2} {
+	r1 := generatedObject{generatedMenu: testDefinition(t, "firewall_rule")}
+	r2 := generatedObject{generatedMenu: testDefinition(t, "firewall_rule")}
+	for _, r := range []*generatedObject{&r1, &r2} {
 		r.Configure(t.Context(), resource.ConfigureRequest{ProviderData: &routerClient{address: "router.example:8729"}}, &resource.ConfigureResponse{})
 	}
 	if r1.menuLock == nil || r1.menuLock != r2.menuLock || r1.menuLock == orderedMenuLock("other.example:8729", r1.menu) {
@@ -330,7 +330,7 @@ func TestProviderAliasesShareRuleLocksByEndpoint(t *testing.T) {
 }
 
 func TestNormalizationPreservesDrift(t *testing.T) {
-	r := managedObject{definition: testDefinition(t, "firewall_rule")}
+	r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule")}
 	for _, values := range [][3]string{
 		{"src-address", "192.0.2.0/24", "192.0.3.0/24"},
 		{"lease-time", "1h", "2h"},
@@ -345,7 +345,7 @@ func TestNormalizationPreservesDrift(t *testing.T) {
 func TestNATRuleMatchesPortsOnZeroTierScope(t *testing.T) {
 	var added []string
 	rule := map[string]string{".id": "*A"}
-	r := managedObject{definition: testDefinition(t, "nat_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+	r := generatedObject{generatedMenu: testDefinition(t, "nat_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
 		switch words[0] {
 		case "/interface/wireguard/print":
 			return nil, "", nil
@@ -395,7 +395,7 @@ func TestRuleMatchValidation(t *testing.T) {
 		{"firewall_rule", map[string]types.String{"connection-state": types.StringValue("established,closed")}, "connection_state"},
 	} {
 		t.Run(test.definition+"/"+test.wantPath, func(t *testing.T) {
-			r := managedObject{definition: testDefinition(t, test.definition)}
+			r := generatedObject{generatedMenu: testDefinition(t, test.definition)}
 			plan := objectPlan(t, &r, test.values)
 			var result resource.ValidateConfigResponse
 			r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &result)
@@ -407,7 +407,7 @@ func TestRuleMatchValidation(t *testing.T) {
 			}
 		})
 	}
-	r := managedObject{definition: testDefinition(t, "firewall_rule")}
+	r := generatedObject{generatedMenu: testDefinition(t, "firewall_rule")}
 	plan := objectPlan(t, &r, map[string]types.String{"connection-nat-state": types.StringValue("!dstnat"), "connection-state": types.StringValue("established,related")})
 	var result resource.ValidateConfigResponse
 	r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &result)
