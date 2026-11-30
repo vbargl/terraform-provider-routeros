@@ -18,11 +18,14 @@ type Schema struct {
 }
 
 type Menu struct {
-	Path      string  `json:"path"`
-	Singleton bool    `json:"singleton,omitempty"`
-	Ordered   bool    `json:"ordered,omitempty"`
-	Dynamic   bool    `json:"dynamic,omitempty"`
-	Fields    []Field `json:"fields"`
+	Path      string `json:"path"`
+	Singleton bool   `json:"singleton,omitempty"`
+	// Item menus hold a fixed set of objects that can be set but not added,
+	// for example /ip/service.
+	Item    bool    `json:"item,omitempty"`
+	Ordered bool    `json:"ordered,omitempty"`
+	Dynamic bool    `json:"dynamic,omitempty"`
+	Fields  []Field `json:"fields"`
 	// ReadOnly properties can be read but not set, for example public-key.
 	ReadOnly []Field `json:"readonly,omitempty"`
 	// Commands of the menu besides add, set, remove, print and the common ones.
@@ -160,8 +163,8 @@ func menuOf(path string, n node) *Menu {
 		writable = []node{set}
 		menu.Singleton = true
 	default:
-		// Fixed item lists such as /interface/ethernet are not generated.
-		return nil
+		writable = []node{set}
+		menu.Item = true
 	}
 	// List menus name their readable properties in the proplist completion.
 	// Singleton print has no proplist, so every setting is assumed readable.
@@ -172,6 +175,9 @@ func menuOf(path string, n node) *Menu {
 		for name, raw := range args {
 			property, isReadable := readable[name]
 			isReadable = isReadable || menu.Singleton
+			if name == "numbers" {
+				continue
+			}
 			arg := decode(raw)
 			if seen[name] || !isReadable || arg == nil || nodeType(arg) != "arg" {
 				continue

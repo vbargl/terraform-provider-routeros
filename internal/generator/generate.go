@@ -26,11 +26,19 @@ type Resource struct {
 	ManualDocs bool `json:"manual_docs,omitempty"`
 	// Checks name resource-level validation in the provider.
 	Checks []string `json:"checks,omitempty"`
+	// AfterAdd runs a command on a new object, for example sign.
+	AfterAdd *Command `json:"after_add,omitempty"`
 	// Lifecycle describes the run state of a lifecycle resource.
 	Lifecycle *Lifecycle `json:"lifecycle,omitempty"`
 	// Fields limits the resource to these properties with strict semantics.
 	// Without Fields every manageable property is an optional attribute.
 	Fields []Override `json:"fields,omitempty"`
+}
+
+// Command runs a menu command with the object ID as Argument.
+type Command struct {
+	Command  string `json:"command"`
+	Argument string `json:"argument"`
 }
 
 // Lifecycle maps RouterOS status flags to a run state and names the commands
@@ -91,12 +99,13 @@ var patterns = map[string]struct {
 	constant string
 	fits     func(Menu) bool
 }{
-	"list":         {"listPattern", func(m Menu) bool { return !m.Singleton }},
-	"ordered-list": {"orderedListPattern", func(m Menu) bool { return !m.Singleton && m.Ordered }},
+	"list":         {"listPattern", func(m Menu) bool { return !m.Singleton && !m.Item }},
+	"ordered-list": {"orderedListPattern", func(m Menu) bool { return !m.Singleton && !m.Item && m.Ordered }},
 	"settings":     {"settingsPattern", func(m Menu) bool { return m.Singleton }},
-	"lifecycle":    {"lifecyclePattern", func(m Menu) bool { return !m.Singleton }},
+	"item":         {"itemPattern", func(m Menu) bool { return m.Item }},
+	"lifecycle":    {"lifecyclePattern", func(m Menu) bool { return !m.Singleton && !m.Item }},
 	"owned-group": {"ownedGroupPattern", func(m Menu) bool {
-		return !m.Singleton && slices.ContainsFunc(m.Fields, func(f Field) bool { return f.Name == "disabled" })
+		return !m.Singleton && !m.Item && slices.ContainsFunc(m.Fields, func(f Field) bool { return f.Name == "disabled" })
 	}},
 }
 
@@ -163,6 +172,12 @@ func selectMenus(schema *Schema, resources []Resource) ([]generated, error) {
 		if err := checkLifecycle(menu, entry); err != nil {
 			return nil, err
 		}
+		if c := entry.AfterAdd; c != nil && (c.Argument == "" || !slices.Contains(menu.Commands, c.Command) || entry.Pattern != "list") {
+			return nil, fmt.Errorf("%s: after_add needs a list resource and an existing command with an argument", entry.Menu)
+		}
+		if entry.Pattern == "item" && !slices.ContainsFunc(entry.Fields, func(o Override) bool { return o.Role == "key" }) {
+			return nil, fmt.Errorf("%s: an item resource needs a key field", entry.Menu)
+		}
 		if len(entry.Fields) > 0 {
 			if err := strictFields(&g, menu, entry); err != nil {
 				return nil, err
@@ -227,8 +242,12 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 	seen := map[string]bool{}
 	for _, override := range entry.Fields {
 		pool := menu.Fields
-		if override.Computed {
+		switch {
+		case override.Computed:
 			pool = menu.ReadOnly
+		case override.Role == "key" && entry.Pattern == "item":
+			// An item's name is often read-only, as in /ip/service.
+			pool = append(slices.Clone(menu.Fields), menu.ReadOnly...)
 		}
 		var found *Field
 		for index := range pool {
@@ -244,7 +263,7 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 			return fmt.Errorf("%s: %q is not a writable and readable property", menu.Path, override.Name)
 		case sensitive.MatchString(last) && last != "public-key" && !override.WriteOnly && !override.NotSecret:
 			return fmt.Errorf("%s: %q carries a secret", menu.Path, override.Name)
-		case override.WriteOnly && (override.Attribute == "" || override.Required || override.Computed || override.Loose || override.Default != ""),
+		case override.WriteOnly && (override.Attribute == "" || override.Computed || override.Loose || override.Default != ""),
 			override.Loose && (override.Required || override.Computed || override.Default != ""),
 			override.List && !override.Loose,
 			override.Required && (override.Computed || override.Default != ""),
@@ -253,7 +272,9 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 		case seen[override.Name]:
 			return fmt.Errorf("%s: %q is listed twice", menu.Path, override.Name)
 		}
-		if override.Role != "" && (override.Role != "group" && override.Role != "key" || entry.Pattern != "owned-group" || override.Attribute == "") {
+		ownedRole := entry.Pattern == "owned-group" && (override.Role == "group" || override.Role == "key") && override.Attribute != ""
+		itemRole := entry.Pattern == "item" && override.Role == "key"
+		if override.Role != "" && !ownedRole && !itemRole {
 			return fmt.Errorf("%s: %q has an invalid role", menu.Path, override.Name)
 		}
 		seen[override.Name] = true
@@ -295,6 +316,9 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 	for _, menu := range menus {
 		fmt.Fprintf(&code, "{name: %q, menu: %q, pattern: %s, dynamic: %t, strict: %t, id: %q, description: %q, checks: %#v,\n",
 			menu.Name, menu.Path, menu.Pattern, menu.Dynamic, len(menu.Overrides) > 0, menu.Entry.ID, menu.Entry.Description, menu.Entry.Checks)
+		if c := menu.Entry.AfterAdd; c != nil {
+			fmt.Fprintf(&code, "addCommand: &menuCommand{command: %q, argument: %q},\n", c.Command, c.Argument)
+		}
 		if l := menu.Entry.Lifecycle; l != nil {
 			fmt.Fprintf(&code, "lifecycle: &lifecycleSpec{flags: %#v, rename: %#v, ready: %#v, running: %#v, start: %q, stop: %q},\n",
 				l.Flags, l.Rename, l.Ready, l.Running, l.Start, l.Stop)
@@ -313,18 +337,20 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 				o := menu.Overrides[index]
 				mode := "optionalField"
 				switch {
+				case o.Role == "group":
+					mode = "groupField"
+				case o.Role == "key":
+					mode = "keyField"
+				case o.WriteOnly && o.Required:
+					mode = "requiredWriteOnlyField"
+				case o.WriteOnly:
+					mode = "writeOnlyField"
 				case o.Required:
 					mode = "requiredField"
 				case o.Computed:
 					mode = "computedField"
 				case o.Loose:
 					mode = "looseField"
-				case o.WriteOnly:
-					mode = "writeOnlyField"
-				case o.Role == "group":
-					mode = "groupField"
-				case o.Role == "key":
-					mode = "keyField"
 				}
 				fmt.Fprintf(&code, ", mode: %s, defaultValue: %q, empty: %q, normalizer: %q, values: %#v, validate: %#v, present: %t, replace: %t, list: %t",
 					mode, o.Default, o.Empty, o.Normalize, o.Values, o.Validate, o.Present, o.Replace, o.List)
@@ -416,23 +442,42 @@ func writeStrictDoc(menu generated, dir string) error {
 	}
 	fmt.Fprintf(&page, "---\npage_title: \"routeros_%s (Resource)\"\ndescription: %q\n---\n\n", menu.Name, summary)
 	fmt.Fprintf(&page, "%s\n\n# routeros_%s (Resource)\n\n%s\n\nThe resource uses RouterOS string representations.\n\n", docMarker, menu.Name, summary)
-	page.WriteString("| Attribute | Use |\n| --- | --- |\n")
+	page.WriteString("| Attribute | Use | Description |\n| --- | --- | --- |\n")
 	for index, o := range menu.Overrides {
 		use := "Optional"
 		switch {
+		case o.Role == "key":
+			use = "Required, selects the item"
+		case o.WriteOnly && o.Required:
+			use = "Required, write-only"
+		case o.WriteOnly:
+			use = "Optional, write-only"
 		case o.Required:
 			use = "Required"
 		case o.Computed:
 			use = "Computed"
 		case o.Default != "":
 			use = fmt.Sprintf("Optional, defaults to `%s`", o.Default)
+		case o.Loose:
+			use = "Optional, unmanaged when omitted"
 		}
-		fmt.Fprintf(&page, "| `%s` | %s |\n", menu.Attrs[index], use)
+		if o.Replace {
+			use += ", replaces the resource when changed"
+		}
+		description := strings.ReplaceAll(menu.Fields[index].Description, "|", "\\|")
+		fmt.Fprintf(&page, "| `%s` | %s | %s |\n", menu.Attrs[index], use, description)
+		if o.WriteOnly {
+			fmt.Fprintf(&page, "| `%s_version` | Optional | Change it to send `%s` again. |\n", menu.Attrs[index], menu.Attrs[index])
+		}
 	}
 	if menu.Ordered {
-		page.WriteString("| `place_before` | Optional |\n")
+		page.WriteString("| `place_before` | Optional | ID of a rule that must appear later in the same menu. |\n")
 	}
-	fmt.Fprintf(&page, "| `id` | Computed |\n\n## Import\n\n```sh\nterraform import routeros_%s.example '*A'\n```\n", menu.Name)
+	importID := "'*A'"
+	if menu.Entry.Pattern == "item" {
+		importID = "www-ssl"
+	}
+	fmt.Fprintf(&page, "| `id` | Computed | |\n\n## Import\n\n```sh\nterraform import routeros_%s.example %s\n```\n", menu.Name, importID)
 	return os.WriteFile(filepath.Join(dir, menu.Name+".md"), []byte(page.String()), 0o644)
 }
 

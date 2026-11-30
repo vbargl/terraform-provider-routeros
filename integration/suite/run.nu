@@ -144,7 +144,9 @@ def check-fixture [work: string, name: string, secrets: list<string>] {
   clean-plan update $"($name) after import"
   print $"   import of ($resources | length) resources: ok"
 
-  check-clean (open --raw terraform.tfstate) $secrets
+  # Write-only values of the fixture must not reach state either.
+  let fixture_secrets = $options | get -o secrets | default []
+  check-clean (open --raw terraform.tfstate) ($secrets ++ $fixture_secrets)
   tf destroy -auto-approve -var step=update | ignore
   require ((tf state list | str trim) == "") $"($name): resources left in state after destroy"
   print "   destroy: ok"
@@ -196,7 +198,7 @@ def main [
       lab $work $ports wait
     }
 
-    let secrets = [admin tf tfkey] | each {|name| open --raw ($work | path join lab $name) | str trim }
+    let secrets = [admin tf tfkey tfpolicy] | each {|name| open --raw ($work | path join lab $name) | str trim }
     $"provider_installation {\n  dev_overrides { \"vbargl/routeros\" = \"($work)/bin\" }\n  direct {}\n}\n" | save ($work | path join tfrc)
     with-env {
       TF_CLI_CONFIG_FILE: ($work | path join tfrc)
@@ -207,6 +209,8 @@ def main [
       ROUTEROS_PASSWORD: ($secrets | get 1)
       ROUTEROS_EPHEMERAL_USERNAME: tfkey
       ROUTEROS_EPHEMERAL_PASSWORD: ($secrets | get 2)
+      TF_VAR_policy_username: tfpolicy
+      TF_VAR_policy_password: ($secrets | get 3)
     } {
       hide-env -i TF_LOG TF_LOG_CORE TF_LOG_PROVIDER TF_LOG_PATH
       for name in $selected { check-fixture $work $name $secrets }

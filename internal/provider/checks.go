@@ -63,6 +63,23 @@ var normalizers = map[string]func(string) string{
 		slices.Sort(items)
 		return strings.Join(items, ",")
 	},
+	// RouterOS returns every policy, negating the missing ones with "!".
+	"policy-set": func(value string) string {
+		var granted []string
+		for _, policy := range strings.Split(value, ",") {
+			if policy = strings.TrimSpace(policy); policy != "" && !strings.HasPrefix(policy, "!") {
+				granted = append(granted, policy)
+			}
+		}
+		slices.Sort(granted)
+		return strings.Join(granted, ",")
+	},
+	// RouterOS returns key usages in its own order.
+	"set": func(value string) string {
+		items := strings.Split(value, ",")
+		slices.Sort(items)
+		return strings.Join(items, ",")
+	},
 	// RouterOS returns connection states in its own order.
 	"state-set": func(value string) string {
 		negated := strings.HasPrefix(value, "!")
@@ -137,6 +154,11 @@ var validators = map[string]func(string) (bool, string, string){
 	},
 	"absolute-path": func(value string) (bool, string, string) {
 		return strings.HasPrefix(value, "/"), "Invalid path", "Use an absolute path."
+	},
+	// A self-signed certificate must be allowed to sign itself.
+	"self-signed-usage": func(value string) (bool, string, string) {
+		return slices.Contains(strings.Split(value, ","), "key-cert-sign"), "Invalid key usage",
+			"Include key-cert-sign: RouterOS signs the certificate with its own key."
 	},
 	"prefix-list": func(value string) (bool, string, string) {
 		for _, entry := range strings.Split(value, ",") {

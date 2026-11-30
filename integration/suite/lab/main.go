@@ -7,9 +7,9 @@
 //
 // bootstrap sets a random admin password, creates a CA and a server
 // certificate for localhost, enables API-SSL with it and adds the accounts
-// tf (api,read,write) and tfkey (api,read,sensitive). It writes ca.pem and the
-// account passwords (admin, tf, tfkey) to DIR with mode 0600 and prints no
-// secret. Files are served to the CHR from 127.0.0.1, which QEMU user
+// tf (api,read,write), tfkey (api,read,sensitive) and tfpolicy
+// (api,read,write,policy). It writes ca.pem and the account passwords (admin,
+// tf, tfkey, tfpolicy) to DIR with mode 0600 and prints no secret. Files are served to the CHR from 127.0.0.1, which QEMU user
 // networking exposes to the guest as 10.0.2.2.
 package main
 
@@ -214,7 +214,7 @@ func bootstrap(api, dir string) error {
 	if _, err := run(client, "/ip/service/set", "=numbers=api-ssl", "=certificate="+name, "=disabled=no"); err != nil {
 		return err
 	}
-	for _, account := range []struct{ name, policy string }{{"tf", "api,read,write"}, {"tfkey", "api,read,sensitive"}} {
+	for _, account := range []struct{ name, policy string }{{"tf", "api,read,write"}, {"tfkey", "api,read,sensitive"}, {"tfpolicy", "api,read,write,policy"}} {
 		password, err := secret(dir, account.name)
 		if err != nil {
 			return err

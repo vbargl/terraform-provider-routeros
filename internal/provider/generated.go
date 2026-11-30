@@ -41,6 +41,8 @@ const (
 	// writeOnlyField is sent but never read or stored. Its attribute
 	// <attr>_version triggers a resend.
 	writeOnlyField
+	// requiredWriteOnlyField is a write-only field that must be configured.
+	requiredWriteOnlyField
 	// groupField names the entries an owned group owns.
 	groupField
 	// keyField keys the entries of an owned group.
@@ -80,6 +82,9 @@ const (
 	ownedGroupPattern
 	// lifecyclePattern is a list object with a run state changed by commands.
 	lifecyclePattern
+	// itemPattern adopts one object of a fixed set by its key, such as an
+	// /ip/service entry. It is never added or removed.
+	itemPattern
 )
 
 // generatedMenu describes a resource derived from the RouterOS command tree.
@@ -94,9 +99,19 @@ type generatedMenu struct {
 	id        string
 	checks    []string
 	lifecycle *lifecycleSpec
-	fields    []generatedField
+	// afterAdd runs on a new object, for example to sign a certificate.
+	addCommand *menuCommand
+	fields     []generatedField
 }
 
+// menuCommand runs command with the object ID as argument.
+type menuCommand struct{ command, argument string }
+
+func (f generatedField) writeOnly() bool {
+	return f.mode == writeOnlyField || f.mode == requiredWriteOnlyField
+}
+
+func (m generatedMenu) item() bool      { return m.pattern == itemPattern }
 func (m generatedMenu) ordered() bool   { return m.pattern == orderedListPattern }
 func (m generatedMenu) singleton() bool { return m.pattern == settingsPattern }
 
@@ -148,6 +163,22 @@ func (f generatedField) normalize(value string) string {
 	return value
 }
 
+// sent is the form of a value that RouterOS needs. RouterOS merges a policy
+// set into the current one, so every policy that is not granted is negated.
+func (f generatedField) sent(value string) string {
+	if f.normalizer != "policy-set" {
+		return value
+	}
+	granted := strings.Split(normalizers["policy-set"](value), ",")
+	words := slices.DeleteFunc(granted, func(policy string) bool { return policy == "" })
+	for _, policy := range f.values {
+		if !slices.Contains(granted, policy) {
+			words = append(words, "!"+policy)
+		}
+	}
+	return strings.Join(words, ",")
+}
+
 // normalize compares a value of the named RouterOS property.
 func (r *generatedObject) normalize(field, value string) string {
 	if field == "place-before" {
@@ -173,13 +204,16 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 		switch {
 		case f.list:
 			attributes[f.attr] = listAttribute(f, description)
+		case f.mode == keyField:
+			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}}
 		case f.mode == requiredField:
 			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description, PlanModifiers: stringModifiers(f, nil)}
 		case f.mode == optionalField:
 			attributes[f.attr] = schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(f.defaultValue), Description: description,
 				PlanModifiers: stringModifiers(f, nil)}
-		case f.mode == writeOnlyField:
-			attributes[f.attr] = schema.StringAttribute{Optional: true, Sensitive: true, WriteOnly: true,
+		case f.writeOnly():
+			attributes[f.attr] = schema.StringAttribute{Optional: f.mode == writeOnlyField, Required: f.mode == requiredWriteOnlyField, Sensitive: true, WriteOnly: true,
 				Description: f.description + " Write-only: never stored in plan or state. Sent on create and whenever " + f.attr + "_version changes."}
 			attributes[f.attr+"_version"] = schema.StringAttribute{Optional: true,
 				Description: "Change this value to send " + f.attr + " again, for example after rotating it."}
@@ -232,7 +266,7 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 	words := []string{r.menu + "/print"}
 	var fields []string
 	for _, f := range r.fields {
-		if f.mode != writeOnlyField {
+		if !f.writeOnly() {
 			fields = append(fields, f.field)
 		}
 	}
@@ -246,6 +280,9 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 			return nil, fmt.Errorf("RouterOS did not return the %s settings; check that the package providing them is enabled", r.menu)
 		}
 		return rows[0], nil
+	}
+	if r.item() {
+		return r.readItem(ctx, id, append([]string{".id"}, fields...))
 	}
 	if !objectID.MatchString(id) {
 		return nil, errors.New("expected a RouterOS object ID")
@@ -291,6 +328,39 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 	return nil, nil
 }
 
+// readItem finds the one static item with the key value name. Dynamic items,
+// such as a second api service, can share the name and are skipped.
+func (r *generatedObject) readItem(ctx context.Context, name string, fields []string) (map[string]string, error) {
+	key := r.key()
+	if r.dynamic {
+		fields = append(fields, "dynamic")
+	}
+	rows, _, err := r.client.run(ctx, r.menu+"/print", "=.proplist="+strings.Join(fields, ","), "?"+key.field+"="+name)
+	if err != nil {
+		return nil, err
+	}
+	rows = slices.DeleteFunc(rows, func(row map[string]string) bool {
+		return row[key.field] != name || row["dynamic"] == "true" || row["dynamic"] == "yes"
+	})
+	switch len(rows) {
+	case 0:
+		return nil, nil
+	case 1:
+		return rows[0], nil
+	}
+	return nil, fmt.Errorf("RouterOS has %d items named %s in %s", len(rows), name, r.menu)
+}
+
+// key is the field that identifies an item.
+func (r *generatedObject) key() generatedField {
+	for _, f := range r.fields {
+		if f.mode == keyField {
+			return f
+		}
+	}
+	return generatedField{}
+}
+
 // store writes the row to state. A strict attribute keeps its prior spelling
 // when it means the same value. A loose property that RouterOS omits keeps
 // its prior value, because RouterOS leaves out some properties at their
@@ -303,7 +373,7 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 			storeList(ctx, state, prior, f, row, diagnostics)
 			continue
 		}
-		if f.mode == writeOnlyField {
+		if f.writeOnly() {
 			var version types.String
 			diagnostics.Append(prior.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
 			diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr+"_version"), version)...)
@@ -331,6 +401,9 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 			value = before.ValueString()
 		case known && f.normalize(value) == f.normalize(before.ValueString()):
 			value = before.ValueString()
+		case canonicalNormalizers[f.normalizer]:
+			// Record the canonical form, for example 192.0.2.1/32 for 192.0.2.1.
+			value = f.normalize(value)
 		case f.kind == boolField:
 			// The API reports true and false; configurations use yes and no.
 			value = f.normalize(value)
@@ -405,6 +478,20 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 	if r.singleton() {
 		id = r.settingsID()
 	}
+	if r.item() && id == "" {
+		// An item is adopted, never added.
+		var key types.String
+		diagnostics.Append(plan.GetAttribute(ctx, path.Root(r.key().attr), &key)...)
+		id = key.ValueString()
+		if row, err := r.read(ctx, id, ""); err != nil || row == nil {
+			detail := fmt.Sprintf("RouterOS has no %s item named %s.", r.menu, id)
+			if err != nil {
+				detail = err.Error()
+			}
+			diagnostics.AddError("RouterOS item unavailable", detail)
+			return
+		}
+	}
 	command := "add"
 	var current map[string]string
 	if id != "" {
@@ -420,16 +507,19 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		command = "set"
 	}
 	words := []string{r.menu + "/" + command}
-	if command == "set" && !r.singleton() {
+	switch {
+	case command == "set" && r.item():
+		words = append(words, "=.id="+current[".id"])
+	case command == "set" && !r.singleton():
 		words = append(words, "=.id="+id)
 	}
 	values := map[string]string{}
 	omitted := map[string]bool{}
 	for _, f := range r.fields {
-		if f.mode == computedField {
+		if f.mode == computedField || f.mode == keyField {
 			continue
 		}
-		if f.mode == writeOnlyField {
+		if f.writeOnly() {
 			if word := r.writeOnly(ctx, config, plan, prior, f, diagnostics); word != "" {
 				words = append(words, word)
 			}
@@ -472,7 +562,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		case command == "set" && f.normalize(r.observed(ctx, prior, current, f)) == f.normalize(value.ValueString()):
 			// Send only changes, including an empty value to clear a setting.
 		default:
-			words = append(words, "="+f.field+"="+value.ValueString())
+			words = append(words, "="+f.field+"="+f.sent(value.ValueString()))
 		}
 	}
 	if diagnostics.HasError() {
@@ -542,6 +632,12 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 				}
 			}
 			diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
+			if r.addCommand != nil {
+				if _, _, err := r.client.run(ctx, r.menu+"/"+r.addCommand.command, "="+r.addCommand.argument+"="+id); err != nil {
+					diagnostics.AddError("RouterOS "+r.addCommand.command+" failed", err.Error()+". The object was created and its ID retained; it is replaced on the next apply.")
+					return
+				}
+			}
 			if r.lifecycle != nil {
 				// Keep the binding even if preparation fails, so Terraform taints the object instead of losing it.
 				diagnostics.Append(state.SetAttribute(ctx, path.Root("state"), types.StringValue("unknown"))...)
@@ -610,6 +706,11 @@ func (r *generatedObject) Update(ctx context.Context, req resource.UpdateRequest
 }
 
 func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	if r.item() {
+		resp.Diagnostics.AddWarning("RouterOS item left on the router",
+			"routeros_"+r.name+" was removed from state only. The router keeps the item and its settings; change them on the router if needed.")
+		return
+	}
 	if r.singleton() {
 		resp.Diagnostics.AddWarning("RouterOS settings left on the router",
 			"routeros_"+r.name+" was removed from state only. The router keeps its "+r.menu+" settings; change them on the router if needed.")
@@ -640,6 +741,8 @@ func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest
 func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	id := strings.ToUpper(req.ID)
 	switch {
+	case r.item() && req.ID != "":
+		id = req.ID
 	case r.singleton() && req.ID == r.settingsID():
 		id = req.ID
 	case r.singleton():
@@ -656,7 +759,7 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 	values := map[string]string{}
 	unknown := map[string]bool{}
 	for _, f := range r.fields {
-		if f.mode == computedField {
+		if f.mode == computedField || f.mode == keyField {
 			continue
 		}
 		if f.list {
@@ -665,7 +768,7 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 		}
 		var value types.String
 		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr), &value)...)
-		if f.mode == writeOnlyField {
+		if f.writeOnly() {
 			var version types.String
 			resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
 			if !value.IsNull() && version.IsNull() {
@@ -741,8 +844,14 @@ func (r *generatedObject) validateValues(values map[string]string, unknown map[s
 		}
 		if len(f.values) > 0 {
 			candidates := []string{value}
-			if f.normalizer == "state-set" {
+			switch f.normalizer {
+			case "state-set":
 				candidates = strings.Split(strings.TrimPrefix(value, "!"), ",")
+			case "policy-set":
+				candidates = nil
+				for _, policy := range strings.Split(value, ",") {
+					candidates = append(candidates, strings.TrimPrefix(policy, "!"))
+				}
 			}
 			for _, candidate := range candidates {
 				if !slices.Contains(f.values, candidate) {

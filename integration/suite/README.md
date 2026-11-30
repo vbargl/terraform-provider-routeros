@@ -10,9 +10,9 @@ For each fixture the suite:
 4. removes every `routeros_` resource from state, imports it by ID, applies the import plan and requires a clean plan,
 5. destroys the resources and checks that no credential or key field reached the state.
 
-An optional `suite.nuon` sets `packages` (extra RouterOS packages, for example `container`, which also enables container device mode), `skip_drift` and `import_changes`. `import_changes` lists attributes that an import plan may change. They are values that RouterOS spells differently from the configuration, such as durations, reordered lists and directories with a leading slash. Updating them sends nothing to the router.
+An optional `suite.nuon` sets `secrets` (write-only values that must never reach state), `packages` (extra RouterOS packages, for example `container`, which also enables container device mode), `skip_drift` and `import_changes`. `import_changes` lists attributes that an import plan may change. They are values that RouterOS spells differently from the configuration, such as durations, reordered lists and directories with a leading slash. Updating them sends nothing to the router.
 
-The CHR runs with user-mode networking. Only loopback ports are forwarded: the plain API, used only by the bootstrap, and API-SSL. The bootstrap sets a random admin password, creates a CA and a certificate for `localhost` and adds the accounts `tf` (`api,read,write`) and `tfkey` (`api,read,sensitive`). The passwords and the CA stay in a temporary directory with mode 0700, which the suite removes at the end. The pinned CHR image and package archive are cached in `integration/suite/.cache`.
+The CHR runs with user-mode networking. Only loopback ports are forwarded: the plain API, used only by the bootstrap, and API-SSL. The bootstrap sets a random admin password, creates a CA and a certificate for `localhost` and adds the accounts `tf` (`api,read,write`), `tfkey` (`api,read,sensitive`) and `tfpolicy` (`api,read,write,policy`). Fixtures reach `tfpolicy` through the `routeros.policy` provider alias, for users and groups. The passwords and the CA stay in a temporary directory with mode 0700, which the suite removes at the end. The pinned CHR image and package archive are cached in `integration/suite/.cache`.
 
 Run it from the repository root on a host with KVM and Nix:
 

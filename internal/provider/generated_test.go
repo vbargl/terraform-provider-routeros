@@ -3,12 +3,15 @@ package provider
 import (
 	"context"
 	"errors"
+	"maps"
 	"regexp"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
+	rschema "github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -280,5 +283,127 @@ func TestGeneratedRulesNameKnownImplementations(t *testing.T) {
 				t.Errorf("%s.%s: field mode does not match the resource", menu.name, f.attr)
 			}
 		}
+	}
+}
+
+func TestItemAdoptsByNameAndSkipsDynamicDuplicates(t *testing.T) {
+	rows := []map[string]string{
+		{".id": "*6", "name": "www-ssl", "port": "443", "disabled": "true", "dynamic": "false"},
+		{".id": "*E", "name": "www-ssl", "port": "443", "dynamic": "true"},
+	}
+	var writes [][]string
+	r := generatedResource(t, "ip_service", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/service/print":
+			if words[2] != "?name=www-ssl" {
+				t.Fatalf("unexpected lookup: %v", words)
+			}
+			return []map[string]string{maps.Clone(rows[0]), rows[1]}, "", nil
+		case "/ip/service/set":
+			writes = append(writes, words)
+			rows[0]["port"], rows[0]["disabled"] = "8443", "false"
+			return nil, "", nil
+		}
+		return nil, "", errors.New("unexpected command " + words[0])
+	}))
+	cfg, plan, _ := generatedConfig(t, r, map[string]string{"name": "www-ssl", "port": "8443", "disabled": "no"}, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if len(writes) != 1 || !slices.Equal(writes[0], []string{"/ip/service/set", "=.id=*6", "=port=8443", "=disabled=no"}) {
+		t.Fatalf("unexpected writes: %v", writes)
+	}
+	var id types.String
+	created.State.GetAttribute(t.Context(), path.Root("id"), &id)
+	if id.ValueString() != "www-ssl" {
+		t.Fatalf("id = %v", id)
+	}
+	deleted := resource.DeleteResponse{}
+	r.Delete(t.Context(), resource.DeleteRequest{State: created.State}, &deleted)
+	if deleted.Diagnostics.WarningsCount() != 1 || len(writes) != 1 {
+		t.Fatal("destroying an item must only warn")
+	}
+	missing := generatedResource(t, "ip_service", runFunc(func(context.Context, ...string) ([]map[string]string, string, error) { return nil, "", nil }))
+	cfg, plan, _ = generatedConfig(t, missing, map[string]string{"name": "nope"}, nil)
+	failed := resource.CreateResponse{State: created.State}
+	missing.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &failed)
+	if !failed.Diagnostics.HasError() {
+		t.Fatal("adopting a missing item must fail")
+	}
+}
+
+func TestCertificateIsSignedAfterAdd(t *testing.T) {
+	var calls [][]string
+	row := map[string]string{}
+	r := generatedResource(t, "certificate", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		calls = append(calls, words)
+		switch words[0] {
+		case "/certificate/add":
+			row = map[string]string{".id": "*3", "name": "waker", "common-name": "router.example"}
+			return nil, "*3", nil
+		case "/certificate/sign":
+			row["fingerprint"], row["invalid-after"] = "6e66f2", "2027-11-30 00:00:00"
+			return nil, "", nil
+		case "/certificate/print":
+			if strings.Contains(words[1], "private-key") {
+				t.Fatal("the private key flag is not part of the projection")
+			}
+			return []map[string]string{row}, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	}))
+	cfg, plan, _ := generatedConfig(t, r, map[string]string{"name": "waker", "common_name": "router.example"}, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if len(calls) < 2 || !slices.Equal(calls[1], []string{"/certificate/sign", "=number=*3"}) {
+		t.Fatalf("certificate was not signed after add: %v", calls)
+	}
+	var fingerprint types.String
+	created.State.GetAttribute(t.Context(), path.Root("fingerprint"), &fingerprint)
+	if fingerprint.ValueString() != "6e66f2" {
+		t.Fatalf("fingerprint = %v", fingerprint)
+	}
+	var result resource.ValidateConfigResponse
+	cfg, _, _ = generatedConfig(t, r, map[string]string{"name": "waker", "common_name": "x", "key_usage": "digital-signature,tls-server"}, nil)
+	r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: cfg}, &result)
+	if !result.Diagnostics.HasError() {
+		t.Fatal("a self-signed certificate without key-cert-sign must be rejected")
+	}
+}
+
+func TestUserGroupComparesGrantedPolicies(t *testing.T) {
+	r := generatedResource(t, "user_group", nil)
+	if r.normalize("policy", "rest-api,read,write") != r.normalize("policy", "read,write,rest-api,!local,!telnet,!ssh") {
+		t.Fatal("negated policies must not count")
+	}
+	policy, _ := r.field("policy")
+	if got := policy.sent("read,rest-api"); !strings.HasPrefix(got, "read,rest-api,!api,") || !strings.Contains(got, ",!write") {
+		t.Fatalf("policies that are not granted must be negated: %s", got)
+	}
+	var result resource.ValidateConfigResponse
+	cfg, _, _ := generatedConfig(t, r, map[string]string{"name": "waker", "policy": "read,rest,write"}, nil)
+	r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: cfg}, &result)
+	if !result.Diagnostics.HasError() {
+		t.Fatal("an unknown policy must be rejected")
+	}
+}
+
+func TestUserPasswordIsRequiredAndWriteOnly(t *testing.T) {
+	var schema resource.SchemaResponse
+	generatedResource(t, "user", nil).Schema(t.Context(), resource.SchemaRequest{}, &schema)
+	password, ok := schema.Schema.Attributes["password_wo"].(rschema.StringAttribute)
+	if !ok || !password.Required || !password.WriteOnly || !password.Sensitive {
+		t.Fatalf("password_wo must be a required, sensitive write-only attribute: %+v", schema.Schema.Attributes["password_wo"])
+	}
+}
+
+func TestNATRuleMatchesConnectionMark(t *testing.T) {
+	if _, ok := testDefinition(t, "nat_rule").field("connection-mark"); !ok {
+		t.Fatal("routeros_nat_rule lacks connection_mark")
 	}
 }
