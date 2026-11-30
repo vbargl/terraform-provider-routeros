@@ -64,6 +64,77 @@
           "name": "yaml",
           "description": "string value, min length 1"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "app-size"
+        },
+        {
+          "name": "app-store-url"
+        },
+        {
+          "name": "category"
+        },
+        {
+          "name": "cmds"
+        },
+        {
+          "name": "configs"
+        },
+        {
+          "name": "cpu-usage"
+        },
+        {
+          "name": "custom"
+        },
+        {
+          "name": "data-size"
+        },
+        {
+          "name": "default-credentials"
+        },
+        {
+          "name": "default-network"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "from-app-store"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "ip-address"
+        },
+        {
+          "name": "memory-current"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "project-page"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "swap-current"
+        },
+        {
+          "name": "ui-url"
+        },
+        {
+          "name": "variables-to-use-in-environment"
+        }
       ]
     },
     {
@@ -191,6 +262,11 @@
         {
           "name": "vlan-mode"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -233,6 +309,11 @@
         },
         {
           "name": "tx-power"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -445,6 +526,11 @@
           "name": "tx-chains",
           "description": "0|1|2|3[,TxChains*]"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -495,6 +581,11 @@
         },
         {
           "name": "vlan-mode"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -738,6 +829,41 @@
         {
           "name": "security.tls-mode"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bound"
+        },
+        {
+          "name": "current-authorized-clients"
+        },
+        {
+          "name": "current-basic-rate-set"
+        },
+        {
+          "name": "current-channel"
+        },
+        {
+          "name": "current-rate-set"
+        },
+        {
+          "name": "current-registered-clients"
+        },
+        {
+          "name": "current-state"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "master"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -786,6 +912,14 @@
         },
         {
           "name": "interface"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -837,6 +971,11 @@
         {
           "name": "slave-configurations"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -871,6 +1010,11 @@
         },
         {
           "name": "vht-supported-mcs"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -920,6 +1064,11 @@
         },
         {
           "name": "tls-mode"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -978,6 +1127,98 @@
           "name": "unit",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "acme-managed"
+        },
+        {
+          "name": "acme-status"
+        },
+        {
+          "name": "akid"
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "ca",
+          "description": "Whether the key is used for building or verifying certificate chains"
+        },
+        {
+          "name": "ca-crl-host"
+        },
+        {
+          "name": "ca-fingerprint"
+        },
+        {
+          "name": "challenge-password"
+        },
+        {
+          "name": "crl"
+        },
+        {
+          "name": "directory-url"
+        },
+        {
+          "name": "domain-names"
+        },
+        {
+          "name": "expired"
+        },
+        {
+          "name": "expires-after"
+        },
+        {
+          "name": "fingerprint"
+        },
+        {
+          "name": "invalid-after",
+          "description": "Date the certificate is valid until"
+        },
+        {
+          "name": "invalid-before",
+          "description": "Date the certificate is valid from"
+        },
+        {
+          "name": "issued"
+        },
+        {
+          "name": "issuer",
+          "description": "Issuer of the certificate"
+        },
+        {
+          "name": "key-type"
+        },
+        {
+          "name": "private-key",
+          "description": "The private key of the certificate"
+        },
+        {
+          "name": "req-fingerprint"
+        },
+        {
+          "name": "revoked"
+        },
+        {
+          "name": "scep-url"
+        },
+        {
+          "name": "serial-number",
+          "description": "Serial number of the certificate"
+        },
+        {
+          "name": "skid"
+        },
+        {
+          "name": "smart-card-key"
+        },
+        {
+          "name": "status"
+        }
       ]
     },
     {
@@ -987,6 +1228,44 @@
         {
           "name": "url",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "akid"
+        },
+        {
+          "name": "cert"
+        },
+        {
+          "name": "expired"
+        },
+        {
+          "name": "fingerprint"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "last-update"
+        },
+        {
+          "name": "next-update"
+        },
+        {
+          "name": "num"
+        },
+        {
+          "name": "revoked"
+        },
+        {
+          "name": "signature"
+        },
+        {
+          "name": "trust-store"
         }
       ]
     },
@@ -1014,6 +1293,11 @@
         {
           "name": "request-lifetime",
           "description": "5m..7101w3d6h28m15s (time interval)"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -1059,6 +1343,23 @@
         },
         {
           "name": "template"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "ca-fingerprint"
+        },
+        {
+          "name": "req-fingerprint"
+        },
+        {
+          "name": "smart-card-key"
+        },
+        {
+          "name": "status"
         }
       ]
     },
@@ -1273,6 +1574,116 @@
           "name": "workdir",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "\"download/extract failed\""
+        },
+        {
+          "name": "about"
+        },
+        {
+          "name": "arch"
+        },
+        {
+          "name": "config-json"
+        },
+        {
+          "name": "container-size"
+        },
+        {
+          "name": "cpu-usage"
+        },
+        {
+          "name": "data-size"
+        },
+        {
+          "name": "default-cmd"
+        },
+        {
+          "name": "default-entrypoint"
+        },
+        {
+          "name": "default-healthcheck-cmd"
+        },
+        {
+          "name": "default-healthcheck-interval"
+        },
+        {
+          "name": "default-healthcheck-retries"
+        },
+        {
+          "name": "default-healthcheck-start-interval"
+        },
+        {
+          "name": "default-healthcheck-start-period"
+        },
+        {
+          "name": "default-healthcheck-timeout"
+        },
+        {
+          "name": "default-shell"
+        },
+        {
+          "name": "default-stop-signal"
+        },
+        {
+          "name": "default-user"
+        },
+        {
+          "name": "default-workdir"
+        },
+        {
+          "name": "deleting"
+        },
+        {
+          "name": "downloading/extracting"
+        },
+        {
+          "name": "env-current"
+        },
+        {
+          "name": "healthy"
+        },
+        {
+          "name": "image-id"
+        },
+        {
+          "name": "layers"
+        },
+        {
+          "name": "memory-current"
+        },
+        {
+          "name": "os"
+        },
+        {
+          "name": "restart-count"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "starting"
+        },
+        {
+          "name": "starting-with-healthcheck"
+        },
+        {
+          "name": "stopped"
+        },
+        {
+          "name": "stopping"
+        },
+        {
+          "name": "swap-current"
+        },
+        {
+          "name": "tag"
+        },
+        {
+          "name": "unhealthy"
+        }
       ]
     },
     {
@@ -1331,6 +1742,11 @@
           "name": "value",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -1357,6 +1773,11 @@
         },
         {
           "name": "src"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -1592,6 +2013,245 @@
         {
           "name": "type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "acquired"
+        },
+        {
+          "name": "active-time"
+        },
+        {
+          "name": "available-spare"
+        },
+        {
+          "name": "available-spare-threshold"
+        },
+        {
+          "name": "block-device"
+        },
+        {
+          "name": "controller-busy-time"
+        },
+        {
+          "name": "critical-temperature"
+        },
+        {
+          "name": "critical-temperature-time"
+        },
+        {
+          "name": "critical-warning"
+        },
+        {
+          "name": "discard-bytes"
+        },
+        {
+          "name": "discard-merges"
+        },
+        {
+          "name": "discard-ops"
+        },
+        {
+          "name": "discard-time"
+        },
+        {
+          "name": "empty"
+        },
+        {
+          "name": "encrypted"
+        },
+        {
+          "name": "flush-ops"
+        },
+        {
+          "name": "flush-time"
+        },
+        {
+          "name": "formatting"
+        },
+        {
+          "name": "free"
+        },
+        {
+          "name": "free-inodes"
+        },
+        {
+          "name": "fs"
+        },
+        {
+          "name": "fs-label"
+        },
+        {
+          "name": "fs-uuid"
+        },
+        {
+          "name": "fw-version"
+        },
+        {
+          "name": "guid-partition-table"
+        },
+        {
+          "name": "host-read-bytes"
+        },
+        {
+          "name": "host-read-cmds"
+        },
+        {
+          "name": "host-write-bytes"
+        },
+        {
+          "name": "host-write-cmds"
+        },
+        {
+          "name": "in-flight-ops"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "interface-speed"
+        },
+        {
+          "name": "io-errors"
+        },
+        {
+          "name": "io-ops"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "model"
+        },
+        {
+          "name": "mount-point"
+        },
+        {
+          "name": "mounted"
+        },
+        {
+          "name": "nvme-tcp-secret"
+        },
+        {
+          "name": "nvme-tcp-server-secret"
+        },
+        {
+          "name": "partition"
+        },
+        {
+          "name": "percentage-used"
+        },
+        {
+          "name": "power-cycles"
+        },
+        {
+          "name": "power-on-time"
+        },
+        {
+          "name": "raid-member"
+        },
+        {
+          "name": "raid-member-state"
+        },
+        {
+          "name": "raid-uuid"
+        },
+        {
+          "name": "read-bytes"
+        },
+        {
+          "name": "read-merges"
+        },
+        {
+          "name": "read-ops"
+        },
+        {
+          "name": "read-ops-per-second"
+        },
+        {
+          "name": "read-rate"
+        },
+        {
+          "name": "read-time"
+        },
+        {
+          "name": "sector-size"
+        },
+        {
+          "name": "self-encrypted-and-locked"
+        },
+        {
+          "name": "self-encryption-enabled"
+        },
+        {
+          "name": "self-encryption-supported"
+        },
+        {
+          "name": "serial"
+        },
+        {
+          "name": "size"
+        },
+        {
+          "name": "slot-default"
+        },
+        {
+          "name": "sshfs-local-user"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "swap-enabled"
+        },
+        {
+          "name": "temperature"
+        },
+        {
+          "name": "temperatures"
+        },
+        {
+          "name": "total-inodes"
+        },
+        {
+          "name": "unrecovered-integrity-errors"
+        },
+        {
+          "name": "unsafe-shutdowns"
+        },
+        {
+          "name": "use"
+        },
+        {
+          "name": "wait-time"
+        },
+        {
+          "name": "warning-temperature"
+        },
+        {
+          "name": "warning-temperature-time"
+        },
+        {
+          "name": "write-bytes"
+        },
+        {
+          "name": "write-merges"
+        },
+        {
+          "name": "write-ops"
+        },
+        {
+          "name": "write-ops-per-second"
+        },
+        {
+          "name": "write-rate"
+        },
+        {
+          "name": "write-time"
+        }
       ]
     },
     {
@@ -1618,6 +2278,62 @@
         {
           "name": "read-only",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "creation-time"
+        },
+        {
+          "name": "dead"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "fullname"
+        },
+        {
+          "name": "generation"
+        },
+        {
+          "name": "mounted"
+        },
+        {
+          "name": "path"
+        },
+        {
+          "name": "received-uuid"
+        },
+        {
+          "name": "recv-time"
+        },
+        {
+          "name": "recv-trans-id"
+        },
+        {
+          "name": "send-time"
+        },
+        {
+          "name": "send-trans-id"
+        },
+        {
+          "name": "snapshot"
+        },
+        {
+          "name": "snapshots"
+        },
+        {
+          "name": "subvolume-id"
+        },
+        {
+          "name": "top-level"
+        },
+        {
+          "name": "uuid"
         }
       ]
     },
@@ -1669,6 +2385,11 @@
           "name": "name",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -1681,6 +2402,11 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -1695,6 +2421,11 @@
           "name": "name",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -1708,6 +2439,11 @@
           "name": "name",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -1720,6 +2456,11 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -1758,6 +2499,17 @@
           "name": "network",
           "description": "A.B.C.D (IP address)"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-interface"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -1790,6 +2542,20 @@
         {
           "name": "published",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "DHCP"
+        },
+        {
+          "name": "about"
+        },
+        {
+          "name": "complete"
+        },
+        {
+          "name": "invalid"
         }
       ]
     },
@@ -1856,6 +2622,50 @@
         {
           "name": "use-src-mac",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-address"
+        },
+        {
+          "name": "active-client-id"
+        },
+        {
+          "name": "active-mac-address"
+        },
+        {
+          "name": "active-server"
+        },
+        {
+          "name": "agent-circuit-id"
+        },
+        {
+          "name": "agent-remote-id"
+        },
+        {
+          "name": "blocked"
+        },
+        {
+          "name": "expires-after"
+        },
+        {
+          "name": "host-name"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "radius"
+        },
+        {
+          "name": "src-mac-address"
+        },
+        {
+          "name": "status"
         }
       ]
     },
@@ -1949,6 +2759,62 @@
         {
           "name": "total-queue"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "dropped"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packet-rate"
+        },
+        {
+          "name": "packets"
+        },
+        {
+          "name": "pcq-queues"
+        },
+        {
+          "name": "queued-bytes"
+        },
+        {
+          "name": "queued-packets"
+        },
+        {
+          "name": "rate"
+        },
+        {
+          "name": "total-bytes"
+        },
+        {
+          "name": "total-dropped"
+        },
+        {
+          "name": "total-packet-rate"
+        },
+        {
+          "name": "total-packets"
+        },
+        {
+          "name": "total-pcq-queues"
+        },
+        {
+          "name": "total-queued-bytes"
+        },
+        {
+          "name": "total-queued-packets"
+        },
+        {
+          "name": "total-rate"
+        }
       ]
     },
     {
@@ -2026,6 +2892,59 @@
         {
           "name": "vrf-interface"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "bgp"
+        },
+        {
+          "name": "bgp-ext-communities"
+        },
+        {
+          "name": "bgp-weight"
+        },
+        {
+          "name": "blackhole"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "gateway-status"
+        },
+        {
+          "name": "mme"
+        },
+        {
+          "name": "ospf"
+        },
+        {
+          "name": "ospf-metric"
+        },
+        {
+          "name": "ospf-type"
+        },
+        {
+          "name": "prohibit"
+        },
+        {
+          "name": "received-from"
+        },
+        {
+          "name": "rip"
+        },
+        {
+          "name": "static"
+        },
+        {
+          "name": "unreachable"
+        }
       ]
     },
     {
@@ -2038,6 +2957,11 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -2055,6 +2979,40 @@
         {
           "name": "type",
           "description": "Detected type of file"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "last-modified",
+          "description": "Last modification date and time"
+        },
+        {
+          "name": "package-architecture"
+        },
+        {
+          "name": "package-build-time",
+          "description": "Software package build time"
+        },
+        {
+          "name": "package-name",
+          "description": "Name of the software package"
+        },
+        {
+          "name": "package-version",
+          "description": "Software package version"
+        },
+        {
+          "name": "shared"
+        },
+        {
+          "name": "size",
+          "description": "Size of the file in bytes"
+        },
+        {
+          "name": "url"
         }
       ]
     },
@@ -2103,6 +3061,17 @@
           "name": "user",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "status"
+        }
       ]
     },
     {
@@ -2149,6 +3118,20 @@
         },
         {
           "name": "remote-address"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -2248,6 +3231,18 @@
           "name": "up-delay",
           "description": "Time period the interface is disabled if a link has been brought up",
           "duration": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "mac-address",
+          "description": "MAC address of the bonding interface"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -2461,6 +3456,27 @@
         {
           "name": "vlan-filtering",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "mac-address",
+          "description": "MAC address of the bridge interface"
+        },
+        {
+          "name": "managed"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -2684,6 +3700,22 @@
         {
           "name": "vlan-priority",
           "description": "The user priority field"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "The count of bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets",
+          "description": "The count of packets"
         }
       ]
     },
@@ -2912,6 +3944,22 @@
           "name": "vlan-priority",
           "description": "The user priority field"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "The count of bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets",
+          "description": "The count of packets"
+        }
       ]
     },
     {
@@ -2941,6 +3989,46 @@
         {
           "name": "vid"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "aged"
+        },
+        {
+          "name": "aged-peer"
+        },
+        {
+          "name": "dhcpv4-expires-after"
+        },
+        {
+          "name": "dhcpv4-ip"
+        },
+        {
+          "name": "dhcpv4-server-id"
+        },
+        {
+          "name": "dhcpv4-status"
+        },
+        {
+          "name": "external"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "local",
+          "description": "Local host"
+        },
+        {
+          "name": "on-interface",
+          "description": "Which of the bridged interfaces the host is connected to"
+        },
+        {
+          "name": "remote-ip"
+        }
       ]
     },
     {
@@ -2968,6 +4056,17 @@
         {
           "name": "vid"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "on-interface"
+        }
       ]
     },
     {
@@ -2994,6 +4093,11 @@
         },
         {
           "name": "vlan-mapping"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -3234,6 +4338,22 @@
           "name": "vlan-priority",
           "description": "The user priority field"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "The count of bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets",
+          "description": "The count of packets"
+        }
       ]
     },
     {
@@ -3356,6 +4476,107 @@
           "name": "unknown-unicast-flood",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-path-cost"
+        },
+        {
+          "name": "debug-info"
+        },
+        {
+          "name": "declared-vlan-ids"
+        },
+        {
+          "name": "designated-bridge-id"
+        },
+        {
+          "name": "designated-cost"
+        },
+        {
+          "name": "designated-port-id"
+        },
+        {
+          "name": "discard-transitions"
+        },
+        {
+          "name": "edge-port"
+        },
+        {
+          "name": "edge-port-discovery"
+        },
+        {
+          "name": "external-fdb-status"
+        },
+        {
+          "name": "forward-transitions"
+        },
+        {
+          "name": "forwarding"
+        },
+        {
+          "name": "hw-offload"
+        },
+        {
+          "name": "hw-offload-group"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "internal-root-path-cost"
+        },
+        {
+          "name": "last-topology-change"
+        },
+        {
+          "name": "learning"
+        },
+        {
+          "name": "managed"
+        },
+        {
+          "name": "parent"
+        },
+        {
+          "name": "point-to-point-port"
+        },
+        {
+          "name": "port-id"
+        },
+        {
+          "name": "registered-vlan-ids"
+        },
+        {
+          "name": "role"
+        },
+        {
+          "name": "root-path-cost"
+        },
+        {
+          "name": "rx-bpdu"
+        },
+        {
+          "name": "rx-tc"
+        },
+        {
+          "name": "sending-rstp"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "topology-changes"
+        },
+        {
+          "name": "tx-bpdu"
+        },
+        {
+          "name": "tx-tc"
+        }
       ]
     },
     {
@@ -3382,6 +4603,14 @@
         },
         {
           "name": "priority"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "debug-info"
         }
       ]
     },
@@ -3434,6 +4663,20 @@
         },
         {
           "name": "vlan-ids"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-tagged"
+        },
+        {
+          "name": "current-untagged"
+        },
+        {
+          "name": "managed"
         }
       ]
     },
@@ -3491,6 +4734,17 @@
         {
           "name": "password",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "status"
         }
       ]
     },
@@ -3552,6 +4806,14 @@
         },
         {
           "name": "server-fail-vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -3636,6 +4898,26 @@
           "name": "tunnel-id",
           "description": "Tunnel identity"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -3713,6 +4995,26 @@
         {
           "name": "tunnel-id"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -3751,6 +5053,17 @@
         },
         {
           "name": "vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "timeout"
         }
       ]
     },
@@ -3853,6 +5166,17 @@
         {
           "name": "vlan-priority"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "internal-priority"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -3879,6 +5203,14 @@
         },
         {
           "name": "vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
         }
       ]
     },
@@ -3931,6 +5263,20 @@
         {
           "name": "remote-address"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -3977,6 +5323,20 @@
         },
         {
           "name": "remote-address"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -4031,6 +5391,20 @@
           "name": "remote-address",
           "description": "Remote address of tunnel"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -4077,6 +5451,20 @@
         },
         {
           "name": "remote-address"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "current-remote-address"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -4178,6 +5566,14 @@
           "name": "user",
           "description": "The name of the user"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -4276,6 +5672,20 @@
           "description": "Enables L2TPv3 ethernet pseudowire level 2 default sublayer",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "unmanaged"
+        }
       ]
     },
     {
@@ -4298,6 +5708,33 @@
         {
           "name": "user",
           "description": "The name of the user"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "client-address",
+          "description": "The address of the L2TP client"
+        },
+        {
+          "name": "encoding",
+          "description": "Encryption being used in this connection"
+        },
+        {
+          "name": "mru"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "uptime",
+          "description": "Time the L2TP client is associated with the access point"
         }
       ]
     },
@@ -4388,6 +5825,14 @@
           "name": "name",
           "description": "Interface name"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "builtin"
+        }
       ]
     },
     {
@@ -4408,6 +5853,11 @@
         },
         {
           "name": "list"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -4471,6 +5921,14 @@
           "name": "user",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -4529,6 +5987,110 @@
         {
           "name": "profile"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "rx-bad-tag"
+        },
+        {
+          "name": "rx-no-sci"
+        },
+        {
+          "name": "rx-no-tag"
+        },
+        {
+          "name": "rx-overrun"
+        },
+        {
+          "name": "rx-sa-invalid"
+        },
+        {
+          "name": "rx-sa-not-using-sa"
+        },
+        {
+          "name": "rx-sa-not-valid"
+        },
+        {
+          "name": "rx-sa-ok"
+        },
+        {
+          "name": "rx-sa-unused-sa"
+        },
+        {
+          "name": "rx-sc-decrypted-byte"
+        },
+        {
+          "name": "rx-sc-delayed"
+        },
+        {
+          "name": "rx-sc-invalid"
+        },
+        {
+          "name": "rx-sc-late"
+        },
+        {
+          "name": "rx-sc-not-using-sa"
+        },
+        {
+          "name": "rx-sc-not-valid"
+        },
+        {
+          "name": "rx-sc-ok"
+        },
+        {
+          "name": "rx-sc-unchecked"
+        },
+        {
+          "name": "rx-sc-unused-sa"
+        },
+        {
+          "name": "rx-sc-validated-byte"
+        },
+        {
+          "name": "rx-unknown-sci"
+        },
+        {
+          "name": "rx-untagged"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "tx-sa-encrypted"
+        },
+        {
+          "name": "tx-sa-protected"
+        },
+        {
+          "name": "tx-sc-encrypted-byte"
+        },
+        {
+          "name": "tx-sc-encrypted-packet"
+        },
+        {
+          "name": "tx-sc-protected-byte"
+        },
+        {
+          "name": "tx-sc-protected-packet"
+        },
+        {
+          "name": "tx-too-long"
+        },
+        {
+          "name": "tx-untagged"
+        }
       ]
     },
     {
@@ -4543,6 +6105,17 @@
         },
         {
           "name": "server-priority"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "default-name"
         }
       ]
     },
@@ -4600,6 +6173,20 @@
         {
           "name": "name",
           "description": "Interface name"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -4679,6 +6266,17 @@
           "name": "reoptimize-paths",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -4709,6 +6307,20 @@
         },
         {
           "name": "port-type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-port-type"
+        },
+        {
+          "name": "dr-address"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -4792,6 +6404,23 @@
           "name": "verify-server-certificate",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-crypto"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "tls-auth"
+        },
+        {
+          "name": "tls-crypt"
+        }
       ]
     },
     {
@@ -4814,6 +6443,30 @@
         {
           "name": "user",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "client-address"
+        },
+        {
+          "name": "encoding"
+        },
+        {
+          "name": "hw-crypto"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "uptime"
         }
       ]
     },
@@ -4911,6 +6564,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -5020,6 +6681,14 @@
           "name": "user",
           "description": "User name to use for dialout"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5076,6 +6745,14 @@
         {
           "name": "ring-count",
           "description": "Number of rings to wait before answering"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -5159,6 +6836,17 @@
           "name": "user",
           "description": "User name to use for dialout"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5185,6 +6873,39 @@
         {
           "name": "user",
           "description": "A user name"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "encoding",
+          "description": "Encryption being used in this connection"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "mru"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "remote-address",
+          "description": "Client MAC address"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "uptime",
+          "description": "Time the PPPoE client is associated with PPPoE server"
+        },
+        {
+          "name": "vid"
         }
       ]
     },
@@ -5255,6 +6976,14 @@
           "name": "service-name",
           "description": "Service name"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -5322,6 +7051,14 @@
           "name": "user",
           "description": "User name to use for dialout"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5344,6 +7081,33 @@
         {
           "name": "user",
           "description": "User name"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "client-address",
+          "description": "IP address of the connected client"
+        },
+        {
+          "name": "encoding",
+          "description": "Encryption being used in this connection"
+        },
+        {
+          "name": "mru"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "uptime",
+          "description": "shows how long the client is connected"
         }
       ]
     },
@@ -5469,6 +7233,17 @@
           "name": "verify-server-certificate",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-crypto"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5491,6 +7266,30 @@
         {
           "name": "user",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "client-address"
+        },
+        {
+          "name": "encoding"
+        },
+        {
+          "name": "hw-crypto"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "uptime"
         }
       ]
     },
@@ -5580,6 +7379,17 @@
           "name": "name",
           "description": "Interface name"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "dhcp-address"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5644,6 +7454,27 @@
         {
           "name": "vlan-id",
           "description": "Virtual LAN identificator or tag that is used to distinguish VLANs"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "mac-address",
+          "description": "MAC address of the VLAN interface"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -5712,6 +7543,26 @@
         },
         {
           "name": "vpls-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bgp-signaled"
+        },
+        {
+          "name": "bgp-vpls"
+        },
+        {
+          "name": "bgp-vpls-prfx"
+        },
+        {
+          "name": "cisco-bgp-signaled"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -5813,6 +7664,42 @@
         {
           "name": "vrid",
           "description": "Virtual Router Identificator"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "backup",
+          "description": "Backup VRRP router"
+        },
+        {
+          "name": "failure"
+        },
+        {
+          "name": "grp-authority"
+        },
+        {
+          "name": "grp-member"
+        },
+        {
+          "name": "invalid",
+          "description": "Invalid VRRP router"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "master",
+          "description": "Master VRRP router"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -5918,6 +7805,23 @@
         {
           "name": "vteps-ip-version"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -5938,6 +7842,14 @@
         },
         {
           "name": "remote-ip"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hw-offloaded"
         }
       ]
     },
@@ -6411,6 +8323,32 @@
           "name": "steering.wnm",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bound"
+        },
+        {
+          "name": "cap"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "master"
+        },
+        {
+          "name": "network"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -6454,6 +8392,11 @@
         {
           "name": "username-format",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -6519,6 +8462,20 @@
         },
         {
           "name": "vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "last-logged-in"
+        },
+        {
+          "name": "last-logged-out"
+        },
+        {
+          "name": "match-count"
         }
       ]
     },
@@ -6646,6 +8603,11 @@
         },
         {
           "name": "width"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -7079,6 +9041,11 @@
         {
           "name": "tx-power"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -7121,6 +9088,11 @@
         },
         {
           "name": "vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -7242,6 +9214,11 @@
         },
         {
           "name": "wan-uplink-load"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -7600,6 +9577,14 @@
           "name": "steering.wnm",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "managed"
+        }
       ]
     },
     {
@@ -7682,6 +9667,14 @@
           "name": "security.authentication-types",
           "description": "wpa-psk|wpa2-psk|wpa2-psk-sha2|wpa-eap|wpa2-eap|wpa3-psk|owe|wpa3-eap|wpa3-eap-192[,SecurityAuthenticationTypes*]"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "managed"
+        }
       ]
     },
     {
@@ -7737,6 +9730,11 @@
         },
         {
           "name": "supported-hw-caps"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -7882,6 +9880,11 @@
         {
           "name": "wps"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -7913,6 +9916,14 @@
         },
         {
           "name": "vlan-id"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "expired"
         }
       ]
     },
@@ -7967,6 +9978,11 @@
           "name": "wnm",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -7998,6 +10014,17 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "public-key"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -8070,6 +10097,26 @@
         {
           "name": "responder",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-endpoint-address"
+        },
+        {
+          "name": "current-endpoint-port"
+        },
+        {
+          "name": "last-handshake"
+        },
+        {
+          "name": "rx"
+        },
+        {
+          "name": "tx"
         }
       ]
     },
@@ -8414,6 +10461,24 @@
         {
           "name": "wps-mode"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "interface-type",
+          "description": "Type and model of the wireless adapter"
+        },
+        {
+          "name": "pci-info"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -8484,6 +10549,11 @@
         },
         {
           "name": "vlan-mode"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -8599,6 +10669,11 @@
         {
           "name": "width"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -8699,6 +10774,11 @@
         },
         {
           "name": "wireless-protocol"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -8820,6 +10900,11 @@
         {
           "name": "wan-uplink-load"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -8923,6 +11008,18 @@
         {
           "name": "tx-radio",
           "description": "Which radio should be used for transmitting frames"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "mac-address",
+          "description": "MAC address of the receiving wireless card in the set"
+        },
+        {
+          "name": "running"
         }
       ]
     },
@@ -9071,6 +11168,14 @@
           "name": "wpa2-pre-shared-key",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -9179,6 +11284,17 @@
           "name": "wds-address",
           "description": "MAC address of the remote WDS host"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -9201,6 +11317,14 @@
           "name": "name",
           "description": "Interface name"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "running"
+        }
       ]
     },
     {
@@ -9216,6 +11340,11 @@
         },
         {
           "name": "type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -9241,6 +11370,11 @@
           "description": "Defines whether item is ignored or used",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -9261,6 +11395,11 @@
         {
           "name": "type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -9280,6 +11419,11 @@
         },
         {
           "name": "type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -9325,6 +11469,11 @@
         },
         {
           "name": "up-port"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -9389,6 +11538,11 @@
           "name": "ip-range",
           "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ] (IP address range)"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -9449,6 +11603,17 @@
           "name": "will-topic",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "\"Will message enabled\""
+        },
+        {
+          "name": "about"
+        },
+        {
+          "name": "connected"
+        }
       ]
     },
     {
@@ -9467,6 +11632,11 @@
         {
           "name": "topic",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -9547,6 +11717,24 @@
           "name": "network",
           "description": "Network prefix"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-interface",
+          "description": "Actual interfaces"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "slave"
+        },
+        {
+          "name": "vrf"
+        }
       ]
     },
     {
@@ -9577,6 +11765,26 @@
         {
           "name": "published",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "complete"
+        },
+        {
+          "name": "dhcp"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "vrf"
         }
       ]
     },
@@ -9636,6 +11844,26 @@
         {
           "name": "path"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "direct-url"
+        },
+        {
+          "name": "downloads"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "key"
+        },
+        {
+          "name": "url"
+        }
       ]
     },
     {
@@ -9691,6 +11919,20 @@
         {
           "name": "public-key",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "client-address"
+        },
+        {
+          "name": "file-access-token"
         }
       ]
     },
@@ -9761,6 +12003,70 @@
           "name": "vlan-priority",
           "description": "Priority of outgoing packets; applicable for VLAN interface only"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "address",
+          "description": "IP address and netmask, which is assigned to DHCP Client from the Server"
+        },
+        {
+          "name": "caps-managers"
+        },
+        {
+          "name": "custom-hostname-suffix"
+        },
+        {
+          "name": "custom-source-mac-address"
+        },
+        {
+          "name": "dhcp-server",
+          "description": "IP address of the DHCP Server"
+        },
+        {
+          "name": "expires-after",
+          "description": "Time after which the lease expires"
+        },
+        {
+          "name": "gateway",
+          "description": "IP address of the gateway which is assigned by DHCP Server"
+        },
+        {
+          "name": "invalid",
+          "description": "Defines whether the DHCP client is invalid or not"
+        },
+        {
+          "name": "netmask",
+          "description": "Network mask of the IP assigned to DHCP client"
+        },
+        {
+          "name": "primary-dns",
+          "description": "IP address of the primary DNS server, assigned by the DHCP Server"
+        },
+        {
+          "name": "primary-ntp",
+          "description": "IP address of the primary NTP server, assigned by the DHCP Server"
+        },
+        {
+          "name": "reconfigure-key"
+        },
+        {
+          "name": "reconfigure-last-counter"
+        },
+        {
+          "name": "secondary-dns",
+          "description": "IP address of the secondary DNS server, assigned by DHCP Server"
+        },
+        {
+          "name": "secondary-ntp",
+          "description": "IP address of the secondary NTP server, assigned by DHCP Server"
+        },
+        {
+          "name": "status",
+          "description": "Shows the status of DHCP Client"
+        }
       ]
     },
     {
@@ -9780,6 +12086,17 @@
         {
           "name": "value",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "raw-value"
         }
       ]
     },
@@ -9825,6 +12142,15 @@
         {
           "name": "relay-info-remote-id",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid",
+          "description": "An invalid DHCP relay"
         }
       ]
     },
@@ -9953,6 +12279,15 @@
           "name": "use-reconfigure",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid",
+          "description": "Find or not an invalid DHCP server"
+        }
       ]
     },
     {
@@ -9982,6 +12317,18 @@
         {
           "name": "valid-server",
           "description": "List of MAC addresses of valid DHCP servers"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "unknown-server",
+          "description": "MAC address of the unknown server"
         }
       ]
     },
@@ -10094,6 +12441,82 @@
           "description": "Use source mac address instead",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-address",
+          "description": "Actual IP address for this lease"
+        },
+        {
+          "name": "active-agent-circuit-id"
+        },
+        {
+          "name": "active-agent-circuit-id-ascii"
+        },
+        {
+          "name": "active-agent-remote-id"
+        },
+        {
+          "name": "active-agent-remote-id-ascii"
+        },
+        {
+          "name": "active-client-id",
+          "description": "Actual client-id of the client"
+        },
+        {
+          "name": "active-mac-address",
+          "description": "Actual MAC address of the client"
+        },
+        {
+          "name": "active-server",
+          "description": "Actual dhcp server, which serves this client"
+        },
+        {
+          "name": "age"
+        },
+        {
+          "name": "blocked",
+          "description": "Whether the lease is blocked"
+        },
+        {
+          "name": "class-id",
+          "description": "DHCP option 60 from last received DHCP request"
+        },
+        {
+          "name": "expires-after",
+          "description": "Time until lease expires"
+        },
+        {
+          "name": "host-name",
+          "description": "Host name option from last received DHCP request"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "radius",
+          "description": "Whether the lease is set by RADIUS server"
+        },
+        {
+          "name": "reconfigure-key"
+        },
+        {
+          "name": "reconfigure-last-sent"
+        },
+        {
+          "name": "reconfigure-status"
+        },
+        {
+          "name": "src-mac-address",
+          "description": "Source MAC address"
+        },
+        {
+          "name": "status",
+          "description": "Lease status"
+        }
       ]
     },
     {
@@ -10132,6 +12555,11 @@
         {
           "name": "value",
           "description": "contents of option to match as string or hex with 0x prefix"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -10199,6 +12627,11 @@
           "name": "wins-server",
           "description": "WINS server"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -10225,6 +12658,14 @@
           "name": "value",
           "description": "0x - exact hex value, '' - string or IP address value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "raw-value"
+        }
       ]
     },
     {
@@ -10240,6 +12681,11 @@
         },
         {
           "name": "options"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -10336,6 +12782,17 @@
           "name": "url",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "match-count"
+        },
+        {
+          "name": "name-count"
+        }
       ]
     },
     {
@@ -10364,6 +12821,11 @@
         {
           "name": "verify-doh-cert",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -10444,6 +12906,11 @@
         {
           "name": "type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -10472,6 +12939,14 @@
         {
           "name": "timeout",
           "description": "0s..35w3d13h13m56s (time interval)"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "creation-time"
         }
       ]
     },
@@ -10666,6 +13141,20 @@
         },
         {
           "name": "ttl"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
         }
       ]
     },
@@ -10997,6 +13486,20 @@
         {
           "name": "ttl"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -11013,6 +13516,11 @@
         {
           "name": "regexp",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -11297,6 +13805,22 @@
         {
           "name": "ttl"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "Count of bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets",
+          "description": "Count of packets"
+        }
       ]
     },
     {
@@ -11548,6 +14072,22 @@
         {
           "name": "ttl"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "Count of bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets",
+          "description": "Count of packets"
+        }
       ]
     },
     {
@@ -11714,6 +14254,20 @@
         {
           "name": "ttl"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -11755,6 +14309,25 @@
           "name": "profile",
           "description": "Configuration for hotspot server"
         }
+      ],
+      "readonly": [
+        {
+          "name": "HTTPS",
+          "description": "Whether the HTTPS service is running on the hotspot interface"
+        },
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "ip-of-dns-name",
+          "description": "IP address of the HotSpot gateway's DNS name set in the HotSpot interface profile"
+        },
+        {
+          "name": "proxy-status"
+        }
       ]
     },
     {
@@ -11789,6 +14362,18 @@
         {
           "name": "type",
           "description": "Type of the static binding entry"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "blocked"
+        },
+        {
+          "name": "bypassed",
+          "description": "Whether the client was excluded from loggin in to HotSpot system"
         }
       ]
     },
@@ -11900,6 +14485,15 @@
           "description": "Use RADIUS for AAA",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default",
+          "description": "Default profile"
+        }
       ]
     },
     {
@@ -11967,6 +14561,34 @@
         {
           "name": "server",
           "description": "Which server is this user allowed to log in to"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes-in",
+          "description": "Total bytes received from user"
+        },
+        {
+          "name": "bytes-out",
+          "description": "Total bytes sent to user"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "packets-in",
+          "description": "Total packets received from user"
+        },
+        {
+          "name": "packets-out",
+          "description": "Total packets sent to user"
+        },
+        {
+          "name": "uptime",
+          "description": "Current session time for this IP address"
         }
       ]
     },
@@ -12079,6 +14701,15 @@
           "description": "Whether to use transparent HTTP proxy for the authorized users of this profile",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default",
+          "description": "Default profile"
+        }
       ]
     },
     {
@@ -12122,6 +14753,18 @@
         {
           "name": "src-address",
           "description": "IP address of the user sending the request"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "dst-address",
+          "description": "IP address of the destination web server"
+        },
+        {
+          "name": "hits"
         }
       ]
     },
@@ -12172,6 +14815,14 @@
         {
           "name": "src-address-list"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -12180,6 +14831,68 @@
         {
           "name": "comment",
           "description": "Short description of the item"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "dynamic-address"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "local-address"
+        },
+        {
+          "name": "natt-peer"
+        },
+        {
+          "name": "ph2-total"
+        },
+        {
+          "name": "port"
+        },
+        {
+          "name": "ppk"
+        },
+        {
+          "name": "remote-address"
+        },
+        {
+          "name": "responder"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-packets"
+        },
+        {
+          "name": "side"
+        },
+        {
+          "name": "spii"
+        },
+        {
+          "name": "spir"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-packets"
+        },
+        {
+          "name": "uptime"
         }
       ]
     },
@@ -12257,6 +14970,11 @@
           "name": "username",
           "description": "EAP or XAuth user"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -12312,6 +15030,14 @@
           "name": "use-responder-dns",
           "description": "if the dns servers sent should be used by the initiator"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -12362,6 +15088,17 @@
           "name": "send-initial-contact",
           "description": "Send or not initial contact",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-address"
+        },
+        {
+          "name": "responder"
         }
       ]
     },
@@ -12437,6 +15174,34 @@
           "description": "Defines whether tunnel mode is enabled or disabled",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "active-interface"
+        },
+        {
+          "name": "backup"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "invalid",
+          "description": "Find or not an invalid policy"
+        },
+        {
+          "name": "ph2-count"
+        },
+        {
+          "name": "ph2-state",
+          "description": "Progress of key establishing"
+        }
       ]
     },
     {
@@ -12452,6 +15217,14 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -12506,6 +15279,14 @@
           "name": "proposal-check",
           "description": "Lifetime check logic (IKEv1 only)"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -12540,6 +15321,14 @@
         {
           "name": "pfs-group",
           "description": "Diffie-Helman group used for Perfect Forward Secrecy"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -12637,6 +15426,26 @@
           "name": "wed",
           "description": "Time with internet access on Wednesday"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "blocked"
+        },
+        {
+          "name": "pause-left"
+        },
+        {
+          "name": "pause-till"
+        },
+        {
+          "name": "paused"
+        },
+        {
+          "name": "rate-limited"
+        }
       ]
     },
     {
@@ -12659,6 +15468,41 @@
         {
           "name": "user",
           "description": "User of device"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "activity"
+        },
+        {
+          "name": "blocked"
+        },
+        {
+          "name": "bytes-down"
+        },
+        {
+          "name": "bytes-up"
+        },
+        {
+          "name": "idle-time"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "ip-address"
+        },
+        {
+          "name": "limited"
+        },
+        {
+          "name": "rate-down"
+        },
+        {
+          "name": "rate-up"
         }
       ]
     },
@@ -12688,6 +15532,14 @@
         },
         {
           "name": "path"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "status"
         }
       ]
     },
@@ -12729,6 +15581,11 @@
         },
         {
           "name": "type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -12807,6 +15664,11 @@
           "name": "unpacking",
           "description": "Specifies the unpacking mode"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -12827,6 +15689,21 @@
         {
           "name": "ranges",
           "description": "IP pool's ranges"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "available"
+        },
+        {
+          "name": "total"
+        },
+        {
+          "name": "used",
+          "description": "Used pools"
         }
       ]
     },
@@ -12937,6 +15814,14 @@
         {
           "name": "src-address"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hits"
+        }
       ]
     },
     {
@@ -12975,6 +15860,14 @@
         },
         {
           "name": "src-address"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hits"
         }
       ]
     },
@@ -13015,6 +15908,14 @@
         {
           "name": "src-address"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hits"
+        }
       ]
     },
     {
@@ -13045,6 +15946,11 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -13093,6 +15999,62 @@
         },
         {
           "name": "vrf-interface"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "bgp",
+          "description": "Find or not BGP routing protocol"
+        },
+        {
+          "name": "bgp-mpls-vpn"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "dhcp"
+        },
+        {
+          "name": "ecmp"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "immediate-gw"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "is-is"
+        },
+        {
+          "name": "local-address"
+        },
+        {
+          "name": "modem"
+        },
+        {
+          "name": "ospf",
+          "description": "Find or not OSPF routing protocol"
+        },
+        {
+          "name": "rip",
+          "description": "Find or not RIP routing protocol"
+        },
+        {
+          "name": "static"
+        },
+        {
+          "name": "vpn"
         }
       ]
     },
@@ -13267,6 +16229,14 @@
         {
           "name": "valid-users"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -13293,6 +16263,14 @@
         {
           "name": "read-only",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -13359,6 +16337,11 @@
           "name": "src-port",
           "description": "Source port"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -13384,6 +16367,11 @@
         {
           "name": "rate-limit",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -13424,6 +16412,11 @@
         {
           "name": "socks5-user",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -13505,6 +16498,14 @@
         {
           "name": "req-filename",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "hits"
         }
       ]
     },
@@ -13731,6 +16732,11 @@
         {
           "name": "version"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -13772,6 +16778,11 @@
           "name": "type",
           "description": "Interface type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -13793,6 +16804,14 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "builtin"
         }
       ]
     },
@@ -13837,6 +16856,38 @@
         {
           "name": "no-dad",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-interface"
+        },
+        {
+          "name": "deprecated"
+        },
+        {
+          "name": "global"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "link-local"
+        },
+        {
+          "name": "preferred"
+        },
+        {
+          "name": "slave"
+        },
+        {
+          "name": "valid"
+        },
+        {
+          "name": "vrf"
         }
       ]
     },
@@ -13935,6 +16986,35 @@
           "name": "validate-server-duid",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "address"
+        },
+        {
+          "name": "dhcp-server-v6"
+        },
+        {
+          "name": "duid"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "prefix"
+        },
+        {
+          "name": "reconfigure-key"
+        },
+        {
+          "name": "reconfigure-last-counter"
+        },
+        {
+          "name": "status"
+        }
       ]
     },
     {
@@ -13954,6 +17034,17 @@
         {
           "name": "value",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "raw-value"
         }
       ]
     },
@@ -13998,6 +17089,14 @@
           "description": "Add routes to valid bindings found in reply messages",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -14022,6 +17121,17 @@
         {
           "name": "value",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "raw-value"
         }
       ]
     },
@@ -14113,6 +17223,17 @@
           "name": "use-reconfigure",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "duid"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -14179,6 +17300,44 @@
           "name": "server",
           "description": "Name of the server that can offer this binding to the client"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-server"
+        },
+        {
+          "name": "client-address"
+        },
+        {
+          "name": "expires-after"
+        },
+        {
+          "name": "fqdn"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "radius"
+        },
+        {
+          "name": "reconfigure-key"
+        },
+        {
+          "name": "reconfigure-last-sent"
+        },
+        {
+          "name": "reconfigure-status"
+        },
+        {
+          "name": "status"
+        }
       ]
     },
     {
@@ -14199,6 +17358,14 @@
           "name": "value",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "raw-value"
+        }
       ]
     },
     {
@@ -14214,6 +17381,11 @@
         },
         {
           "name": "options"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -14244,6 +17416,14 @@
           "name": "timeout",
           "description": "time interval",
           "duration": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "creation-time"
         }
       ]
     },
@@ -14427,6 +17607,20 @@
         },
         {
           "name": "tos"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
         }
       ]
     },
@@ -14651,6 +17845,20 @@
         {
           "name": "tos"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -14832,6 +18040,20 @@
         {
           "name": "tos"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -14988,6 +18210,20 @@
         {
           "name": "tos"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -15055,6 +18291,17 @@
         {
           "name": "retransmit-interval"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -15098,6 +18345,14 @@
         {
           "name": "valid-lifetime"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -15139,6 +18394,11 @@
         {
           "name": "interface"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -15178,6 +18438,20 @@
           "name": "mac-address",
           "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "router"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "vrf"
+        }
       ]
     },
     {
@@ -15201,6 +18475,23 @@
         },
         {
           "name": "prefix-length"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-prefix"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "preferred-lifetime"
+        },
+        {
+          "name": "valid-lifetime"
         }
       ]
     },
@@ -15246,6 +18537,59 @@
         },
         {
           "name": "vrf-interface"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "bgp"
+        },
+        {
+          "name": "bgp-mpls-vpn"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "dhcp"
+        },
+        {
+          "name": "ecmp"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "immediate-gw"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "is-is"
+        },
+        {
+          "name": "modem"
+        },
+        {
+          "name": "ospf"
+        },
+        {
+          "name": "rip"
+        },
+        {
+          "name": "slaac"
+        },
+        {
+          "name": "static"
+        },
+        {
+          "name": "vpn"
         }
       ]
     },
@@ -15321,6 +18665,14 @@
         {
           "name": "mpls-mtu"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "builtin"
+        }
       ]
     },
     {
@@ -15370,6 +18722,14 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -15398,6 +18758,11 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -15425,6 +18790,11 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -15464,6 +18834,11 @@
         {
           "name": "transport-addresses"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -15488,6 +18863,35 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "adv-path"
+        },
+        {
+          "name": "egress"
+        },
+        {
+          "name": "gateway"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "local"
+        },
+        {
+          "name": "peers"
+        },
+        {
+          "name": "pw-fec"
+        },
+        {
+          "name": "vpls"
+        }
       ]
     },
     {
@@ -15509,6 +18913,53 @@
         },
         {
           "name": "transport"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-connect"
+        },
+        {
+          "name": "addresses"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "local-transport"
+        },
+        {
+          "name": "on-demand"
+        },
+        {
+          "name": "operational"
+        },
+        {
+          "name": "passive"
+        },
+        {
+          "name": "passive-wait"
+        },
+        {
+          "name": "path-vector-limit"
+        },
+        {
+          "name": "peer"
+        },
+        {
+          "name": "sending-targeted-hello"
+        },
+        {
+          "name": "throttled"
+        },
+        {
+          "name": "used-afi"
+        },
+        {
+          "name": "vpls"
         }
       ]
     },
@@ -15537,6 +18988,26 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "path"
+        },
+        {
+          "name": "peer"
+        },
+        {
+          "name": "pw-fec"
+        },
+        {
+          "name": "vpls"
+        }
       ]
     },
     {
@@ -15564,6 +19035,14 @@
         },
         {
           "name": "set-mark"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "packets"
         }
       ]
     },
@@ -15634,6 +19113,29 @@
           "name": "use-udp",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "lih"
+        },
+        {
+          "name": "local-address-ip"
+        },
+        {
+          "name": "local-address-ip6"
+        },
+        {
+          "name": "remaining-bw"
+        },
+        {
+          "name": "remaining-bw-prios"
+        }
       ]
     },
     {
@@ -15682,6 +19184,11 @@
         {
           "name": "use-cspf",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -15769,6 +19276,35 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "forwarding"
+        },
+        {
+          "name": "forwarding-on"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "primary"
+        },
+        {
+          "name": "primary-pending"
+        },
+        {
+          "name": "secondary"
+        },
+        {
+          "name": "secondary-pending"
+        },
+        {
+          "name": "session"
+        }
       ]
     },
     {
@@ -15809,6 +19345,17 @@
         {
           "name": "version"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "openflow-fast-path-bytes"
+        },
+        {
+          "name": "openflow-fast-path-packets"
+        }
       ]
     },
     {
@@ -15832,6 +19379,26 @@
         },
         {
           "name": "switch"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-packets"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-packets"
         }
       ]
     },
@@ -15868,6 +19435,29 @@
         },
         {
           "name": "remote-addresses"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "active-peer"
+        },
+        {
+          "name": "active-peer-port"
+        },
+        {
+          "name": "busy"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "logging-active"
         }
       ]
     },
@@ -15911,6 +19501,11 @@
         {
           "name": "secret",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -16052,6 +19647,15 @@
           "name": "wins-server",
           "description": "Windows Internet Naming Service server"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default",
+          "description": "Default profile"
+        }
       ]
     },
     {
@@ -16113,6 +19717,20 @@
         {
           "name": "service",
           "description": "Specifies service that will use this user"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "last-caller-id"
+        },
+        {
+          "name": "last-disconnect-reason"
+        },
+        {
+          "name": "last-logged-out"
         }
       ]
     },
@@ -16214,6 +19832,76 @@
           "name": "total-queue",
           "description": "Queuing discipline to use for upload and download traffic"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "The count of bytes"
+        },
+        {
+          "name": "dropped",
+          "description": "Count of dropped packets"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packet-rate",
+          "description": "Data rate in packets per second"
+        },
+        {
+          "name": "packets",
+          "description": "The count of packets"
+        },
+        {
+          "name": "pcq-queues"
+        },
+        {
+          "name": "queued-bytes",
+          "description": "Amount of data waiting in a queue"
+        },
+        {
+          "name": "queued-packets",
+          "description": "Number of enqueued packets"
+        },
+        {
+          "name": "rate",
+          "description": "Data rate in bits/s"
+        },
+        {
+          "name": "total-bytes",
+          "description": "Total count of bytes"
+        },
+        {
+          "name": "total-dropped",
+          "description": "Total count of dropped packets"
+        },
+        {
+          "name": "total-packet-rate",
+          "description": "Total data rate in packets per second"
+        },
+        {
+          "name": "total-packets",
+          "description": "Total count of packets"
+        },
+        {
+          "name": "total-pcq-queues"
+        },
+        {
+          "name": "total-queued-bytes",
+          "description": "Total amount of data waiting in a queue"
+        },
+        {
+          "name": "total-queued-packets",
+          "description": "Total number of enqueued packets"
+        },
+        {
+          "name": "total-rate",
+          "description": "Total data rate in bits/s"
+        }
       ]
     },
     {
@@ -16270,6 +19958,45 @@
         {
           "name": "queue",
           "description": "Queue type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bytes",
+          "description": "The count of bytes"
+        },
+        {
+          "name": "dropped",
+          "description": "Count of dropped packets"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "packet-rate",
+          "description": "Data rate in packets per second"
+        },
+        {
+          "name": "packets",
+          "description": "The count of packets"
+        },
+        {
+          "name": "pcq-queues"
+        },
+        {
+          "name": "queued-bytes",
+          "description": "Amount of data waiting in a queue"
+        },
+        {
+          "name": "queued-packets",
+          "description": "Number of enqueued packets"
+        },
+        {
+          "name": "rate",
+          "description": "Data rate in bits/s"
         }
       ]
     },
@@ -16461,6 +20188,14 @@
           "name": "sfq-perturb",
           "description": "Amount of data in bytes that can be sent in one round-robin round"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -16533,6 +20268,14 @@
           "name": "timeout",
           "description": "Time limit how long the radius client will try to connect to the radius server"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "status"
+        }
       ]
     },
     {
@@ -16592,6 +20335,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -16796,6 +20547,17 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "local.default-address"
+        }
       ]
     },
     {
@@ -16832,6 +20594,11 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -16878,6 +20645,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17038,6 +20813,17 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -17101,6 +20887,17 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-peers"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -17150,6 +20947,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17210,6 +21015,14 @@
           "name": "use-hold",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -17234,6 +21047,11 @@
         {
           "name": "regexp",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -17260,6 +21078,11 @@
           "name": "regexp",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -17285,6 +21108,11 @@
           "name": "regexp",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -17306,6 +21134,11 @@
         {
           "name": "range"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -17326,6 +21159,14 @@
         },
         {
           "name": "rule"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17366,6 +21207,14 @@
         {
           "name": "do-where"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -17391,6 +21240,11 @@
         },
         {
           "name": "sources"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -17421,6 +21275,17 @@
         },
         {
           "name": "select-from-vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "dynamic-id"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17487,6 +21352,38 @@
           "name": "upstream",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "state.querier"
+        },
+        {
+          "name": "state.query-interval"
+        },
+        {
+          "name": "state.robustness"
+        },
+        {
+          "name": "state.rx-bytes"
+        },
+        {
+          "name": "state.rx-packets"
+        },
+        {
+          "name": "state.source-ip-address"
+        },
+        {
+          "name": "state.tx-bytes"
+        },
+        {
+          "name": "state.tx-packets"
+        }
       ]
     },
     {
@@ -17511,6 +21408,26 @@
         },
         {
           "name": "upstream-interface"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "active-downstream-interfaces"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "packets"
+        },
+        {
+          "name": "wrong-packets"
         }
       ]
     },
@@ -17603,6 +21520,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17704,6 +21629,14 @@
         {
           "name": "ptp.l2.psnp-interval"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -17742,6 +21675,17 @@
         {
           "name": "type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "transit-capable"
+        }
       ]
     },
     {
@@ -17768,6 +21712,14 @@
         },
         {
           "name": "prefix"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17831,6 +21783,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -17908,6 +21868,23 @@
         {
           "name": "vlink-transit-area"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bdr"
+        },
+        {
+          "name": "dr"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "vlink-remote-address"
+        }
       ]
     },
     {
@@ -17980,6 +21957,14 @@
           "name": "use-bfd",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -18007,6 +21992,14 @@
           "name": "poll-interval",
           "description": "time interval",
           "duration": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -18036,6 +22029,17 @@
         {
           "name": "scope6"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "state"
+        }
       ]
     },
     {
@@ -18060,6 +22064,14 @@
         },
         {
           "name": "priority"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -18092,6 +22104,11 @@
         },
         {
           "name": "robustness"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -18142,6 +22159,14 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -18195,6 +22220,14 @@
         {
           "name": "source-addresses"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -18217,6 +22250,14 @@
         },
         {
           "name": "instance"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -18266,6 +22307,11 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -18310,6 +22356,11 @@
           "name": "use-bfd",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -18336,6 +22387,11 @@
         {
           "name": "valid-till"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -18351,6 +22407,11 @@
         },
         {
           "name": "instance"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -18389,6 +22450,11 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -18434,6 +22500,17 @@
         },
         {
           "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "inactive"
         }
       ]
     },
@@ -18486,6 +22563,17 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "used"
         }
       ]
     },
@@ -18581,6 +22669,14 @@
           "name": "write-access",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        }
       ]
     },
     {
@@ -18601,6 +22697,11 @@
         {
           "name": "user",
           "description": "Name of the user will be forwarded"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -18661,6 +22762,30 @@
         {
           "name": "term",
           "description": "Name of the terminal"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "free",
+          "description": "Console is ready for use"
+        },
+        {
+          "name": "used",
+          "description": "Console is in use"
+        },
+        {
+          "name": "vcno",
+          "description": "Number of virtual console"
+        },
+        {
+          "name": "wedged",
+          "description": "Console is currently not available"
         }
       ]
     },
@@ -18813,6 +22938,19 @@
         {
           "name": "type"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "qkd-cache-state",
+          "description": "number of current unused keys in cache"
+        },
+        {
+          "name": "qkd-total-keys-received",
+          "description": "total number of received keys"
+        }
       ]
     },
     {
@@ -18838,6 +22976,14 @@
         },
         {
           "name": "type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -18875,6 +23021,20 @@
         },
         {
           "name": "topics"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "managed"
         }
       ]
     },
@@ -18971,6 +23131,17 @@
         {
           "name": "vrf"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "managed"
+        }
       ]
     },
     {
@@ -19039,6 +23210,14 @@
         {
           "name": "min-poll"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "resolved-address"
+        }
       ]
     },
     {
@@ -19054,6 +23233,11 @@
         {
           "name": "key-val",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -19137,6 +23321,11 @@
         {
           "name": "user",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -19352,6 +23541,21 @@
           "name": "start-time",
           "description": "Time of first execution"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "next-run"
+        },
+        {
+          "name": "owner"
+        },
+        {
+          "name": "run-count",
+          "description": "Number of times event was triggered"
+        }
       ]
     },
     {
@@ -19380,6 +23584,22 @@
         {
           "name": "source",
           "description": "The script itself"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "last-started",
+          "description": "Date and time when the script has been last invoked"
+        },
+        {
+          "name": "run-count",
+          "description": "Usage counter"
         }
       ]
     },
@@ -19419,6 +23639,38 @@
         {
           "name": "port",
           "description": "Serial port UPS is connected to"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "load"
+        },
+        {
+          "name": "manufacture-date"
+        },
+        {
+          "name": "model"
+        },
+        {
+          "name": "nominal-battery-voltage"
+        },
+        {
+          "name": "offline-after"
+        },
+        {
+          "name": "on-line"
+        },
+        {
+          "name": "serial"
+        },
+        {
+          "name": "version"
         }
       ]
     },
@@ -19546,6 +23798,20 @@
         {
           "name": "pcap-file-stop-size"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "access-session-id"
+        },
+        {
+          "name": "bytes"
+        },
+        {
+          "name": "packets"
+        }
       ]
     },
     {
@@ -19618,6 +23884,11 @@
           "description": "Whether to store information about traffic on system drive or not",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -19650,6 +23921,11 @@
           "description": "Whether to store information about traffic on hard drive or not",
           "bool": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -19672,6 +23948,11 @@
           "name": "store-on-disk",
           "description": "Whether to store information about traffic on hard drive or not",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -19778,6 +24059,14 @@
           "name": "wait",
           "description": "if yes, use '/tool/netinstall/devices install' to proceed",
           "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
         }
       ]
     },
@@ -19931,6 +24220,73 @@
           "name": "up-script",
           "description": "Script that is started when host goes up"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "done-tests"
+        },
+        {
+          "name": "failed-tests"
+        },
+        {
+          "name": "http-resp-time"
+        },
+        {
+          "name": "http-status-code"
+        },
+        {
+          "name": "ip"
+        },
+        {
+          "name": "ip6"
+        },
+        {
+          "name": "loss-count"
+        },
+        {
+          "name": "loss-percent"
+        },
+        {
+          "name": "mail-servers"
+        },
+        {
+          "name": "name-servers"
+        },
+        {
+          "name": "response-count"
+        },
+        {
+          "name": "rtt-avg"
+        },
+        {
+          "name": "rtt-jitter"
+        },
+        {
+          "name": "rtt-max"
+        },
+        {
+          "name": "rtt-min"
+        },
+        {
+          "name": "rtt-stdev"
+        },
+        {
+          "name": "sent-count"
+        },
+        {
+          "name": "since",
+          "description": "When host changed it's state last time"
+        },
+        {
+          "name": "status",
+          "description": "State of the host"
+        },
+        {
+          "name": "tcp-connect-time"
+        }
       ]
     },
     {
@@ -19977,6 +24333,14 @@
         {
           "name": "secrets",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
         }
       ]
     },
@@ -20293,6 +24657,110 @@
         {
           "name": "vlan-protocol"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "assumed-interface"
+        },
+        {
+          "name": "assumed-ip-dscp"
+        },
+        {
+          "name": "assumed-ip-dst"
+        },
+        {
+          "name": "assumed-ip-frag-off"
+        },
+        {
+          "name": "assumed-ip-id"
+        },
+        {
+          "name": "assumed-ip-protocol"
+        },
+        {
+          "name": "assumed-ip-src"
+        },
+        {
+          "name": "assumed-ip-ttl"
+        },
+        {
+          "name": "assumed-ipv6-dst"
+        },
+        {
+          "name": "assumed-ipv6-flow-label"
+        },
+        {
+          "name": "assumed-ipv6-hop-limit"
+        },
+        {
+          "name": "assumed-ipv6-next-header"
+        },
+        {
+          "name": "assumed-ipv6-src"
+        },
+        {
+          "name": "assumed-ipv6-traffic-class"
+        },
+        {
+          "name": "assumed-mac-dst"
+        },
+        {
+          "name": "assumed-mac-protocol"
+        },
+        {
+          "name": "assumed-mac-src"
+        },
+        {
+          "name": "assumed-port"
+        },
+        {
+          "name": "assumed-raw-header"
+        },
+        {
+          "name": "assumed-tcp-ack"
+        },
+        {
+          "name": "assumed-tcp-data-offset"
+        },
+        {
+          "name": "assumed-tcp-dst-port"
+        },
+        {
+          "name": "assumed-tcp-flags"
+        },
+        {
+          "name": "assumed-tcp-src-port"
+        },
+        {
+          "name": "assumed-tcp-syn"
+        },
+        {
+          "name": "assumed-tcp-urgent-pointer"
+        },
+        {
+          "name": "assumed-tcp-window-size"
+        },
+        {
+          "name": "assumed-udp-checksum"
+        },
+        {
+          "name": "assumed-udp-dst-port"
+        },
+        {
+          "name": "assumed-udp-src-port"
+        },
+        {
+          "name": "assumed-vlan-id"
+        },
+        {
+          "name": "assumed-vlan-priority"
+        },
+        {
+          "name": "assumed-vlan-protocol"
+        }
       ]
     },
     {
@@ -20310,6 +24778,17 @@
         {
           "name": "name",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "first-header"
+        },
+        {
+          "name": "invalid"
         }
       ]
     },
@@ -20367,6 +24846,14 @@
         {
           "name": "udp-header-offset"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "header-length"
+        }
       ]
     },
     {
@@ -20405,6 +24892,17 @@
         {
           "name": "tx-template"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default-port"
+        },
+        {
+          "name": "invalid"
+        }
       ]
     },
     {
@@ -20442,6 +24940,14 @@
         {
           "name": "trigger",
           "description": "Condition on which to execute script"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
         }
       ]
     },
@@ -20533,6 +25039,17 @@
           "name": "password",
           "description": "User password"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "expired"
+        },
+        {
+          "name": "last-logged-in"
+        }
       ]
     },
     {
@@ -20622,6 +25139,20 @@
         {
           "name": "vendor-id"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "standard-name"
+        }
       ]
     },
     {
@@ -20702,6 +25233,11 @@
           "description": "time interval",
           "duration": true
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -20736,6 +25272,11 @@
           "name": "user-message",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -20765,6 +25306,11 @@
         {
           "name": "validity"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -20793,6 +25339,11 @@
         {
           "name": "weekdays",
           "description": "sunday|monday|tuesday|wednesday|thursday|friday|saturday[,Weekdays*]"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -20824,6 +25375,11 @@
         {
           "name": "shared-secret",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -20863,6 +25419,11 @@
         {
           "name": "shared-users"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -20886,6 +25447,17 @@
         {
           "name": "outer-auths",
           "description": "pap|chap|mschap1|mschap2|eap-tls|eap-ttls|eap-peap|eap-mschap2[,OuterAuths*]"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "default-name"
         }
       ]
     },
@@ -20932,6 +25504,11 @@
         {
           "name": "skin"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
       ]
     },
     {
@@ -20977,6 +25554,26 @@
         },
         {
           "name": "route-distance"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "identity.public"
+        },
+        {
+          "name": "moons"
+        },
+        {
+          "name": "online"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "tcp-fallback"
         }
       ]
     },
@@ -21034,6 +25631,14 @@
         {
           "name": "routes"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
       ]
     },
     {
@@ -21068,6 +25673,20 @@
         {
           "name": "zt-address",
           "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "lost"
         }
       ]
     },
@@ -21114,6 +25733,35 @@
           "name": "network",
           "description": "string value"
         }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bridge"
+        },
+        {
+          "name": "dhcp"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "mtu"
+        },
+        {
+          "name": "network-name"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "type"
+        }
       ]
     },
     {
@@ -21137,6 +25785,11 @@
         },
         {
           "name": "instance"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     }

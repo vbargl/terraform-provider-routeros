@@ -23,6 +23,8 @@ type Menu struct {
 	Ordered   bool    `json:"ordered,omitempty"`
 	Dynamic   bool    `json:"dynamic,omitempty"`
 	Fields    []Field `json:"fields"`
+	// ReadOnly properties can be read but not set, for example public-key.
+	ReadOnly []Field `json:"readonly,omitempty"`
 }
 
 type Field struct {
@@ -97,6 +99,11 @@ func extract(version string, sources []string, files []string) (*Schema, error) 
 	schema := &Schema{Version: version, Sources: sources}
 	for _, menu := range menus {
 		sort.Slice(menu.Fields, func(i, j int) bool { return menu.Fields[i].Name < menu.Fields[j].Name })
+		// A property that one dump can set is not read-only.
+		menu.ReadOnly = slices.DeleteFunc(menu.ReadOnly, func(r Field) bool {
+			return slices.ContainsFunc(menu.Fields, func(f Field) bool { return f.Name == r.Name })
+		})
+		sort.Slice(menu.ReadOnly, func(i, j int) bool { return menu.ReadOnly[i].Name < menu.ReadOnly[j].Name })
 		schema.Menus = append(schema.Menus, *menu)
 	}
 	sort.Slice(schema.Menus, func(i, j int) bool { return schema.Menus[i].Path < schema.Menus[j].Path })
@@ -173,6 +180,11 @@ func menuOf(path string, n node) *Menu {
 			menu.Fields = append(menu.Fields, field)
 		}
 	}
+	for name, property := range readable {
+		if !seen[name] && name != "dynamic" && name != ".id" {
+			menu.ReadOnly = append(menu.ReadOnly, Field{Name: name, Description: strings.Join(strings.Fields(property.Desc), " ")})
+		}
+	}
 	return menu
 }
 
@@ -187,6 +199,11 @@ func merge(menus map[string]*Menu, menu *Menu) {
 	for _, field := range menu.Fields {
 		if !slices.ContainsFunc(existing.Fields, func(f Field) bool { return f.Name == field.Name }) {
 			existing.Fields = append(existing.Fields, field)
+		}
+	}
+	for _, field := range menu.ReadOnly {
+		if !slices.ContainsFunc(existing.ReadOnly, func(f Field) bool { return f.Name == field.Name }) {
+			existing.ReadOnly = append(existing.ReadOnly, field)
 		}
 	}
 }
