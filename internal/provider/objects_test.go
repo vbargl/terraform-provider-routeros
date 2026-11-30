@@ -339,3 +339,77 @@ func TestNormalizationPreservesDrift(t *testing.T) {
 		}
 	}
 }
+
+func TestNATRuleMatchesPortsOnZeroTierScope(t *testing.T) {
+	var added []string
+	rule := map[string]string{".id": "*A"}
+	r := managedObject{definition: testDefinition(t, "nat_rule"), client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/interface/wireguard/print":
+			return nil, "", nil
+		case "/zerotier/interface/print":
+			if words[2] != "?name=zt1" {
+				t.Fatalf("unexpected scope query: %v", words)
+			}
+			return []map[string]string{{"name": "zt1"}}, "", nil
+		case "/ip/firewall/nat/add":
+			added = words
+			for _, word := range words[1:] {
+				field, value, _ := strings.Cut(strings.TrimPrefix(word, "="), "=")
+				rule[field] = value
+			}
+			rule["disabled"] = "false"
+			return nil, "*A", nil
+		case "/ip/firewall/nat/print":
+			return []map[string]string{rule}, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	})}
+	plan := objectPlan(t, &r, map[string]types.String{
+		"chain": types.StringValue("srcnat"), "action": types.StringValue("src-nat"),
+		"src-address": types.StringValue("172.23.0.0/16"), "dst-address": types.StringValue("172.27.27.9/32"),
+		"out-interface": types.StringValue("zt1"), "protocol": types.StringValue("tcp"), "dst-port": types.StringValue("443"),
+		"to-addresses": types.StringValue("172.27.27.2"), "disabled": types.StringValue("no"),
+	})
+	result := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema}}
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &result)
+	if result.Diagnostics.HasError() {
+		t.Fatal(result.Diagnostics)
+	}
+	if !slices.Contains(added, "=protocol=tcp") || !slices.Contains(added, "=dst-port=443") || slices.Contains(added, "=to-ports=") {
+		t.Fatalf("unexpected add: %v", added)
+	}
+}
+
+func TestRuleMatchValidation(t *testing.T) {
+	for _, test := range []struct {
+		definition string
+		values     map[string]types.String
+		wantPath   string
+	}{
+		{"nat_rule", map[string]types.String{"protocol": types.StringValue("icmp"), "to-ports": types.StringValue("8443")}, "protocol"},
+		{"firewall_rule", map[string]types.String{"src-port": types.StringValue("53")}, "protocol"},
+		{"firewall_rule", map[string]types.String{"connection-nat-state": types.StringValue("dstnat,masq")}, "connection_nat_state"},
+		{"firewall_rule", map[string]types.String{"connection-state": types.StringValue("established,closed")}, "connection_state"},
+	} {
+		t.Run(test.definition+"/"+test.wantPath, func(t *testing.T) {
+			r := managedObject{definition: testDefinition(t, test.definition)}
+			plan := objectPlan(t, &r, test.values)
+			var result resource.ValidateConfigResponse
+			r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &result)
+			if len(result.Diagnostics) != 1 {
+				t.Fatalf("expected one diagnostic: %v", result.Diagnostics)
+			}
+			if diagnostic, ok := result.Diagnostics[0].(diag.DiagnosticWithPath); !ok || diagnostic.Path().String() != test.wantPath {
+				t.Errorf("expected diagnostic at %s: %v", test.wantPath, result.Diagnostics)
+			}
+		})
+	}
+	r := managedObject{definition: testDefinition(t, "firewall_rule")}
+	plan := objectPlan(t, &r, map[string]types.String{"connection-nat-state": types.StringValue("!dstnat"), "connection-state": types.StringValue("established,related")})
+	var result resource.ValidateConfigResponse
+	r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &result)
+	if result.Diagnostics.HasError() {
+		t.Fatal(result.Diagnostics)
+	}
+}

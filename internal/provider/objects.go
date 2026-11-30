@@ -35,8 +35,8 @@ var objects = []definition{
 	{name: "dhcp_server", menu: "/ip/dhcp-server", required: []string{"name", "interface", "address-pool", "lease-time"}, optional: []string{"comment", "disabled=no"}},
 	{name: "dhcp_network", menu: "/ip/dhcp-server/network", required: []string{"address", "gateway"}, optional: []string{"dns-server", "domain", "comment"}},
 	{name: "dhcp_lease", menu: "/ip/dhcp-server/lease", required: []string{"address", "mac-address", "server"}, optional: []string{"comment", "disabled=no"}},
-	{name: "nat_rule", menu: "/ip/firewall/nat", required: []string{"chain", "action", "src-address", "dst-address", "to-addresses"}, optional: []string{"in-interface", "out-interface", "comment", "disabled=yes"}, ordered: true},
-	{name: "firewall_rule", menu: "/ip/firewall/filter", required: []string{"chain", "action", "src-address", "dst-address"}, optional: []string{"protocol", "dst-port", "in-interface", "out-interface", "comment", "disabled=yes"}, ordered: true},
+	{name: "nat_rule", menu: "/ip/firewall/nat", required: []string{"chain", "action", "src-address", "dst-address", "to-addresses"}, optional: []string{"in-interface", "out-interface", "protocol", "src-port", "dst-port", "to-ports", "comment", "disabled=yes"}, ordered: true},
+	{name: "firewall_rule", menu: "/ip/firewall/filter", required: []string{"chain", "action", "src-address", "dst-address"}, optional: []string{"protocol", "src-port", "dst-port", "in-interface", "out-interface", "connection-state", "connection-nat-state", "comment", "disabled=yes"}, ordered: true},
 	{name: "interface_veth", menu: "/interface/veth", required: []string{"name", "address"}, optional: []string{"gateway", "comment", "disabled=no"}},
 	{name: "interface_bridge_port", menu: "/interface/bridge/port", required: []string{"bridge", "interface"}, optional: []string{"edge=auto", "comment", "disabled=no"}},
 }
@@ -260,9 +260,8 @@ func (r *managedObject) write(ctx context.Context, plan tfsdk.Plan, state *tfsdk
 		if values["chain"] == "dstnat" {
 			vpnInterface = values["in-interface"]
 		}
-		rows, _, err := r.client.run(ctx, "/interface/wireguard/print", "=.proplist=name", "?name="+vpnInterface)
-		if err != nil || len(rows) != 1 || rows[0]["name"] != vpnInterface {
-			diagnostics.AddError("WireGuard scope unavailable", "The selected VPN interface must be a readable WireGuard interface on this router.")
+		if !r.vpnInterface(ctx, vpnInterface) {
+			diagnostics.AddError("VPN scope unavailable", "The selected VPN interface must be a readable WireGuard or ZeroTier interface on this router.")
 		}
 	}
 
@@ -469,7 +468,7 @@ func (r *managedObject) validateValues(values map[string]string, unknown map[str
 					diagnostics.AddAttributeError(attr("action"), "NAT action does not match the chain", "Use "+action+" or netmap.")
 				}
 				if !unknown[interfaceField] && values[interfaceField] == "" {
-					diagnostics.AddAttributeError(attr(interfaceField), "Missing WireGuard scope", "Specify the WireGuard interface in the direction of the chain.")
+					diagnostics.AddAttributeError(attr(interfaceField), "Missing VPN scope", "Specify the WireGuard or ZeroTier interface in the direction of the chain.")
 				}
 			default:
 				diagnostics.AddAttributeError(attr("chain"), "Unsupported NAT chain", "Use srcnat or dstnat.")
@@ -480,8 +479,39 @@ func (r *managedObject) validateValues(values map[string]string, unknown map[str
 		if action, known := values["action"]; known && action != "accept" && action != "drop" && action != "reject" {
 			diagnostics.AddAttributeError(attr("action"), "Unsupported filter action", "Use accept, drop or reject.")
 		}
-		if port := values["dst-port"]; port != "" && !unknown["protocol"] && values["protocol"] != "tcp" && values["protocol"] != "udp" {
-			diagnostics.AddAttributeError(attr("protocol"), "Invalid filter protocol", "Use tcp or udp when matching a destination port.")
+		validateStates(values, "connection-state", []string{"established", "related", "new", "invalid", "untracked"}, diagnostics)
+		validateStates(values, "connection-nat-state", []string{"srcnat", "dstnat"}, diagnostics)
+	}
+	for _, field := range []string{"src-port", "dst-port", "to-ports"} {
+		if values[field] != "" && !unknown["protocol"] && values["protocol"] != "tcp" && values["protocol"] != "udp" {
+			diagnostics.AddAttributeError(attr("protocol"), "Invalid rule protocol", "Use tcp or udp when matching or translating ports.")
+			break
 		}
 	}
+}
+
+// validateStates checks a comma-separated state match, optionally negated with a leading "!".
+func validateStates(values map[string]string, field string, allowed []string, diagnostics *diag.Diagnostics) {
+	value := strings.TrimPrefix(values[field], "!")
+	if value == "" {
+		return
+	}
+	for _, state := range strings.Split(value, ",") {
+		if !containsString(allowed, state) {
+			diagnostics.AddAttributeError(attr(field), "Invalid connection state match", "Use a comma-separated list of "+strings.Join(allowed, ", ")+", optionally prefixed with !.")
+			return
+		}
+	}
+}
+
+// vpnInterface reports whether name is a WireGuard or ZeroTier interface.
+// ZeroTier needs its own package, so a failed ZeroTier query means no match.
+func (r *managedObject) vpnInterface(ctx context.Context, name string) bool {
+	for _, menu := range []string{"/interface/wireguard", "/zerotier/interface"} {
+		rows, _, err := r.client.run(ctx, menu+"/print", "=.proplist=name", "?name="+name)
+		if err == nil && len(rows) == 1 && rows[0]["name"] == name {
+			return true
+		}
+	}
+	return false
 }
