@@ -6,3 +6,4 @@
 **/*.plan
 **/*.tfplan
 /schema/.cache/
+/integration/suite/.cache/

@@ -1,5 +1,6 @@
 {
   "resources": [
+    {"menu": "/interface/bridge", "pattern": "list"},
     {"menu": "/ip/dns", "pattern": "settings"},
     {"menu": "/ip/dns/static", "pattern": "list"},
     {"menu": "/ip/firewall/filter", "pattern": "ordered-list"},
