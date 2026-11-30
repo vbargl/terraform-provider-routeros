@@ -132,6 +132,12 @@ var validators = map[string]func(string) (bool, string, string){
 		addr, err := netip.ParseAddr(value)
 		return err == nil && addr.Is4(), "Invalid IPv4 address", "Supply a single IPv4 address."
 	},
+	"env-name": func(value string) (bool, string, string) {
+		return envKey.MatchString(value), "Invalid environment variable name", "Use letters, digits and underscores, not starting with a digit."
+	},
+	"absolute-path": func(value string) (bool, string, string) {
+		return strings.HasPrefix(value, "/"), "Invalid path", "Use an absolute path."
+	},
 	"prefix-list": func(value string) (bool, string, string) {
 		for _, entry := range strings.Split(value, ",") {
 			if _, err := netip.ParsePrefix(strings.TrimSpace(entry)); err != nil {

@@ -103,15 +103,15 @@ func (f *fakeLists) writes() []string {
 
 // listPlan builds a plan for an env list (values: key => value) or a mount list
 // (values: dst => "src mode").
-func listPlan(t *testing.T, r *containerList, name string, values map[string]string) tfsdk.Plan {
+func listPlan(t *testing.T, r *ownedGroup, name string, values map[string]string) tfsdk.Plan {
 	t.Helper()
 	var resp resource.SchemaResponse
 	r.Schema(t.Context(), resource.SchemaRequest{}, &resp)
 	objectType := resp.Schema.Type().TerraformType(t.Context()).(tftypes.Object)
-	mapType := objectType.AttributeTypes[r.attribute].(tftypes.Map)
+	mapType := objectType.AttributeTypes[r.role(keyField).attr].(tftypes.Map)
 	elements := map[string]tftypes.Value{}
 	for key, value := range values {
-		if r.attribute == "env" {
+		if r.role(keyField).attr == "env" {
 			elements[key] = tftypes.NewValue(tftypes.String, value)
 			continue
 		}
@@ -121,9 +121,9 @@ func listPlan(t *testing.T, r *containerList, name string, values map[string]str
 		})
 	}
 	raw := map[string]tftypes.Value{
-		"id":        tftypes.NewValue(tftypes.String, tftypes.UnknownValue),
-		"name":      tftypes.NewValue(tftypes.String, name),
-		r.attribute: tftypes.NewValue(mapType, elements),
+		"id":                  tftypes.NewValue(tftypes.String, tftypes.UnknownValue),
+		"name":                tftypes.NewValue(tftypes.String, name),
+		r.role(keyField).attr: tftypes.NewValue(mapType, elements),
 	}
 	return tfsdk.Plan{Schema: resp.Schema, Raw: tftypes.NewValue(objectType, raw)}
 }
@@ -140,7 +140,7 @@ func stateEnv(t *testing.T, state tfsdk.State) map[string]string {
 func TestEnvListConvergesEntriesIndividually(t *testing.T) {
 	fake := newFakeLists(t)
 	fake.seed("/container/envs", map[string]string{"list": "other", "key": "POOL", "value": "keep"})
-	r := &containerList{listSpec: envListSpec, client: fake}
+	r := &ownedGroup{generatedMenu: testDefinition(t, "container_env_list"), client: fake}
 	plan := listPlan(t, r, "agent", map[string]string{"KNOCKERUP_NAMESPACE": "knockerup", "POOL": "suspendable", "HOME": "/"})
 	created := resource.CreateResponse{State: emptyState(plan)}
 	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
@@ -191,7 +191,7 @@ func TestEnvListConvergesEntriesIndividually(t *testing.T) {
 
 func TestEnvListReportsAndRemovesUnmanagedEntries(t *testing.T) {
 	fake := newFakeLists(t)
-	r := &containerList{listSpec: envListSpec, client: fake}
+	r := &ownedGroup{generatedMenu: testDefinition(t, "container_env_list"), client: fake}
 	plan := listPlan(t, r, "agent", map[string]string{"A": "1", "B": "2"})
 	created := resource.CreateResponse{State: emptyState(plan)}
 	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
@@ -228,7 +228,7 @@ func TestEnvListReportsAndRemovesUnmanagedEntries(t *testing.T) {
 func TestContainerListCreateRefusesExistingListAndImports(t *testing.T) {
 	fake := newFakeLists(t)
 	fake.seed("/container/mounts", map[string]string{"list": "agent", "dst": "/etc/agent", "src": "/usb1/agent", "mode": "ro"})
-	r := &containerList{listSpec: mountListSpec, client: fake}
+	r := &ownedGroup{generatedMenu: testDefinition(t, "container_mount_list"), client: fake}
 	plan := listPlan(t, r, "agent", map[string]string{"/etc/agent": "/usb1/agent ro"})
 	created := resource.CreateResponse{State: emptyState(plan)}
 	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
@@ -265,10 +265,10 @@ func TestContainerListCreateRefusesExistingListAndImports(t *testing.T) {
 }
 
 func TestContainerListValidation(t *testing.T) {
-	env := &containerList{listSpec: envListSpec}
-	mount := &containerList{listSpec: mountListSpec}
+	env := &ownedGroup{generatedMenu: testDefinition(t, "container_env_list")}
+	mount := &ownedGroup{generatedMenu: testDefinition(t, "container_mount_list")}
 	for label, tc := range map[string]struct {
-		r      *containerList
+		r      *ownedGroup
 		name   string
 		values map[string]string
 	}{
@@ -293,15 +293,15 @@ func TestContainerListValidation(t *testing.T) {
 }
 
 func TestRenamingAContainerListReplacesIt(t *testing.T) {
-	for _, spec := range []listSpec{envListSpec, mountListSpec} {
+	for _, name := range []string{"container_env_list", "container_mount_list"} {
 		var resp resource.SchemaResponse
-		(&containerList{listSpec: spec}).Schema(t.Context(), resource.SchemaRequest{}, &resp)
+		(&ownedGroup{generatedMenu: testDefinition(t, name)}).Schema(t.Context(), resource.SchemaRequest{}, &resp)
 		replaces := false
 		for _, modifier := range resp.Schema.Attributes["name"].(schema.StringAttribute).PlanModifiers {
 			replaces = replaces || strings.Contains(modifier.Description(t.Context()), "destroy and recreate")
 		}
 		if !replaces {
-			t.Fatalf("%s: renaming a list must replace it", spec.resource)
+			t.Fatalf("%s: renaming a list must replace it", name)
 		}
 	}
 }

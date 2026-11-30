@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -54,6 +55,13 @@ type Override struct {
 	WriteOnly bool `json:"write_only,omitempty"`
 	// Attribute overrides the attribute name derived from the property name.
 	Attribute string `json:"attribute,omitempty"`
+	// Role marks the group and key fields of an owned-group resource. The
+	// group field names the owned entries; the key field keys the map
+	// attribute that Attribute names.
+	Role string `json:"role,omitempty"`
+	// NotSecret declares that a property whose name looks like a secret is
+	// not one, for example the variable name in /container/envs key.
+	NotSecret bool `json:"not_secret,omitempty"`
 }
 
 // patterns map an allowlist pattern to its runtime constant and the menu shape it requires.
@@ -64,6 +72,9 @@ var patterns = map[string]struct {
 	"list":         {"listPattern", func(m Menu) bool { return !m.Singleton }},
 	"ordered-list": {"orderedListPattern", func(m Menu) bool { return !m.Singleton && m.Ordered }},
 	"settings":     {"settingsPattern", func(m Menu) bool { return m.Singleton }},
+	"owned-group": {"ownedGroupPattern", func(m Menu) bool {
+		return !m.Singleton && slices.ContainsFunc(m.Fields, func(f Field) bool { return f.Name == "disabled" })
+	}},
 }
 
 // sensitive matches settings that carry secrets. They are never sent, read or
@@ -123,6 +134,9 @@ func selectMenus(schema *Schema, resources []Resource) ([]generated, error) {
 		names[name] = true
 		g := generated{Menu: menu, Name: name, Pattern: pattern.constant, Entry: entry}
 		g.Ordered = entry.Pattern == "ordered-list"
+		if entry.Pattern == "owned-group" && len(entry.Fields) == 0 {
+			return nil, fmt.Errorf("%s: an owned group needs fields", entry.Menu)
+		}
 		if len(entry.Fields) > 0 {
 			if err := strictFields(&g, menu, entry); err != nil {
 				return nil, err
@@ -181,7 +195,7 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 			return fmt.Errorf("%s: %q is not a read-only property", menu.Path, override.Name)
 		case found == nil:
 			return fmt.Errorf("%s: %q is not a writable and readable property", menu.Path, override.Name)
-		case sensitive.MatchString(last) && last != "public-key" && !override.WriteOnly:
+		case sensitive.MatchString(last) && last != "public-key" && !override.WriteOnly && !override.NotSecret:
 			return fmt.Errorf("%s: %q carries a secret", menu.Path, override.Name)
 		case override.WriteOnly && (override.Attribute == "" || override.Required || override.Computed || override.Loose || override.Default != ""),
 			override.Loose && (override.Required || override.Computed || override.Default != ""),
@@ -190,6 +204,9 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 			return fmt.Errorf("%s: %q combines incompatible settings", menu.Path, override.Name)
 		case seen[override.Name]:
 			return fmt.Errorf("%s: %q is listed twice", menu.Path, override.Name)
+		}
+		if override.Role != "" && (override.Role != "group" && override.Role != "key" || entry.Pattern != "owned-group" || override.Attribute == "") {
+			return fmt.Errorf("%s: %q has an invalid role", menu.Path, override.Name)
 		}
 		seen[override.Name] = true
 		attr := attributeName(override.Name)
@@ -206,6 +223,15 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 		g.Fields = append(g.Fields, field)
 		g.Attrs = append(g.Attrs, attr)
 		g.Overrides = append(g.Overrides, override)
+	}
+	if entry.Pattern == "owned-group" {
+		roles := map[string]int{}
+		for _, o := range entry.Fields {
+			roles[o.Role]++
+		}
+		if roles["group"] != 1 || roles["key"] != 1 || roles[""] == 0 {
+			return fmt.Errorf("%s: an owned group needs one group field, one key field and entry fields", menu.Path)
+		}
 	}
 	return nil
 }
@@ -242,6 +268,10 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 					mode = "looseField"
 				case o.WriteOnly:
 					mode = "writeOnlyField"
+				case o.Role == "group":
+					mode = "groupField"
+				case o.Role == "key":
+					mode = "keyField"
 				}
 				fmt.Fprintf(&code, ", mode: %s, defaultValue: %q, empty: %q, normalizer: %q, values: %#v, validate: %#v, present: %t",
 					mode, o.Default, o.Empty, o.Normalize, o.Values, o.Validate, o.Present)
