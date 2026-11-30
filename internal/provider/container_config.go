@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"errors"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -84,10 +85,25 @@ func (r *containerConfig) read(ctx context.Context) (map[string]string, error) {
 	return rows[0], nil
 }
 
+// sameConfigValue treats directories with and without a leading slash as the
+// same value. RouterOS 7.25 returns tmpdir and layer-dir with one.
+func sameConfigValue(field, a, b string) bool {
+	if field == "tmpdir" || field == "layer-dir" {
+		a, b = strings.TrimPrefix(a, "/"), strings.TrimPrefix(b, "/")
+	}
+	return a == b
+}
+
 func (r *containerConfig) store(ctx context.Context, state *tfsdk.State, expected objectAttributes, row map[string]string, diagnostics *diag.Diagnostics) {
 	diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(containerConfigID))...)
 	for _, field := range containerConfigFields {
-		diagnostics.Append(state.SetAttribute(ctx, attr(field), types.StringValue(row[field]))...)
+		value := types.StringValue(row[field])
+		var prior types.String
+		diagnostics.Append(expected.GetAttribute(ctx, attr(field), &prior)...)
+		if !prior.IsNull() && !prior.IsUnknown() && sameConfigValue(field, prior.ValueString(), row[field]) {
+			value = prior
+		}
+		diagnostics.Append(state.SetAttribute(ctx, attr(field), value)...)
 	}
 	var version types.String
 	diagnostics.Append(expected.GetAttribute(ctx, path.Root("password_wo_version"), &version)...)
@@ -108,7 +124,7 @@ func (r *containerConfig) write(ctx context.Context, plan tfsdk.Plan, config tfs
 	for _, field := range containerConfigFields {
 		var value types.String
 		diagnostics.Append(plan.GetAttribute(ctx, attr(field), &value)...)
-		if !value.IsUnknown() && !value.IsNull() && value.ValueString() != current[field] {
+		if !value.IsUnknown() && !value.IsNull() && !sameConfigValue(field, value.ValueString(), current[field]) {
 			words = append(words, "="+field+"="+value.ValueString())
 		}
 	}

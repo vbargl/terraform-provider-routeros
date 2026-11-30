@@ -153,3 +153,23 @@ func TestVethValidation(t *testing.T) {
 func emptyState(plan tfsdk.Plan) tfsdk.State {
 	return tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Raw.Type(), nil)}
 }
+
+func TestContainerConfigDirectoriesIgnoreLeadingSlash(t *testing.T) {
+	r, commands, row := configFixture(t)
+	// RouterOS 7.25 returns directories with a leading slash.
+	row["tmpdir"], row["layer-dir"] = "/tmpfs1/pull", "/usb1/layers"
+	plan := resourcePlan(t, r, map[string]string{"tmpdir": "tmpfs1/pull", "layer_dir": "usb1/layers"})
+	created := resource.CreateResponse{State: emptyState(plan)}
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if got := stateValue(t, created.State, "tmpdir"); got != "tmpfs1/pull" {
+		t.Fatalf("tmpdir = %s", got)
+	}
+	for _, command := range *commands {
+		if command[0] == "/container/config/set" {
+			t.Fatalf("an equivalent directory was rewritten: %v", command)
+		}
+	}
+}
