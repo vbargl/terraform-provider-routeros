@@ -106,3 +106,21 @@ func TestWriteOnlySecretNeedsItsOwnAttribute(t *testing.T) {
 		t.Fatalf("unexpected attributes: %v", menus[0].Attrs)
 	}
 }
+
+func TestOwnedGroupNeedsGroupAndKey(t *testing.T) {
+	schema := &Schema{Version: "7.25.2", Menus: []Menu{{Path: "/container/envs", Fields: []Field{{Name: "list"}, {Name: "key"}, {Name: "value"}, {Name: "disabled"}}}}}
+	group := Override{Name: "list", Role: "group", Attribute: "name"}
+	key := Override{Name: "key", Role: "key", Attribute: "env", NotSecret: true}
+	if _, err := selectMenus(schema, []Resource{{Menu: "/container/envs", Pattern: "owned-group", Fields: []Override{group, key, {Name: "value"}}}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, fields := range [][]Override{
+		{group, {Name: "value"}},
+		{group, key},
+		{group, {Name: "key", Role: "key", Attribute: "env"}, {Name: "value"}},
+	} {
+		if _, err := selectMenus(schema, []Resource{{Menu: "/container/envs", Pattern: "owned-group", Fields: fields}}); err == nil {
+			t.Errorf("expected %+v to be rejected", fields)
+		}
+	}
+}

@@ -23,16 +23,11 @@ type routerClient struct {
 }
 
 // Aliases that use the same endpoint share these locks within the plugin process.
-// Rule menus need them for ordering; container env and mount list resources need
-// them so that reading a list and converging its entries are not interleaved.
+// Ordered menus need them for positions; owned groups need them so that reading
+// a group and converging its entries are not interleaved.
 var orderedMenuLocks sync.Map
 
 func orderedMenuLock(address, menu string) *sync.Mutex {
-	switch menu {
-	case "/ip/firewall/filter", "/ip/firewall/nat", "/container/envs", "/container/mounts":
-	default:
-		return nil
-	}
 	lock, _ := orderedMenuLocks.LoadOrStore([2]string{address, menu}, &sync.Mutex{})
 	return lock.(*sync.Mutex)
 }

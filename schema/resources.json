@@ -21,6 +21,31 @@
       ]
     },
     {
+      "menu": "/container/envs",
+      "pattern": "owned-group",
+      "name": "container_env_list",
+      "description": "Manage a RouterOS container environment list. Every /container/envs entry with this list name is managed: entries missing from env are removed.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "list", "role": "group", "attribute": "name", "description": "List name referenced by routeros_container. This resource owns every RouterOS entry with this name."},
+        {"name": "key", "role": "key", "attribute": "env", "not_secret": true, "validate": ["env-name"], "description": "Environment variables by name. Values are stored in state and readable on the router; use non-secret values only."},
+        {"name": "value"}
+      ]
+    },
+    {
+      "menu": "/container/mounts",
+      "pattern": "owned-group",
+      "name": "container_mount_list",
+      "description": "Manage a RouterOS container mount list. Every /container/mounts entry with this list name is managed: entries missing from mount are removed.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "list", "role": "group", "attribute": "name", "description": "List name referenced by routeros_container. This resource owns every RouterOS entry with this name."},
+        {"name": "dst", "role": "key", "attribute": "mount", "validate": ["absolute-path"], "description": "Mounts by absolute destination path in the container."},
+        {"name": "src", "validate": ["absolute-path"], "description": "Absolute source path on the router."},
+        {"name": "mode", "values": ["ro", "ro,noexec", "rw", "rw,noexec"], "description": "ro, ro,noexec, rw or rw,noexec."}
+      ]
+    },
+    {
       "menu": "/ip/dhcp-server/lease",
       "pattern": "list",
       "name": "dhcp_lease",

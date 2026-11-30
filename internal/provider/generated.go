@@ -40,6 +40,10 @@ const (
 	// writeOnlyField is sent but never read or stored. Its attribute
 	// <attr>_version triggers a resend.
 	writeOnlyField
+	// groupField names the entries an owned group owns.
+	groupField
+	// keyField keys the entries of an owned group.
+	keyField
 )
 
 type generatedField struct {
@@ -67,6 +71,8 @@ const (
 	orderedListPattern
 	// settingsPattern manages the single settings object of a menu.
 	settingsPattern
+	// ownedGroupPattern owns every entry with one group name, keyed by a field.
+	ownedGroupPattern
 )
 
 // generatedMenu describes a resource derived from the RouterOS command tree.
@@ -187,8 +193,7 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 func (r *generatedObject) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	r.client, _ = req.ProviderData.(commandRunner)
 	if client, ok := req.ProviderData.(*routerClient); ok && r.ordered() {
-		lock, _ := orderedMenuLocks.LoadOrStore([2]string{client.address, r.menu}, &sync.Mutex{})
-		r.menuLock = lock.(*sync.Mutex)
+		r.menuLock = orderedMenuLock(client.address, r.menu)
 	}
 }
 

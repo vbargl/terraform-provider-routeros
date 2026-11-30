@@ -111,12 +111,14 @@ func credential(value types.String, env string) string {
 func (*routerProvider) Resources(context.Context) []func() resource.Resource {
 	result := make([]func() resource.Resource, 0, len(generatedMenus)+4)
 	for _, menu := range generatedMenus {
+		if menu.pattern == ownedGroupPattern {
+			result = append(result, func() resource.Resource { return &ownedGroup{generatedMenu: menu} })
+			continue
+		}
 		result = append(result, func() resource.Resource { return &generatedObject{generatedMenu: menu} })
 	}
 	return append(result,
 		func() resource.Resource { return &container{} },
-		func() resource.Resource { return &containerList{listSpec: envListSpec} },
-		func() resource.Resource { return &containerList{listSpec: mountListSpec} },
 	)
 }
 func (*routerProvider) DataSources(context.Context) []func() datasource.DataSource {
