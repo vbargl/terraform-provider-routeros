@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/netip"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -36,6 +37,7 @@ var objects = []definition{
 	{name: "dhcp_network", menu: "/ip/dhcp-server/network", required: []string{"address", "gateway"}, optional: []string{"dns-server", "domain", "comment"}},
 	{name: "dhcp_lease", menu: "/ip/dhcp-server/lease", required: []string{"address", "mac-address", "server"}, optional: []string{"comment", "disabled=no"}},
 	{name: "nat_rule", menu: "/ip/firewall/nat", required: []string{"chain", "action", "src-address", "dst-address", "to-addresses"}, optional: []string{"in-interface", "out-interface", "comment", "disabled=yes"}, ordered: true},
+	{name: "service_nat_rule", menu: "/ip/firewall/nat", required: []string{"chain", "action", "in-interface", "dst-address", "protocol", "dst-port"}, optional: []string{"to-addresses", "to-ports", "comment", "disabled=yes"}, ordered: true},
 	{name: "firewall_rule", menu: "/ip/firewall/filter", required: []string{"chain", "action", "src-address", "dst-address"}, optional: []string{"protocol", "dst-port", "in-interface", "out-interface", "comment", "disabled=yes"}, ordered: true},
 	{name: "interface_veth", menu: "/interface/veth", required: []string{"name", "address"}, optional: []string{"gateway", "comment", "disabled=no"}},
 	{name: "interface_bridge_port", menu: "/interface/bridge/port", required: []string{"bridge", "interface"}, optional: []string{"edge=auto", "comment", "disabled=no"}},
@@ -483,5 +485,52 @@ func (r *managedObject) validateValues(values map[string]string, unknown map[str
 		if port := values["dst-port"]; port != "" && !unknown["protocol"] && values["protocol"] != "tcp" && values["protocol"] != "udp" {
 			diagnostics.AddAttributeError(attr("protocol"), "Invalid filter protocol", "Use tcp or udp when matching a destination port.")
 		}
+	}
+	if r.name == "service_nat_rule" {
+		r.validateServiceNAT(values, unknown, diagnostics)
+	}
+}
+
+// Service NAT is separate from WireGuard address translation: every rule is
+// constrained to one ingress interface, one destination host and one TCP/UDP port.
+func (r *managedObject) validateServiceNAT(values map[string]string, unknown map[string]bool, diagnostics *diag.Diagnostics) {
+	if value, known := values["dst-address"]; known {
+		prefix, err := netip.ParsePrefix(value)
+		if err != nil || !prefix.Addr().Is4() || prefix.Bits() != 32 {
+			diagnostics.AddAttributeError(attr("dst-address"), "Invalid service destination", "Specify a single IPv4 host as a /32 prefix.")
+		}
+	}
+	if value, known := values["protocol"]; known && value != "tcp" && value != "udp" {
+		diagnostics.AddAttributeError(attr("protocol"), "Invalid service protocol", "Use tcp or udp.")
+	}
+	for _, field := range []string{"dst-port", "to-ports"} {
+		if value, known := values[field]; known && (value != "" || field == "dst-port") {
+			port, err := strconv.Atoi(value)
+			if err != nil || port < 1 || port > 65535 || strconv.Itoa(port) != value {
+				diagnostics.AddAttributeError(attr(field), "Invalid service port", "Specify one decimal port between 1 and 65535, not a range or list.")
+			}
+		}
+	}
+	chain, chainKnown := values["chain"]
+	action, actionKnown := values["action"]
+	if !chainKnown || !actionKnown {
+		return
+	}
+	switch {
+	case chain == "dstnat" && action == "dst-nat":
+		if !unknown["to-addresses"] {
+			target, err := netip.ParseAddr(values["to-addresses"])
+			if err != nil || !target.Is4() {
+				diagnostics.AddAttributeError(attr("to-addresses"), "Invalid service target", "Destination NAT requires a single IPv4 translation target.")
+			}
+		}
+	case chain == "srcnat" && action == "accept":
+		for _, field := range []string{"to-addresses", "to-ports"} {
+			if values[field] != "" {
+				diagnostics.AddAttributeError(attr(field), "Unexpected translation target", "A source-NAT bypass must not specify translation settings.")
+			}
+		}
+	default:
+		diagnostics.AddAttributeError(attr("action"), "Unsupported service NAT operation", "Use dstnat with dst-nat, or srcnat with accept to preserve the sender address.")
 	}
 }

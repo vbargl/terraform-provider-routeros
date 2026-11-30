@@ -4,6 +4,17 @@ variables {
   address = "127.0.0.1:8729"
 }
 
+run "public_service_nat" {
+  command = plan
+  module {
+    source = "./tests/fixtures/service-nat"
+  }
+  assert {
+    condition     = routeros_service_nat_rule.smtp.dst_port == "25" && routeros_service_nat_rule.preserve_source.action == "accept"
+    error_message = "Port forwarding must support a scoped source-NAT bypass."
+  }
+}
+
 run "separate_generations" {
   command = plan
 
