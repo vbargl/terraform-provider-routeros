@@ -5,3 +5,4 @@
 **/*.tfstate.*
 **/*.plan
 **/*.tfplan
+/schema/.cache/
