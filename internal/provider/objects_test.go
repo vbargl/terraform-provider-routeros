@@ -214,6 +214,8 @@ func TestRouterValuesCompareEquivalentForms(t *testing.T) {
 		{"dhcp_server", "lease-time", "25h", "1d 1h"},
 		{"dhcp_server", "lease-time", "220h30m", "1w2d4h30m"},
 		{"wireguard_peer", "persistent-keepalive", "25", "25s"},
+		{"firewall_rule", "connection-state", "new,established", "established,new"},
+		{"firewall_rule", "connection-nat-state", "!dstnat,srcnat", "!srcnat,dstnat"},
 		{"wireguard_peer", "allowed-address", "192.0.2.1, 2001:db8::1/128", "2001:db8::1,192.0.2.1/32"},
 	} {
 		r := managedObject{definition: definition{name: test.name}}
