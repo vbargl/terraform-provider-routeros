@@ -15,6 +15,8 @@ type Schema struct {
 	Version string   `json:"version"`
 	Sources []string `json:"sources"`
 	Menus   []Menu   `json:"menus"`
+	// Actions are command paths outside menus, such as /ip/dns/cache/flush.
+	Actions []string `json:"actions,omitempty"`
 }
 
 type Menu struct {
@@ -82,6 +84,7 @@ func description(arg node) string {
 // and writes their union in the compact form.
 func extract(version string, sources []string, files []string) (*Schema, error) {
 	menus := map[string]*Menu{}
+	actions := map[string]bool{}
 	for _, file := range files {
 		contents, err := os.ReadFile(file)
 		if err != nil {
@@ -99,7 +102,7 @@ func extract(version string, sources []string, files []string) (*Schema, error) 
 			return nil, fmt.Errorf("%s describes RouterOS %q, expected %q", file, meta.Version, version)
 		}
 		delete(root, "_meta")
-		walk("", root, menus)
+		walk("", root, menus, actions)
 	}
 	schema := &Schema{Version: version, Sources: sources}
 	for _, menu := range menus {
@@ -113,10 +116,19 @@ func extract(version string, sources []string, files []string) (*Schema, error) 
 		schema.Menus = append(schema.Menus, *menu)
 	}
 	sort.Slice(schema.Menus, func(i, j int) bool { return schema.Menus[i].Path < schema.Menus[j].Path })
+	for action := range actions {
+		schema.Actions = append(schema.Actions, action)
+	}
+	sort.Strings(schema.Actions)
 	return schema, nil
 }
 
-func walk(path string, n node, menus map[string]*Menu) {
+// actionDirs are the directories whose commands are recorded as actions, for
+// after_write. Add a directory when an entry needs one of its commands;
+// recording every command of the tree would triple the schema.
+var actionDirs = []string{"/ip/dns/cache"}
+
+func walk(path string, n node, menus map[string]*Menu, actions map[string]bool) {
 	keys := make([]string, 0, len(n))
 	for key := range n {
 		keys = append(keys, key)
@@ -136,7 +148,11 @@ func walk(path string, n node, menus map[string]*Menu) {
 			if menu := menuOf(childPath, child); menu != nil {
 				merge(menus, menu)
 			}
-			walk(childPath, child, menus)
+			walk(childPath, child, menus, actions)
+		case "cmd":
+			if slices.Contains(actionDirs, path) {
+				actions[path+"/"+key] = true
+			}
 		}
 	}
 }
@@ -148,7 +164,7 @@ func menuOf(path string, n node) *Menu {
 	}
 	menu := &Menu{Path: path}
 	common := map[string]bool{"add": true, "set": true, "remove": true, "print": true, "move": true, "edit": true, "export": true,
-		"find": true, "get": true, "comment": true, "disable": true, "enable": true, "reset": true, "unset": true}
+		"find": true, "get": true, "comment": true, "disable": true, "enable": true, "reset": true}
 	for name, raw := range n {
 		if child := decode(raw); child != nil && nodeType(child) == "cmd" && !common[name] {
 			menu.Commands = append(menu.Commands, name)

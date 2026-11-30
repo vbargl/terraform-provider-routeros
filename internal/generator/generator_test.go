@@ -175,3 +175,27 @@ func TestItemAndAfterAddRules(t *testing.T) {
 		}
 	}
 }
+
+func TestLookupsSkipSecretsAndAfterWriteIsChecked(t *testing.T) {
+	schema := &Schema{Version: "7.25.2", Actions: []string{"/ip/dns/cache/flush"}, Menus: []Menu{
+		{Path: "/interface/tunnel", Dynamic: true, Fields: []Field{{Name: "name"}, {Name: "ipsec-secret"}}, ReadOnly: []Field{{Name: "running"}, {Name: "\"download failed\""}}},
+		{Path: "/ip/dns/static", Fields: []Field{{Name: "name"}}},
+	}}
+	lookups, err := selectLookups(schema, []Resource{{Menu: "/interface/tunnel", Pattern: "lookup"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	names := []string{}
+	for _, f := range lookups[0].Fields {
+		names = append(names, f.Name)
+	}
+	if !reflect.DeepEqual(names, []string{"dynamic", "name", "running"}) {
+		t.Fatalf("unexpected lookup fields: %v", names)
+	}
+	if _, err := selectMenus(schema, []Resource{{Menu: "/ip/dns/static", Pattern: "list", AfterWrite: "/ip/dns/cache/flush"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := selectMenus(schema, []Resource{{Menu: "/ip/dns/static", Pattern: "list", AfterWrite: "/ip/dns/cache/drop"}}); err == nil {
+		t.Fatal("an unknown action must be rejected")
+	}
+}

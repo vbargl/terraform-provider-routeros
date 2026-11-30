@@ -26,6 +26,9 @@ type Resource struct {
 	ManualDocs bool `json:"manual_docs,omitempty"`
 	// Checks name resource-level validation in the provider.
 	Checks []string `json:"checks,omitempty"`
+	// AfterWrite is an action path that runs after every create, update and
+	// delete, for example /ip/dns/cache/flush.
+	AfterWrite string `json:"after_write,omitempty"`
 	// AfterAdd runs a command on a new object, for example sign.
 	AfterAdd *Command `json:"after_add,omitempty"`
 	// Lifecycle describes the run state of a lifecycle resource.
@@ -143,6 +146,12 @@ func selectMenus(schema *Schema, resources []Resource) ([]generated, error) {
 	var result []generated
 	names := map[string]bool{}
 	for _, entry := range resources {
+		if entry.Pattern == "lookup" {
+			continue
+		}
+		if entry.AfterWrite != "" && !slices.Contains(schema.Actions, entry.AfterWrite) {
+			return nil, fmt.Errorf("%s: after_write %q is not a recorded action", entry.Menu, entry.AfterWrite)
+		}
 		menu, found := menus[entry.Menu]
 		pattern, known := patterns[entry.Pattern]
 		switch {
@@ -305,8 +314,54 @@ func strictFields(g *generated, menu Menu, entry Resource) error {
 	return nil
 }
 
+// lookup is a generated data source that lists the objects of a menu.
+type lookup struct {
+	Name, Path string
+	Fields     []Field
+}
+
+// selectLookups returns the readable, non-secret properties of each lookup entry.
+func selectLookups(schema *Schema, resources []Resource) ([]lookup, error) {
+	menus := map[string]Menu{}
+	for _, menu := range schema.Menus {
+		menus[menu.Path] = menu
+	}
+	var result []lookup
+	for _, entry := range resources {
+		if entry.Pattern != "lookup" {
+			continue
+		}
+		menu, found := menus[entry.Menu]
+		if !found || menu.Singleton || len(entry.Fields) > 0 {
+			return nil, fmt.Errorf("%s: a lookup needs a list or item menu and takes no fields", entry.Menu)
+		}
+		l := lookup{Name: entry.Name, Path: menu.Path}
+		if l.Name == "" {
+			l.Name = resourceName(menu.Path)
+		}
+		for _, field := range append(slices.Clone(menu.Fields), menu.ReadOnly...) {
+			last := field.Name[strings.LastIndex(field.Name, ".")+1:]
+			if sensitive.MatchString(last) && last != "public-key" || strings.HasPrefix(field.Name, "\"") {
+				continue
+			}
+			l.Fields = append(l.Fields, field)
+		}
+		if menu.Dynamic {
+			l.Fields = append(l.Fields, Field{Name: "dynamic", Description: "Whether RouterOS created the object."})
+		}
+		sort.Slice(l.Fields, func(i, j int) bool { return l.Fields[i].Name < l.Fields[j].Name })
+		result = append(result, l)
+	}
+	sort.Slice(result, func(i, j int) bool { return result[i].Name < result[j].Name })
+	return result, nil
+}
+
 func generate(schema *Schema, resources []Resource, out, docs string) error {
 	menus, err := selectMenus(schema, resources)
+	if err != nil {
+		return err
+	}
+	lookups, err := selectLookups(schema, resources)
 	if err != nil {
 		return err
 	}
@@ -316,6 +371,12 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 	for _, menu := range menus {
 		fmt.Fprintf(&code, "{name: %q, menu: %q, pattern: %s, dynamic: %t, strict: %t, id: %q, description: %q, checks: %#v,\n",
 			menu.Name, menu.Path, menu.Pattern, menu.Dynamic, len(menu.Overrides) > 0, menu.Entry.ID, menu.Entry.Description, menu.Entry.Checks)
+		if slices.Contains(menu.Commands, "unset") {
+			code.WriteString("unset: true,\n")
+		}
+		if menu.Entry.AfterWrite != "" {
+			fmt.Fprintf(&code, "afterWrite: %q,\n", menu.Entry.AfterWrite)
+		}
 		if c := menu.Entry.AfterAdd; c != nil {
 			fmt.Fprintf(&code, "addCommand: &menuCommand{command: %q, argument: %q},\n", c.Command, c.Argument)
 		}
@@ -359,6 +420,14 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 		}
 		code.WriteString("}},\n")
 	}
+	code.WriteString("}\n\nvar generatedLookups = []generatedLookup{\n")
+	for _, l := range lookups {
+		names := []string{}
+		for _, f := range l.Fields {
+			names = append(names, f.Name)
+		}
+		fmt.Fprintf(&code, "{name: %q, menu: %q, fields: %#v},\n", l.Name, l.Path, names)
+	}
 	code.WriteString("}\n")
 	formatted, err := format.Source(code.Bytes())
 	if err != nil {
@@ -367,7 +436,36 @@ func generate(schema *Schema, resources []Resource, out, docs string) error {
 	if err := os.WriteFile(out, formatted, 0o644); err != nil {
 		return err
 	}
-	return writeDocs(schema.Version, menus, docs)
+	if err := writeDocs(schema.Version, menus, docs); err != nil {
+		return err
+	}
+	return writeLookupDocs(lookups, filepath.Join(filepath.Dir(docs), "data-sources"))
+}
+
+func writeLookupDocs(lookups []lookup, dir string) error {
+	pages, _ := filepath.Glob(filepath.Join(dir, "*.md"))
+	for _, page := range pages {
+		if contents, err := os.ReadFile(page); err == nil && bytes.Contains(contents, []byte(docMarker)) {
+			if err := os.Remove(page); err != nil {
+				return err
+			}
+		}
+	}
+	for _, l := range lookups {
+		var page strings.Builder
+		summary := fmt.Sprintf("List the objects of the RouterOS %s menu in router order.", l.Path)
+		fmt.Fprintf(&page, "---\npage_title: \"routeros_%s (Data Source)\"\ndescription: %q\n---\n\n%s\n\n# routeros_%s (Data Source)\n\n%s\n\n", l.Name, summary, docMarker, l.Name, summary)
+		page.WriteString("`items` is a list of maps, one per object, in the order RouterOS returns them. Each map holds `id` and the properties below under their RouterOS names; a property that RouterOS leaves out at its default is missing from the map. Settings that carry secrets are not read.\n\n")
+		page.WriteString("| RouterOS property | Description |\n| --- | --- |\n")
+		for _, f := range l.Fields {
+			fmt.Fprintf(&page, "| `%s` | %s |\n", f.Name, strings.ReplaceAll(f.Description, "|", "\\|"))
+		}
+		fmt.Fprintf(&page, "\n## Example\n\n```hcl\ndata \"routeros_%s\" \"all\" {}\n\nlocals {\n  ids = [for item in data.routeros_%s.all.items : item.id if lookup(item, \"comment\", \"\") == \"example\"]\n}\n```\n", l.Name, l.Name)
+		if err := os.WriteFile(filepath.Join(dir, l.Name+".md"), []byte(page.String()), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func writeDocs(version string, menus []generated, dir string) error {

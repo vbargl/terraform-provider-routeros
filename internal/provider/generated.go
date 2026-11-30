@@ -101,6 +101,12 @@ type generatedMenu struct {
 	lifecycle *lifecycleSpec
 	// afterAdd runs on a new object, for example to sign a certificate.
 	addCommand *menuCommand
+	// unset clears a property with the unset command. RouterOS rejects an
+	// empty value for some properties, such as in-interface.
+	unset bool
+	// afterWrite runs after every create, update and delete, for example to
+	// flush the DNS cache after a static record changes.
+	afterWrite string
 	fields     []generatedField
 }
 
@@ -515,6 +521,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 	}
 	values := map[string]string{}
 	omitted := map[string]bool{}
+	var clears []string
 	for _, f := range r.fields {
 		if f.mode == computedField || f.mode == keyField {
 			continue
@@ -560,7 +567,9 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		case command == "add" && value.ValueString() == "":
 			// Let RouterOS apply its default.
 		case command == "set" && f.normalize(r.observed(ctx, prior, current, f)) == f.normalize(value.ValueString()):
-			// Send only changes, including an empty value to clear a setting.
+			// Send only changes.
+		case command == "set" && value.ValueString() == "" && r.unset:
+			clears = append(clears, f.field)
 		default:
 			words = append(words, "="+f.field+"="+f.sent(value.ValueString()))
 		}
@@ -652,6 +661,20 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			return
 		}
 	}
+	for _, field := range clears {
+		words := []string{r.menu + "/unset", "=value-name=" + field}
+		if !r.singleton() {
+			target := id
+			if r.item() {
+				target = current[".id"]
+			}
+			words = append(words, "=numbers="+target)
+		}
+		if _, _, err := r.client.run(ctx, words...); err != nil {
+			diagnostics.AddError("Clear RouterOS setting", fmt.Sprintf("%s could not be cleared: %s", field, err))
+			return
+		}
+	}
 	// An object that should be disabled, or whose state is unmanaged, moves after the write.
 	if needsMove && values["disabled"] != "no" && !move() {
 		return
@@ -693,8 +716,19 @@ func (r *generatedObject) writeOnly(ctx context.Context, config tfsdk.Config, pl
 	return "=" + f.field + "=" + value.ValueString()
 }
 
+// runAfterWrite runs the configured action. A failure only warns: the write itself succeeded.
+func (r *generatedObject) runAfterWrite(ctx context.Context, diagnostics *diag.Diagnostics) {
+	if r.afterWrite == "" || diagnostics.HasError() {
+		return
+	}
+	if _, _, err := r.client.run(ctx, r.afterWrite); err != nil {
+		diagnostics.AddWarning("RouterOS "+r.afterWrite+" failed", err.Error()+". The change was applied; run "+r.afterWrite+" on the router.")
+	}
+}
+
 func (r *generatedObject) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	r.write(ctx, req.Config, req.Plan, nil, &resp.State, "", &resp.Diagnostics)
+	r.runAfterWrite(ctx, &resp.Diagnostics)
 }
 
 func (r *generatedObject) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -702,6 +736,7 @@ func (r *generatedObject) Update(ctx context.Context, req resource.UpdateRequest
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("id"), &id)...)
 	if !resp.Diagnostics.HasError() {
 		r.write(ctx, req.Config, req.Plan, &req.State, &resp.State, id.ValueString(), &resp.Diagnostics)
+		r.runAfterWrite(ctx, &resp.Diagnostics)
 	}
 }
 
@@ -736,6 +771,7 @@ func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest
 	if err != nil {
 		resp.Diagnostics.AddError("Delete RouterOS object", err.Error())
 	}
+	r.runAfterWrite(ctx, &resp.Diagnostics)
 }
 
 func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

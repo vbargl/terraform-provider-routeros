@@ -6,6 +6,7 @@ const generatedSchemaVersion = "7.25.2"
 
 var generatedMenus = []generatedMenu{
 	{name: "certificate", menu: "/certificate", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Create a certificate on the router and sign it with its own key. The private key never leaves the router. Changing any setting replaces the certificate.", checks: []string(nil),
+		unset:      true,
 		addCommand: &menuCommand{command: "sign", argument: "number"},
 		fields: []generatedField{
 			{attr: "name", field: "name", kind: textField, description: "Certificate name, used by services such as routeros_ip_service.", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: true, list: false},
@@ -24,6 +25,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "invalid_after", field: "invalid-after", kind: textField, description: "End of the validity period.", mode: computedField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "container", menu: "/container", pattern: lifecyclePattern, dynamic: false, strict: true, id: "", description: "Manage a RouterOS container. Requires container mode in /system/device-mode and the container package.", checks: []string{"image-source"},
+		unset:     true,
 		lifecycle: &lifecycleSpec{flags: []string{"downloading/extracting", "deleting", "starting", "stopping", "running", "stopped"}, rename: map[string]string{"downloading/extracting": "extracting"}, ready: []string{"stopped", "running"}, running: []string{"running", "starting"}, start: "start", stop: "stop"},
 		fields: []generatedField{
 			{attr: "name", field: "name", kind: textField, description: "Container name.", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: true, list: false},
@@ -67,6 +69,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "mode", field: "mode", kind: textField, description: "ro, ro,noexec, rw or rw,noexec.", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string{"ro", "ro,noexec", "rw", "rw,noexec"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "dhcp_lease", menu: "/ip/dhcp-server/lease", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Manage a static DHCP reservation for a MAC address. Dynamic entries cannot be adopted.", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "address", field: "address", kind: textField, description: "Assigns an individual address to the client", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "mac_address", field: "mac-address", kind: textField, description: "MAC address", mode: requiredField, defaultValue: "", empty: "", normalizer: "mac", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -75,6 +78,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "dhcp_network", menu: "/ip/dhcp-server/network", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Manage DHCP options for an IPv4 network. Supply multiple DNS server addresses as a comma-separated string.", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "address", field: "address", kind: textField, description: "Network address", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "gateway", field: "gateway", kind: textField, description: "Default gateway", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -92,6 +96,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "firewall_rule", menu: "/ip/firewall/filter", pattern: orderedListPattern, dynamic: true, strict: true, id: "", description: "Manage an IPv4 filter rule with explicit source and destination prefixes and an accept, drop or reject action. Use TCP or UDP to match a source or destination port. connection_state takes a comma-separated list of established, related, new, invalid and untracked; connection_nat_state takes srcnat, dstnat or both. Prefix either with ! to negate it. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.", checks: []string{"ports-need-protocol"},
+		unset: true,
 		fields: []generatedField{
 			{attr: "chain", field: "chain", kind: textField, description: "The name of the chain through which packets are traversing", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"accept", "drop", "reject"}, validate: []string(nil), present: false, replace: false, list: false},
@@ -108,6 +113,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "yes", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "interface_bridge", menu: "/interface/bridge", pattern: listPattern, dynamic: true, strict: false, id: "", description: "", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "admin_mac", field: "admin-mac", kind: textField, description: "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"},
 			{attr: "ageing_time", field: "ageing-time", kind: textField, description: "Time the information about host will be kept in the database"},
@@ -167,6 +173,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "vlan_filtering", field: "vlan-filtering", kind: boolField, description: ""},
 		}},
 	{name: "interface_bridge_port", menu: "/interface/bridge/port", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Manage a static port of a RouterOS bridge.", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "bridge", field: "bridge", kind: textField, description: "The bridge interface the respective interface is grouped in", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "interface", field: "interface", kind: textField, description: "Name of the interface", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -210,6 +217,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "vrf", field: "vrf", kind: textField, description: ""},
 		}},
 	{name: "ip_dns_static", menu: "/ip/dns/static", pattern: listPattern, dynamic: true, strict: false, id: "", description: "", checks: []string(nil),
+		afterWrite: "/ip/dns/cache/flush",
 		fields: []generatedField{
 			{attr: "address", field: "address", kind: textField, description: "IP address"},
 			{attr: "address_list", field: "address-list", kind: textField, description: "string value"},
@@ -232,6 +240,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "type", field: "type", kind: textField, description: ""},
 		}},
 	{name: "ip_firewall_filter", menu: "/ip/firewall/filter", pattern: orderedListPattern, dynamic: true, strict: false, id: "", description: "", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule"},
 			{attr: "address_list", field: "address-list", kind: textField, description: "Address list in which marked address put"},
@@ -298,6 +307,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "ttl", field: "ttl", kind: textField, description: ""},
 		}},
 	{name: "ip_firewall_mangle", menu: "/ip/firewall/mangle", pattern: orderedListPattern, dynamic: true, strict: true, id: "", description: "Manage an IPv4 mangle rule, for example to mark connections that a later NAT rule matches with connection_mark. Rules default to disabled.", checks: []string{"ports-need-protocol"},
+		unset: true,
 		fields: []generatedField{
 			{attr: "chain", field: "chain", kind: textField, description: "Chains through which packets are traversing", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -323,6 +333,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "ip_route", menu: "/ip/route", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Manage a static IPv4 route. Reference an existing routing table if using a table other than main.", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "dst_address", field: "dst-address", kind: textField, description: "Destination address", mode: requiredField, defaultValue: "", empty: "", normalizer: "prefix", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "gateway", field: "gateway", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -343,6 +354,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: looseField, defaultValue: "", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
 	{name: "nat_rule", menu: "/ip/firewall/nat", pattern: orderedListPattern, dynamic: true, strict: true, id: "", description: "Manage VPN-scoped IPv4 NAT with explicit source and destination prefixes narrower than /0 and a single IPv4 translation target. For srcnat use src-nat or netmap and set out_interface to a WireGuard or ZeroTier interface. For dstnat use dst-nat or netmap and set in_interface to a WireGuard or ZeroTier interface. Use protocol tcp or udp to match src_port or dst_port or to translate to_ports. RouterOS 7.25 NAT has no connection_nat_state match; use it on routeros_firewall_rule. Set place_before to the ID of a rule that must appear later in the same menu. Several rules may share this anchor. Omit the attribute to leave ordering unmanaged. Rules default to disabled.", checks: []string{"nat-scope", "ports-need-protocol"},
+		unset: true,
 		fields: []generatedField{
 			{attr: "chain", field: "chain", kind: textField, description: "The name of the chain through which packets are traversing", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"srcnat", "dstnat"}, validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "action", field: "action", kind: textField, description: "Action to undertake if the packet matches the rule", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string{"src-nat", "dst-nat", "netmap"}, validate: []string(nil), present: false, replace: false, list: false},
@@ -389,6 +401,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "public_key", field: "public-key", kind: textField, description: "", mode: computedField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: true, replace: false, list: false},
 		}},
 	{name: "wireguard_peer", menu: "/interface/wireguard/peers", pattern: listPattern, dynamic: true, strict: true, id: "", description: "Manage a peer on the named interface with a public identity and explicit allowed addresses. Allowed addresses may overlap across separate interfaces.", checks: []string(nil),
+		unset: true,
 		fields: []generatedField{
 			{attr: "interface", field: "interface", kind: textField, description: "", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "public_key", field: "public-key", kind: textField, description: "string value", mode: requiredField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
@@ -399,4 +412,11 @@ var generatedMenus = []generatedMenu{
 			{attr: "comment", field: "comment", kind: textField, description: "Short description of the item", mode: optionalField, defaultValue: "", empty: "", normalizer: "", values: []string(nil), validate: []string(nil), present: false, replace: false, list: false},
 			{attr: "disabled", field: "disabled", kind: boolField, description: "Defines whether item is ignored or used", mode: optionalField, defaultValue: "no", empty: "", normalizer: "yes-no", values: []string{"yes", "no"}, validate: []string(nil), present: false, replace: false, list: false},
 		}},
+}
+
+var generatedLookups = []generatedLookup{
+	{name: "ip_dns_static", menu: "/ip/dns/static", fields: []string{"about", "address", "address-list", "cname", "comment", "disabled", "dynamic", "forward-to", "match-subdomain", "mx-exchange", "mx-preference", "name", "ns", "regexp", "srv-port", "srv-priority", "srv-target", "srv-weight", "text", "ttl", "type"}},
+	{name: "ip_firewall_filter", menu: "/ip/firewall/filter", fields: []string{"about", "action", "address-list", "address-list-timeout", "bytes", "chain", "comment", "connection-bytes", "connection-limit", "connection-mark", "connection-nat-state", "connection-rate", "connection-state", "connection-type", "content", "disabled", "dscp", "dst-address", "dst-address-list", "dst-address-type", "dst-limit", "dst-port", "dynamic", "fragment", "hotspot", "icmp-options", "in-bridge-port", "in-bridge-port-list", "in-interface", "in-interface-list", "ingress-priority", "invalid", "ipsec-policy", "ipv4-options", "jump-target", "layer7-protocol", "limit", "log", "log-prefix", "nth", "out-bridge-port", "out-bridge-port-list", "out-interface", "out-interface-list", "p2p", "packet-mark", "packet-size", "packets", "per-connection-classifier", "port", "priority", "protocol", "psd", "random", "realm", "reject-with", "routing-mark", "src-address", "src-address-list", "src-address-type", "src-mac-address", "src-port", "tcp-flags", "tcp-mss", "time", "tls-host", "tos", "ttl"}},
+	{name: "ip_firewall_mangle", menu: "/ip/firewall/mangle", fields: []string{"about", "action", "address-list", "address-list-timeout", "bytes", "chain", "comment", "connection-bytes", "connection-limit", "connection-mark", "connection-nat-state", "connection-rate", "connection-state", "connection-type", "content", "disabled", "dscp", "dst-address", "dst-address-list", "dst-address-type", "dst-limit", "dst-port", "dynamic", "fragment", "hotspot", "icmp-options", "in-bridge-port", "in-bridge-port-list", "in-interface", "in-interface-list", "ingress-priority", "invalid", "ipsec-policy", "ipv4-options", "jump-target", "layer7-protocol", "limit", "log", "log-prefix", "new-connection-mark", "new-dscp", "new-mss", "new-packet-mark", "new-priority", "new-routing-mark", "new-ttl", "nth", "out-bridge-port", "out-bridge-port-list", "out-interface", "out-interface-list", "p2p", "packet-mark", "packet-size", "packets", "passthrough", "per-connection-classifier", "port", "priority", "protocol", "psd", "random", "realm", "route-dst", "routing-mark", "sniff-id", "sniff-target", "sniff-target-port", "src-address", "src-address-list", "src-address-type", "src-mac-address", "src-port", "tcp-flags", "tcp-mss", "time", "tls-host", "tos", "ttl"}},
+	{name: "ip_firewall_nat", menu: "/ip/firewall/nat", fields: []string{"about", "action", "address-list", "address-list-timeout", "bytes", "chain", "comment", "connection-bytes", "connection-limit", "connection-mark", "connection-rate", "connection-type", "content", "disabled", "dscp", "dst-address", "dst-address-list", "dst-address-type", "dst-limit", "dst-port", "dynamic", "fragment", "hotspot", "icmp-options", "in-bridge-port", "in-bridge-port-list", "in-interface", "in-interface-list", "ingress-priority", "invalid", "ipsec-policy", "ipv4-options", "jump-target", "layer7-protocol", "limit", "log", "log-prefix", "nth", "out-bridge-port", "out-bridge-port-list", "out-interface", "out-interface-list", "packet-mark", "packet-size", "packets", "per-connection-classifier", "port", "priority", "protocol", "psd", "random", "randomise-ports", "realm", "routing-mark", "same-not-by-dst", "socks5-port", "socks5-server", "socksify-service", "src-address", "src-address-list", "src-address-type", "src-mac-address", "src-port", "tcp-mss", "time", "to-addresses", "to-ports", "tos", "ttl"}},
 }
