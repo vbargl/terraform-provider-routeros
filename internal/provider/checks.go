@@ -45,7 +45,9 @@ var normalizers = map[string]func(string) string{
 		return value
 	},
 	"duration": normalizeDuration,
-	"prefix":   normalizePrefix,
+	// RouterOS 7.25 returns some directories with a leading slash.
+	"leading-slash": func(value string) string { return strings.TrimPrefix(value, "/") },
+	"prefix":        normalizePrefix,
 	"trimmed-list": func(value string) string {
 		items := strings.Split(value, ",")
 		for index, item := range items {

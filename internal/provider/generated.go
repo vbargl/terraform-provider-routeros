@@ -37,6 +37,9 @@ const (
 	requiredField
 	optionalField
 	computedField
+	// writeOnlyField is sent but never read or stored. Its attribute
+	// <attr>_version triggers a resend.
+	writeOnlyField
 )
 
 type generatedField struct {
@@ -74,12 +77,22 @@ type generatedMenu struct {
 	// strict resources manage exactly their listed fields. Required and
 	// optional fields are always sent; optional ones have defaults.
 	strict bool
+	// id is the fixed state ID of a settings resource.
+	id     string
 	checks []string
 	fields []generatedField
 }
 
 func (m generatedMenu) ordered() bool   { return m.pattern == orderedListPattern }
 func (m generatedMenu) singleton() bool { return m.pattern == settingsPattern }
+
+// settingsID is the state ID of a settings resource.
+func (m generatedMenu) settingsID() string {
+	if m.id != "" {
+		return m.id
+	}
+	return m.menu
+}
 
 func (m generatedMenu) field(name string) (generatedField, bool) {
 	for _, f := range m.fields {
@@ -98,7 +111,7 @@ type generatedObject struct {
 
 // normalize returns the form in which router and configured values compare.
 func (f generatedField) normalize(value string) string {
-	if f.mode != looseField {
+	if f.mode != looseField || f.normalizer != "" {
 		if value == "" && f.empty != "" {
 			value = f.empty
 		}
@@ -148,6 +161,11 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description}
 		case optionalField:
 			attributes[f.attr] = schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(f.defaultValue), Description: description}
+		case writeOnlyField:
+			attributes[f.attr] = schema.StringAttribute{Optional: true, Sensitive: true, WriteOnly: true,
+				Description: f.description + " Write-only: never stored in plan or state. Sent on create and whenever " + f.attr + "_version changes."}
+			attributes[f.attr+"_version"] = schema.StringAttribute{Optional: true,
+				Description: "Change this value to send " + f.attr + " again, for example after rotating it."}
 		default:
 			attributes[f.attr] = schema.StringAttribute{Optional: f.mode == looseField, Computed: true, PlanModifiers: keep, Description: description}
 		}
@@ -194,23 +212,27 @@ func (r *generatedObject) ready(diagnostics *diag.Diagnostics) bool {
 // ordered menus, place-before is set to anchor when the anchor appears later.
 func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[string]string, error) {
 	words := []string{r.menu + "/print"}
+	var fields []string
+	for _, f := range r.fields {
+		if f.mode != writeOnlyField {
+			fields = append(fields, f.field)
+		}
+	}
 	if r.singleton() {
-		rows, _, err := r.client.run(ctx, words...)
+		// The projection keeps write-only and unmanaged secret properties out of the reply.
+		rows, _, err := r.client.run(ctx, append(words, "=.proplist="+strings.Join(fields, ","))...)
 		if err != nil {
 			return nil, err
 		}
 		if len(rows) != 1 {
-			return nil, errors.New("expected one RouterOS settings object")
+			return nil, fmt.Errorf("RouterOS did not return the %s settings; check that the package providing them is enabled", r.menu)
 		}
 		return rows[0], nil
 	}
 	if !objectID.MatchString(id) {
 		return nil, errors.New("expected a RouterOS object ID")
 	}
-	fields := []string{".id"}
-	for _, f := range r.fields {
-		fields = append(fields, f.field)
-	}
+	fields = append([]string{".id"}, fields...)
 	if r.dynamic {
 		fields = append(fields, "dynamic")
 	}
@@ -256,12 +278,19 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior objectAttributes, id string, row map[string]string, planned map[string]bool, diagnostics *diag.Diagnostics) {
 	diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
 	for _, f := range r.fields {
+		if f.mode == writeOnlyField {
+			var version types.String
+			diagnostics.Append(prior.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
+			diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr+"_version"), version)...)
+			diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr), types.StringNull())...)
+			continue
+		}
 		var before types.String
 		diagnostics.Append(prior.GetAttribute(ctx, path.Root(f.attr), &before)...)
 		known := !before.IsNull() && !before.IsUnknown()
 		value, present := row[f.field]
 		switch {
-		case f.mode != looseField:
+		case f.mode != looseField && f.mode != writeOnlyField:
 			value = f.normalize(value)
 			if known && value == f.normalize(before.ValueString()) {
 				value = before.ValueString()
@@ -343,7 +372,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		return
 	}
 	if r.singleton() {
-		id = r.menu
+		id = r.settingsID()
 	}
 	command := "add"
 	var current map[string]string
@@ -369,6 +398,12 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		if f.mode == computedField {
 			continue
 		}
+		if f.mode == writeOnlyField {
+			if word := r.writeOnly(ctx, config, plan, prior, f, diagnostics); word != "" {
+				words = append(words, word)
+			}
+			continue
+		}
 		// Strict values come from the plan, which includes defaults. Loose
 		// values come from the configuration: the plan also carries values
 		// of omitted attributes from state.
@@ -379,7 +414,8 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			diagnostics.Append(plan.GetAttribute(ctx, path.Root(f.attr), &value)...)
 		}
 		switch {
-		case value.IsNull():
+		case value.IsNull(), value.IsUnknown() && f.mode == looseField:
+			// Terraform knows every configured value at apply time.
 			omitted[f.attr] = true
 			continue
 		case value.IsUnknown():
@@ -485,6 +521,21 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 	r.store(ctx, state, plan, id, row, omitted, diagnostics)
 }
 
+// writeOnly returns the word that sends a write-only value, or "" when it is
+// not configured or its version did not change since the last write.
+func (r *generatedObject) writeOnly(ctx context.Context, config tfsdk.Config, plan tfsdk.Plan, prior *tfsdk.State, f generatedField, diagnostics *diag.Diagnostics) string {
+	var value, version, priorVersion types.String
+	diagnostics.Append(config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+	diagnostics.Append(plan.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
+	if prior != nil {
+		diagnostics.Append(prior.GetAttribute(ctx, path.Root(f.attr+"_version"), &priorVersion)...)
+	}
+	if value.IsNull() || value.IsUnknown() || (prior != nil && version.Equal(priorVersion)) {
+		return ""
+	}
+	return "=" + f.field + "=" + value.ValueString()
+}
+
 func (r *generatedObject) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	r.write(ctx, req.Config, req.Plan, nil, &resp.State, "", &resp.Diagnostics)
 }
@@ -498,7 +549,12 @@ func (r *generatedObject) Update(ctx context.Context, req resource.UpdateRequest
 }
 
 func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	if r.singleton() || !r.ready(&resp.Diagnostics) {
+	if r.singleton() {
+		resp.Diagnostics.AddWarning("RouterOS settings left on the router",
+			"routeros_"+r.name+" was removed from state only. The router keeps its "+r.menu+" settings; change them on the router if needed.")
+		return
+	}
+	if !r.ready(&resp.Diagnostics) {
 		return
 	}
 	var id types.String
@@ -519,10 +575,10 @@ func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest
 func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	id := strings.ToUpper(req.ID)
 	switch {
-	case r.singleton() && req.ID == r.menu:
-		id = r.menu
+	case r.singleton() && req.ID == r.settingsID():
+		id = req.ID
 	case r.singleton():
-		resp.Diagnostics.AddError("Invalid RouterOS settings ID", "Use the menu path "+r.menu+".")
+		resp.Diagnostics.AddError("Invalid import ID", "Import the settings with the ID "+r.settingsID()+".")
 		return
 	case !objectID.MatchString(req.ID):
 		resp.Diagnostics.AddError("Invalid RouterOS object ID", "Use the RouterOS API ID, for example *A.")
@@ -540,6 +596,15 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 		}
 		var value types.String
 		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+		if f.mode == writeOnlyField {
+			var version types.String
+			resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
+			if !value.IsNull() && version.IsNull() {
+				resp.Diagnostics.AddAttributeError(path.Root(f.attr+"_version"), "Version required",
+					"Set "+f.attr+"_version with "+f.attr+" so that a changed value can be sent again.")
+			}
+			continue
+		}
 		switch {
 		case value.IsUnknown():
 			unknown[f.field] = true

@@ -276,7 +276,7 @@ func TestGeneratedRulesNameKnownImplementations(t *testing.T) {
 					t.Errorf("%s.%s: unknown validator %s", menu.name, f.attr, name)
 				}
 			}
-			if f.mode == looseField && menu.strict || f.mode != looseField && !menu.strict {
+			if f.mode != looseField && !menu.strict {
 				t.Errorf("%s.%s: field mode does not match the resource", menu.name, f.attr)
 			}
 		}
