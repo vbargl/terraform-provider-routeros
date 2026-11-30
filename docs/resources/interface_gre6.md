@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `dont_fragment` | `dont-fragment` |  |
 | `dscp` | `dscp` |  |
-| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s    (time interval) |
+| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s (time interval) |
 | `local_address` | `local-address` | see documentation |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Interface name |

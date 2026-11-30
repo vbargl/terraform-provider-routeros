@@ -28,7 +28,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `mac_address` | `mac-address` | MAC address of the client |
 | `private_algo` | `private-algo` | Encryption algorithm to use |
 | `signal_range` | `signal-range` |  |
-| `time` | `time` | 0s..1d    (time interval) |
+| `time` | `time` | 0s..1d (time interval) |
 | `vlan_id` | `vlan-id` |  |
 | `vlan_mode` | `vlan-mode` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |

@@ -26,7 +26,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `receive_errors` | `receive-errors` |  |
 | `streaming_enabled` | `streaming-enabled` |  |
 | `streaming_max_rate` | `streaming-max-rate` |  |
-| `streaming_server` | `streaming-server` | A.B.C.D    (IP address) |
+| `streaming_server` | `streaming-server` | A.B.C.D (IP address) |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

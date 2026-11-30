@@ -22,7 +22,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `dynamic` | `dynamic` |  |
 | `list` | `list` |  |
-| `timeout` | `timeout` | 0s..35w3d13h13m56s    (time interval) |
+| `timeout` | `timeout` | 0s..35w3d13h13m56s (time interval) |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

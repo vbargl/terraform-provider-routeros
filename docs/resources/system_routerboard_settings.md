@@ -19,7 +19,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `auto_upgrade` | `auto-upgrade` |  |
 | `baud_rate` | `baud-rate` |  |
-| `boot_delay` | `boot-delay` | 1s..9s    (time interval) |
+| `boot_delay` | `boot-delay` | 1s..9s (time interval) |
 | `boot_device` | `boot-device` |  |
 | `boot_os` | `boot-os` |  |
 | `boot_protocol` | `boot-protocol` |  |
@@ -30,13 +30,13 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `etherboot_port` | `etherboot-port` |  |
 | `force_backup_booter` | `force-backup-booter` |  |
 | `gpio_function` | `gpio-function` | serial1[,GpioFunction*] |
-| `init_delay` | `init-delay` | 0s..9s    (time interval) |
+| `init_delay` | `init-delay` | 0s..9s (time interval) |
 | `preboot_etherboot` | `preboot-etherboot` |  |
 | `preboot_etherboot_server` | `preboot-etherboot-server` |  |
 | `preferred_architecture` | `preferred-architecture` |  |
 | `protected_routerboot` | `protected-routerboot` |  |
-| `reformat_hold_button` | `reformat-hold-button` | 5s..5m    (time interval) |
-| `reformat_hold_button_max` | `reformat-hold-button-max` | 15s..10m    (time interval) |
+| `reformat_hold_button` | `reformat-hold-button` | 5s..5m (time interval) |
+| `reformat_hold_button_max` | `reformat-hold-button-max` | 15s..10m (time interval) |
 | `silent_boot` | `silent-boot` |  |
 | `id` | | RouterOS object ID. Computed. |
 

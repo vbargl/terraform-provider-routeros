@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `distribute_for_default` | `distribute-for-default` |  |
 | `hop_limit` | `hop-limit` |  |
 | `loop_detect` | `loop-detect` |  |
-| `lsr_id` | `lsr-id` | A.B.C.D    (IP address) |
+| `lsr_id` | `lsr-id` | A.B.C.D (IP address) |
 | `path_vector_limit` | `path-vector-limit` |  |
 | `preferred_afi` | `preferred-afi` |  |
 | `transport_addresses` | `transport-addresses` |  |

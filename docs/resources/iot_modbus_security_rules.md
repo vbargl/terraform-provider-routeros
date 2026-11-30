@@ -18,7 +18,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `allowed_function_codes` | `allowed-function-codes` |  |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `ip_range` | `ip-range` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ]    (IP address range) |
+| `ip_range` | `ip-range` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ] (IP address range) |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

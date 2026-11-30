@@ -17,13 +17,13 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `alternative_subnets` | `alternative-subnets` | A.B.C.D    (IP address) |
+| `alternative_subnets` | `alternative-subnets` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `interface` | `interface` |  |
-| `last_member_query_interval` | `last-member-query-interval` | 1s..1h    (time interval) |
-| `query_interval` | `query-interval` | 1s..1h    (time interval) |
-| `query_response_interval` | `query-response-interval` | 1s..1h    (time interval) |
+| `last_member_query_interval` | `last-member-query-interval` | 1s..1h (time interval) |
+| `query_interval` | `query-interval` | 1s..1h (time interval) |
+| `query_response_interval` | `query-response-interval` | 1s..1h (time interval) |
 | `robustness` | `robustness` |  |
 | `threshold` | `threshold` |  |
 | `upstream` | `upstream` |  |

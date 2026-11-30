@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `extension_channel` | `extension-channel` |  |
 | `frequency` | `frequency` |  |
 | `name` | `name` | string value |
-| `reselect_interval` | `reselect-interval` | 1s..42w6d    (time interval) |
+| `reselect_interval` | `reselect-interval` | 1s..42w6d (time interval) |
 | `save_selected` | `save-selected` |  |
 | `secondary_frequency` | `secondary-frequency` |  |
 | `skip_dfs_channels` | `skip-dfs-channels` |  |

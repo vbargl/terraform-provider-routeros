@@ -27,7 +27,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `disable_running_check` | `disable-running-check` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Interface name |
 | `peer` | `peer` |  |

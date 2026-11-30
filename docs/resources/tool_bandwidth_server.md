@@ -18,8 +18,8 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `allocate_udp_ports_from` | `allocate-udp-ports-from` |  |
-| `allowed_addresses4` | `allowed-addresses4` | A.B.C.D/M    (IP prefix) |
-| `allowed_addresses6` | `allowed-addresses6` | IPv6/0..128    (IPv6 prefix) |
+| `allowed_addresses4` | `allowed-addresses4` | A.B.C.D/M (IP prefix) |
+| `allowed_addresses6` | `allowed-addresses6` | IPv6/0..128 (IPv6 prefix) |
 | `authenticate` | `authenticate` |  |
 | `enabled` | `enabled` |  |
 | `max_sessions` | `max-sessions` |  |

@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `interface` | `interface` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

@@ -22,7 +22,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `eap_radius_accounting` | `eap-radius-accounting` |  |
 | `encryption` | `encryption` | aes-ccm\|tkip[,Encryption*] |
 | `group_encryption` | `group-encryption` |  |
-| `group_key_update` | `group-key-update` | 30s..1d    (time interval) |
+| `group_key_update` | `group-key-update` | 30s..1d (time interval) |
 | `name` | `name` | string value |
 | `tls_certificate` | `tls-certificate` |  |
 | `tls_mode` | `tls-mode` |  |

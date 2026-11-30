@@ -72,7 +72,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `tcp_flags` | `tcp-flags` |  |
 | `tcp_mss` | `tcp-mss` |  |
 | `time` | `time` |  |
-| `to_address` | `to-address` | IPv6/0..128    (IPv6 prefix) |
+| `to_address` | `to-address` | IPv6/0..128 (IPv6 prefix) |
 | `to_ports` | `to-ports` |  |
 | `tos` | `tos` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |

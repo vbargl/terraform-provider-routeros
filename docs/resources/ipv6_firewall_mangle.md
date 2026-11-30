@@ -39,7 +39,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `dst_address_type` | `dst-address-type` |  |
 | `dst_limit` | `dst-limit` |  |
 | `dst_port` | `dst-port` |  |
-| `dst_prefix` | `dst-prefix` | IPv6/0..128    (IPv6 prefix) |
+| `dst_prefix` | `dst-prefix` | IPv6/0..128 (IPv6 prefix) |
 | `headers` | `headers` |  |
 | `hop_limit` | `hop-limit` |  |
 | `icmp_options` | `icmp-options` |  |
@@ -75,14 +75,14 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `random` | `random` |  |
 | `routing_mark` | `routing-mark` |  |
 | `sniff_id` | `sniff-id` |  |
-| `sniff_target` | `sniff-target` | A.B.C.D    (IP address) |
+| `sniff_target` | `sniff-target` | A.B.C.D (IP address) |
 | `sniff_target_port` | `sniff-target-port` |  |
 | `src_address` | `src-address` |  |
 | `src_address_list` | `src-address-list` |  |
 | `src_address_type` | `src-address-type` |  |
 | `src_mac_address` | `src-mac-address` |  |
 | `src_port` | `src-port` |  |
-| `src_prefix` | `src-prefix` | IPv6/0..128    (IPv6 prefix) |
+| `src_prefix` | `src-prefix` | IPv6/0..128 (IPv6 prefix) |
 | `tcp_flags` | `tcp-flags` |  |
 | `tcp_mss` | `tcp-mss` |  |
 | `time` | `time` |  |

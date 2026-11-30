@@ -18,10 +18,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `affinity_exclude` | `affinity-exclude` |  |
 | `affinity_include_all` | `affinity-include-all` |  |
 | `affinity_include_any` | `affinity-include-any` |  |
-| `auto_bandwidth_avg_interval` | `auto-bandwidth-avg-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `auto_bandwidth_avg_interval` | `auto-bandwidth-avg-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `auto_bandwidth_range` | `auto-bandwidth-range` |  |
 | `auto_bandwidth_reserve` | `auto-bandwidth-reserve` |  |
-| `auto_bandwidth_update_interval` | `auto-bandwidth-update-interval` | 1m..71w2h27m52s950ms    (time interval) |
+| `auto_bandwidth_update_interval` | `auto-bandwidth-update-interval` | 1m..71w2h27m52s950ms (time interval) |
 | `bandwidth` | `bandwidth` |  |
 | `bandwidth_limit` | `bandwidth-limit` |  |
 | `comment` | `comment` | Short description of the item |

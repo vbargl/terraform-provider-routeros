@@ -17,7 +17,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `area_id` | `area-id` | A.B.C.D    (IP address) |
+| `area_id` | `area-id` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `default_cost` | `default-cost` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |

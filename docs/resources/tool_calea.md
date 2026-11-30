@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `file_root` | `file-root` | string value |
-| `intercept_ip` | `intercept-ip` | A.B.C.D    (IP address) |
+| `intercept_ip` | `intercept-ip` | A.B.C.D (IP address) |
 | `intercept_port` | `intercept-port` |  |
 | `limited_file_hash_method` | `limited-file-hash-method` |  |
 | `limited_file_stop_interval` | `limited-file-stop-interval` | time interval |

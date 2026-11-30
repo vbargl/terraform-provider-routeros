@@ -23,7 +23,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `name` | `name` | string value |
 | `port` | `port` |  |
 | `socks5_port` | `socks5-port` |  |
-| `socks5_server` | `socks5-server` | A.B.C.D    (IP address) |
+| `socks5_server` | `socks5-server` | A.B.C.D (IP address) |
 | `socks5_user` | `socks5-user` | string value |
 | `id` | | RouterOS object ID. Computed. |
 

@@ -22,17 +22,17 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `auth_id` | `auth-id` |  |
 | `comment` | `comment` | Short description of the item |
 | `cost` | `cost` |  |
-| `dead_interval` | `dead-interval` | 1s..18h12m15s    (time interval) |
+| `dead_interval` | `dead-interval` | 1s..18h12m15s (time interval) |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `hello_interval` | `hello-interval` | 1s..18h12m15s    (time interval) |
+| `hello_interval` | `hello-interval` | 1s..18h12m15s (time interval) |
 | `instance_id` | `instance-id` |  |
 | `interfaces` | `interfaces` |  |
 | `networks` | `networks` |  |
 | `passive` | `passive` |  |
 | `prefix_list` | `prefix-list` |  |
 | `priority` | `priority` |  |
-| `retransmit_interval` | `retransmit-interval` | 1s..18h12m15s    (time interval) |
-| `transmit_delay` | `transmit-delay` | 1s..18h12m15s    (time interval) |
+| `retransmit_interval` | `retransmit-interval` | 1s..18h12m15s (time interval) |
+| `transmit_delay` | `transmit-delay` | 1s..18h12m15s (time interval) |
 | `type` | `type` |  |
 | `use_bfd` | `use-bfd` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |

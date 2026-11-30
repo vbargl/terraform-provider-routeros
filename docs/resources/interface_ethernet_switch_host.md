@@ -19,7 +19,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `copy_to_cpu` | `copy-to-cpu` |  |
 | `drop` | `drop` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mirror` | `mirror` |  |
 | `ports` | `ports` |  |
 | `redirect_to_cpu` | `redirect-to-cpu` |  |

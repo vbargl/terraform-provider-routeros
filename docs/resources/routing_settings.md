@@ -18,8 +18,8 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `check_gateway_ping_count` | `check-gateway-ping-count` |  |
-| `check_gateway_ping_interval` | `check-gateway-ping-interval` | 100ms..10m    (time interval) |
-| `check_gateway_ping_timeout` | `check-gateway-ping-timeout` | 1ms..1s    (time interval) |
+| `check_gateway_ping_interval` | `check-gateway-ping-interval` | 100ms..10m (time interval) |
+| `check_gateway_ping_timeout` | `check-gateway-ping-timeout` | 1ms..1s (time interval) |
 | `connected_in_chain` | `connected-in-chain` |  |
 | `dynamic_in_chain` | `dynamic-in-chain` |  |
 | `policy_rules` | `policy-rules` |  |

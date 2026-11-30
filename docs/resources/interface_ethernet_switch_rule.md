@@ -23,9 +23,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `copy_to_cpu` | `copy-to-cpu` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `dscp` | `dscp` |  |
-| `dst_address` | `dst-address` | A.B.C.D    (IP address) |
+| `dst_address` | `dst-address` | A.B.C.D (IP address) |
 | `dst_address6` | `dst-address6` | see documentation |
-| `dst_mac_address` | `dst-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `dst_mac_address` | `dst-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `dst_port` | `dst-port` |  |
 | `flow_label` | `flow-label` |  |
 | `mac_protocol` | `mac-protocol` |  |
@@ -37,9 +37,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `protocol` | `protocol` |  |
 | `rate` | `rate` |  |
 | `redirect_to_cpu` | `redirect-to-cpu` |  |
-| `src_address` | `src-address` | A.B.C.D    (IP address) |
+| `src_address` | `src-address` | A.B.C.D (IP address) |
 | `src_address6` | `src-address6` | see documentation |
-| `src_mac_address` | `src-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `src_mac_address` | `src-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `src_port` | `src-port` |  |
 | `switch` | `switch` |  |
 | `traffic_class` | `traffic-class` |  |

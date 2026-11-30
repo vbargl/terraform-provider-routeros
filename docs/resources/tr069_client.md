@@ -24,7 +24,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `connection_request_username` | `connection-request-username` | string value |
 | `enabled` | `enabled` |  |
 | `periodic_inform_enabled` | `periodic-inform-enabled` |  |
-| `periodic_inform_interval` | `periodic-inform-interval` | 1s..7101w3d6h28m15s    (time interval) |
+| `periodic_inform_interval` | `periodic-inform-interval` | 1s..7101w3d6h28m15s (time interval) |
 | `provisioning_code` | `provisioning-code` | string value |
 | `username` | `username` | string value |
 | `id` | | RouterOS object ID. Computed. |

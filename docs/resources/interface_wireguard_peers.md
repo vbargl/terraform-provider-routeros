@@ -24,7 +24,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `client_allowed_address` | `client-allowed-address` |  |
 | `client_dns` | `client-dns` |  |
 | `client_endpoint` | `client-endpoint` |  |
-| `client_keepalive` | `client-keepalive` | 0s..18h12m15s    (time interval) |
+| `client_keepalive` | `client-keepalive` | 0s..18h12m15s (time interval) |
 | `client_listen_port` | `client-listen-port` |  |
 | `client_mtu` | `client-mtu` |  |
 | `comment` | `comment` | Short description of the item |
@@ -33,7 +33,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `endpoint_port` | `endpoint-port` |  |
 | `interface` | `interface` |  |
 | `name` | `name` | Interface name |
-| `persistent_keepalive` | `persistent-keepalive` | 0s..18h12m15s    (time interval) |
+| `persistent_keepalive` | `persistent-keepalive` | 0s..18h12m15s (time interval) |
 | `public_key` | `public-key` | string value |
 | `responder` | `responder` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |

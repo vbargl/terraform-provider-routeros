@@ -15,7 +15,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `address` | `address` | A.B.C.D    (IP address) |
+| `address` | `address` | A.B.C.D (IP address) |
 | `address_pool` | `address-pool` | issue one address for peer from this pool |
 | `address_prefix_length` | `address-prefix-length` | issued address netmask |
 | `connection_mark` | `connection-mark` | conection-mark to be added to srcnat chain for initiator |

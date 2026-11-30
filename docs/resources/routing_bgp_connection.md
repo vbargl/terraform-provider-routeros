@@ -41,7 +41,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `input_limit_process_routes_ipv4` | `input.limit-process-routes-ipv4` |  |
 | `input_limit_process_routes_ipv6` | `input.limit-process-routes-ipv6` |  |
 | `instance` | `instance` |  |
-| `keepalive_time` | `keepalive-time` | 1s..30m    (time interval) |
+| `keepalive_time` | `keepalive-time` | 1s..30m (time interval) |
 | `listen` | `listen` |  |
 | `local_address` | `local.address` |  |
 | `local_port` | `local.port` |  |

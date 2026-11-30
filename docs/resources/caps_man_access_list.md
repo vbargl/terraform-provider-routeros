@@ -25,12 +25,12 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `interface` | `interface` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
-| `mac_address_mask` | `mac-address-mask` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
+| `mac_address_mask` | `mac-address-mask` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `radius_accounting` | `radius-accounting` |  |
 | `signal_range` | `signal-range` |  |
 | `ssid_regexp` | `ssid-regexp` | string value |
-| `time` | `time` | 0s..1d    (time interval) |
+| `time` | `time` | 0s..1d (time interval) |
 | `vlan_id` | `vlan-id` |  |
 | `vlan_mode` | `vlan-mode` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |

@@ -17,36 +17,18 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `admin_mac` | `admin-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `admin_mac` | `admin-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `ageing_time` | `ageing-time` | Time the information about host will be kept in the database |
 | `arp` | `arp` | Address Resolution Protocol |
 | `arp_inspection` | `arp-inspection` |  |
 | `arp_timeout` | `arp-timeout` |  |
 | `auto_mac` | `auto-mac` |  |
 | `comment` | `comment` | Short description of the item |
-| `dhcp_agent_circuit_id` | `dhcp-agent-circuit-id` | Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
-For the compatibility with previous versions, where the remote-id value was fixed, the semicolon appearing in the default value expression is not
-included in the remote-id value, in the case when the vlan filtering is not enabled. |
-| `dhcp_agent_remote_id` | `dhcp-agent-remote-id` | Specify the relay agent remote-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(BRIDGEMAC).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
+| `dhcp_agent_circuit_id` | `dhcp-agent-circuit-id` | Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. For the compatibility with previous versions, where the remote-id value was fixed, the semicolon appearing in the default value expression is not included in the remote-id value, in the case when the vlan filtering is not enabled. |
+| `dhcp_agent_remote_id` | `dhcp-agent-remote-id` | Specify the relay agent remote-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(BRIDGEMAC). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
 | `dhcp_snooping` | `dhcp-snooping` |  |
-| `dhcpv6_agent_circuit_id` | `dhcpv6-agent-circuit-id` | Specify the DHCPv6 option 18 value to be added to the DHCPv6 messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
-| `dhcpv6_agent_remote_id` | `dhcpv6-agent-remote-id` | Specify the DHCPv6 option 37 value to be added to the DHCPv6 messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(BRIDGEMAC).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
+| `dhcpv6_agent_circuit_id` | `dhcpv6-agent-circuit-id` | Specify the DHCPv6 option 18 value to be added to the DHCPv6 messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
+| `dhcpv6_agent_remote_id` | `dhcpv6-agent-remote-id` | Specify the DHCPv6 option 37 value to be added to the DHCPv6 messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(BRIDGEMAC). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
 | `dhcpv6_snooping` | `dhcpv6-snooping` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `ether_type` | `ether-type` |  |
@@ -58,15 +40,15 @@ The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
 | `igmp_version` | `igmp-version` |  |
 | `ingress_filtering` | `ingress-filtering` |  |
 | `ip_source_guard` | `ip-source-guard` |  |
-| `last_member_interval` | `last-member-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `last_member_interval` | `last-member-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `last_member_query_count` | `last-member-query-count` |  |
-| `last_member_query_interval` | `last-member-query-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `last_member_query_interval` | `last-member-query-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `max_hops` | `max-hops` |  |
 | `max_learned_entries` | `max-learned-entries` |  |
 | `max_message_age` | `max-message-age` | Time to remember Hello messages received from other bridges |
-| `membership_interval` | `membership-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `membership_interval` | `membership-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `mlag_heartbeat` | `mlag-heartbeat` |  |
-| `mlag_init_delay` | `mlag-init-delay` | 1m..1h    (time interval) |
+| `mlag_init_delay` | `mlag-init-delay` | 1m..1h (time interval) |
 | `mlag_lacp_fallback` | `mlag-lacp-fallback` |  |
 | `mlag_peer_port` | `mlag-peer-port` |  |
 | `mlag_priority` | `mlag-priority` |  |
@@ -80,15 +62,15 @@ The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. |
 | `priority` | `priority` | Bridge interface priority |
 | `protocol_mode` | `protocol-mode` |  |
 | `pvid` | `pvid` |  |
-| `querier_interval` | `querier-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `querier_interval` | `querier-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `querier_uses_bridge_address` | `querier-uses-bridge-address` |  |
-| `query_interval` | `query-interval` | 1s..71w2h27m52s950ms    (time interval) |
-| `query_response_interval` | `query-response-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `query_interval` | `query-interval` | 1s..71w2h27m52s950ms (time interval) |
+| `query_response_interval` | `query-response-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `ra_guard` | `ra-guard` |  |
 | `region_name` | `region-name` | string value |
 | `region_revision` | `region-revision` |  |
 | `startup_query_count` | `startup-query-count` |  |
-| `startup_query_interval` | `startup-query-interval` | 1s..71w2h27m52s950ms    (time interval) |
+| `startup_query_interval` | `startup-query-interval` | 1s..71w2h27m52s950ms (time interval) |
 | `transmit_hold_count` | `transmit-hold-count` |  |
 | `vlan_filtering` | `vlan-filtering` |  |
 | `id` | | RouterOS object ID. Computed. |

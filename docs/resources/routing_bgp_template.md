@@ -37,7 +37,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `input_filter_unknown` | `input.filter-unknown` |  |
 | `input_limit_process_routes_ipv4` | `input.limit-process-routes-ipv4` |  |
 | `input_limit_process_routes_ipv6` | `input.limit-process-routes-ipv6` |  |
-| `keepalive_time` | `keepalive-time` | 1s..30m    (time interval) |
+| `keepalive_time` | `keepalive-time` | 1s..30m (time interval) |
 | `multihop` | `multihop` |  |
 | `name` | `name` | string value |
 | `nexthop_choice` | `nexthop-choice` |  |

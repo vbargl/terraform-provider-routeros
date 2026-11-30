@@ -35,10 +35,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `ft_nas_identifier` | `ft-nas-identifier` | string value, min length 2, max length 96 |
 | `ft_over_ds` | `ft-over-ds` |  |
 | `ft_preserve_vlanid` | `ft-preserve-vlanid` |  |
-| `ft_r0_key_lifetime` | `ft-r0-key-lifetime` | 1s..6w3d12h15m    (time interval) |
-| `ft_reassociation_deadline` | `ft-reassociation-deadline` | 0s..1m10s    (time interval) |
+| `ft_r0_key_lifetime` | `ft-r0-key-lifetime` | 1s..6w3d12h15m (time interval) |
+| `ft_reassociation_deadline` | `ft-reassociation-deadline` | 0s..1m10s (time interval) |
 | `group_encryption` | `group-encryption` |  |
-| `group_key_update` | `group-key-update` | 30s..7101w3d6h28m15s    (time interval) |
+| `group_key_update` | `group-key-update` | 30s..7101w3d6h28m15s (time interval) |
 | `management_encryption` | `management-encryption` |  |
 | `management_protection` | `management-protection` |  |
 | `multi_passphrase_group` | `multi-passphrase-group` |  |

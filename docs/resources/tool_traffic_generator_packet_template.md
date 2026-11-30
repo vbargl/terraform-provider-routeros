@@ -22,23 +22,23 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `header_stack` | `header-stack` |  |
 | `interface` | `interface` |  |
 | `ip_dscp` | `ip-dscp` |  |
-| `ip_dst` | `ip-dst` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ]    (IP address range) |
+| `ip_dst` | `ip-dst` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ] (IP address range) |
 | `ip_frag_off` | `ip-frag-off` |  |
-| `ip_gateway` | `ip-gateway` | A.B.C.D    (IP address) |
+| `ip_gateway` | `ip-gateway` | A.B.C.D (IP address) |
 | `ip_id` | `ip-id` |  |
 | `ip_protocol` | `ip-protocol` |  |
-| `ip_src` | `ip-src` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ]    (IP address range) |
+| `ip_src` | `ip-src` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ] (IP address range) |
 | `ip_ttl` | `ip-ttl` |  |
-| `ipv6_dst` | `ipv6-dst` | IPv6/0..128    (IPv6 prefix) |
+| `ipv6_dst` | `ipv6-dst` | IPv6/0..128 (IPv6 prefix) |
 | `ipv6_flow_label` | `ipv6-flow-label` |  |
 | `ipv6_gateway` | `ipv6-gateway` | see documentation |
 | `ipv6_hop_limit` | `ipv6-hop-limit` |  |
 | `ipv6_next_header` | `ipv6-next-header` |  |
-| `ipv6_src` | `ipv6-src` | IPv6/0..128    (IPv6 prefix) |
+| `ipv6_src` | `ipv6-src` | IPv6/0..128 (IPv6 prefix) |
 | `ipv6_traffic_class` | `ipv6-traffic-class` |  |
-| `mac_dst` | `mac-dst` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_dst` | `mac-dst` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mac_protocol` | `mac-protocol` |  |
-| `mac_src` | `mac-src` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_src` | `mac-src` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `name` | `name` | string value |
 | `port` | `port` |  |
 | `random_byte_offsets_and_masks` | `random-byte-offsets-and-masks` |  |

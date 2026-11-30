@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `detect_interface_list` | `detect-interface-list` |  |
 | `internet_interface_list` | `internet-interface-list` |  |
 | `lan_interface_list` | `lan-interface-list` |  |
-| `request_interval` | `request-interval` | 1m..1d    (time interval) |
+| `request_interval` | `request-interval` | 1m..1d (time interval) |
 | `wan_interface_list` | `wan-interface-list` |  |
 | `id` | | RouterOS object ID. Computed. |
 

@@ -29,7 +29,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `insert_queue_before` | `insert-queue-before` |  |
 | `lease_time` | `lease-time` | time interval |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `rate_limit` | `rate-limit` | string value |
 | `server` | `server` |  |
 | `use_src_mac` | `use-src-mac` |  |

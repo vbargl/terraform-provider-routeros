@@ -23,7 +23,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `connect_to` | `connect-to` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `disconnect_notify` | `disconnect-notify` | Send explicit disconnect notification when using UDP mode |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `max_mtu` | `max-mtu` | Maximum Transmission Unit |
 | `mode` | `mode` |  |
 | `name` | `name` | Interface name |

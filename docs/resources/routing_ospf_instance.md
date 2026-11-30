@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `domain_tag` | `domain-tag` |  |
 | `in_filter_chain` | `in-filter-chain` |  |
 | `mpls_te_address` | `mpls-te-address` |  |
-| `mpls_te_area` | `mpls-te-area` | A.B.C.D    (IP address) |
+| `mpls_te_area` | `mpls-te-area` | A.B.C.D (IP address) |
 | `name` | `name` | string value |
 | `originate_default` | `originate-default` |  |
 | `out_filter_chain` | `out-filter-chain` |  |

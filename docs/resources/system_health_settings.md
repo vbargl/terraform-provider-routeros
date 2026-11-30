@@ -18,9 +18,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `cpu_overtemp_check` | `cpu-overtemp-check` |  |
-| `cpu_overtemp_startup_delay` | `cpu-overtemp-startup-delay` | 30s..5m    (time interval) |
+| `cpu_overtemp_startup_delay` | `cpu-overtemp-startup-delay` | 30s..5m (time interval) |
 | `cpu_overtemp_threshold` | `cpu-overtemp-threshold` |  |
-| `fan_control_interval` | `fan-control-interval` | 5s..30s    (time interval) |
+| `fan_control_interval` | `fan-control-interval` | 5s..30s (time interval) |
 | `fan_full_speed_temp` | `fan-full-speed-temp` |  |
 | `fan_min_speed_percent` | `fan-min-speed-percent` |  |
 | `fan_mode` | `fan-mode` |  |

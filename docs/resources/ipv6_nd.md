@@ -27,7 +27,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `other_configuration` | `other-configuration` |  |
 | `pref64` | `pref64` | PREF64 prefixes |
 | `ra_delay` | `ra-delay` | time interval |
-| `ra_interval` | `ra-interval` | 3s..20m50s    (time interval) |
+| `ra_interval` | `ra-interval` | 3s..20m50s (time interval) |
 | `ra_lifetime` | `ra-lifetime` |  |
 | `ra_preference` | `ra-preference` |  |
 | `reachable_time` | `reachable-time` |  |

@@ -70,7 +70,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `routing_mark` | `routing-mark` | Matches packets marked by mangle facility with particular routing mark |
 | `same_not_by_dst` | `same-not-by-dst` | Specifies whether to account or not to account for destination IP address when selecting a new source IP address for packets matched by rules with action=same |
 | `socks5_port` | `socks5-port` |  |
-| `socks5_server` | `socks5-server` | A.B.C.D    (IP address) |
+| `socks5_server` | `socks5-server` | A.B.C.D (IP address) |
 | `socksify_service` | `socksify-service` |  |
 | `src_address` | `src-address` | Source address with mask |
 | `src_address_list` | `src-address-list` | Matches source address of a packet against user-defined address list |

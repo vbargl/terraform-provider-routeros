@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `channel_deprioritize_unii_3_4` | `channel.deprioritize-unii-3-4` |  |
 | `channel_frequency` | `channel.frequency` |  |
 | `channel_preamble_puncturing` | `channel.preamble-puncturing` |  |
-| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d    (time interval) |
+| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d (time interval) |
 | `channel_reselect_time` | `channel.reselect-time` |  |
 | `channel_secondary_frequency` | `channel.secondary-frequency` |  |
 | `channel_skip_dfs_channels` | `channel.skip-dfs-channels` |  |

@@ -17,7 +17,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `check_interval` | `check-interval` | 5m..7101w3d6h28m15s    (time interval) |
+| `check_interval` | `check-interval` | 5m..7101w3d6h28m15s (time interval) |
 | `enabled` | `enabled` |  |
 | `primary_server` | `primary-server` |  |
 | `secondary_server` | `secondary-server` |  |

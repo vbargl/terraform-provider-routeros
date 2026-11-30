@@ -15,20 +15,20 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `admin_mac` | `admin-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `admin_mac` | `admin-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `arp` | `arp` | Address Resolution Protocol |
 | `arp_timeout` | `arp-timeout` |  |
 | `auto_mac` | `auto-mac` |  |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `hwmp_default_hoplimit` | `hwmp-default-hoplimit` |  |
-| `hwmp_prep_lifetime` | `hwmp-prep-lifetime` | 0s..1h    (time interval) |
+| `hwmp_prep_lifetime` | `hwmp-prep-lifetime` | 0s..1h (time interval) |
 | `hwmp_preq_destination_only` | `hwmp-preq-destination-only` |  |
 | `hwmp_preq_reply_and_forward` | `hwmp-preq-reply-and-forward` |  |
 | `hwmp_preq_retries` | `hwmp-preq-retries` |  |
-| `hwmp_preq_waiting_time` | `hwmp-preq-waiting-time` | 1s..30s    (time interval) |
-| `hwmp_rann_interval` | `hwmp-rann-interval` | 0s..30m    (time interval) |
-| `hwmp_rann_lifetime` | `hwmp-rann-lifetime` | 0s..1h    (time interval) |
+| `hwmp_preq_waiting_time` | `hwmp-preq-waiting-time` | 1s..30s (time interval) |
+| `hwmp_rann_interval` | `hwmp-rann-interval` | 0s..30m (time interval) |
+| `hwmp_rann_lifetime` | `hwmp-rann-lifetime` | 0s..1h (time interval) |
 | `hwmp_rann_propagation_delay` | `hwmp-rann-propagation-delay` |  |
 | `mesh_portal` | `mesh-portal` |  |
 | `mtu` | `mtu` | Maximum Transmit Unit |

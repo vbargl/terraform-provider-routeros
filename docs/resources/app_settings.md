@@ -24,7 +24,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `lan_bridge` | `lan-bridge` |  |
 | `media_path` | `media-path` |  |
 | `registry_mirrors` | `registry-mirrors` | string value, min length 1 |
-| `router_ip` | `router-ip` | A.B.C.D    (IP address) |
+| `router_ip` | `router-ip` | A.B.C.D (IP address) |
 | `show_in_webfig` | `show-in-webfig` |  |
 | `id` | | RouterOS object ID. Computed. |
 

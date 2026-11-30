@@ -96,7 +96,7 @@
         },
         {
           "name": "router-ip",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "show-in-webfig",
@@ -160,11 +160,11 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mac-address-mask",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "private-passphrase",
@@ -183,7 +183,7 @@
         },
         {
           "name": "time",
-          "description": "0s..1d    (time interval)"
+          "description": "0s..1d (time interval)"
         },
         {
           "name": "vlan-id"
@@ -218,7 +218,7 @@
         },
         {
           "name": "reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "save-selected",
@@ -256,7 +256,7 @@
         },
         {
           "name": "channel.reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "channel.save-selected",
@@ -322,14 +322,14 @@
         },
         {
           "name": "disconnect-timeout",
-          "description": "0s..15s    (time interval)"
+          "description": "0s..15s (time interval)"
         },
         {
           "name": "distance"
         },
         {
           "name": "frame-lifetime",
-          "description": "0s..15s    (time interval)"
+          "description": "0s..15s (time interval)"
         },
         {
           "name": "guard-interval"
@@ -425,7 +425,7 @@
         },
         {
           "name": "security.group-key-update",
-          "description": "30s..1d    (time interval)"
+          "description": "30s..1d (time interval)"
         },
         {
           "name": "security.passphrase",
@@ -525,7 +525,7 @@
         },
         {
           "name": "channel.reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "channel.save-selected",
@@ -553,14 +553,14 @@
         },
         {
           "name": "configuration.disconnect-timeout",
-          "description": "0s..15s    (time interval)"
+          "description": "0s..15s (time interval)"
         },
         {
           "name": "configuration.distance"
         },
         {
           "name": "configuration.frame-lifetime",
-          "description": "0s..15s    (time interval)"
+          "description": "0s..15s (time interval)"
         },
         {
           "name": "configuration.guard-interval"
@@ -654,7 +654,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "master-interface"
@@ -668,7 +668,7 @@
         },
         {
           "name": "radio-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "radio-name",
@@ -726,7 +726,7 @@
         },
         {
           "name": "security.group-key-update",
-          "description": "30s..1d    (time interval)"
+          "description": "30s..1d (time interval)"
         },
         {
           "name": "security.passphrase",
@@ -818,7 +818,7 @@
         },
         {
           "name": "ip-address-ranges",
-          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ]    (IP address range)"
+          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ] (IP address range)"
         },
         {
           "name": "master-configuration"
@@ -832,7 +832,7 @@
         },
         {
           "name": "radio-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "slave-configurations"
@@ -905,7 +905,7 @@
         },
         {
           "name": "group-key-update",
-          "description": "30s..1d    (time interval)"
+          "description": "30s..1d (time interval)"
         },
         {
           "name": "name",
@@ -1013,7 +1013,7 @@
         },
         {
           "name": "request-lifetime",
-          "description": "5m..7101w3d6h28m15s    (time interval)"
+          "description": "5m..7101w3d6h28m15s (time interval)"
         }
       ]
     },
@@ -1051,7 +1051,7 @@
         },
         {
           "name": "ra-transaction-lifetime",
-          "description": "5m..7101w3d6h28m15s    (time interval)"
+          "description": "5m..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "server-url",
@@ -1153,14 +1153,14 @@
         },
         {
           "name": "healthcheck-interval",
-          "description": "1s..7w17h2m47s295ms    (time interval)"
+          "description": "1s..7w17h2m47s295ms (time interval)"
         },
         {
           "name": "healthcheck-retries"
         },
         {
           "name": "healthcheck-start-interval",
-          "description": "1s..7w17h2m47s295ms    (time interval)"
+          "description": "1s..7w17h2m47s295ms (time interval)"
         },
         {
           "name": "healthcheck-start-period",
@@ -1173,7 +1173,7 @@
         },
         {
           "name": "healthcheck-timeout",
-          "description": "1s..7w17h2m47s295ms    (time interval)"
+          "description": "1s..7w17h2m47s295ms (time interval)"
         },
         {
           "name": "hostname",
@@ -1394,7 +1394,7 @@
         },
         {
           "name": "iscsi-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "iscsi-export",
@@ -1435,7 +1435,7 @@
         },
         {
           "name": "nfs-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "nfs-share",
@@ -1447,7 +1447,7 @@
         },
         {
           "name": "nvme-tcp-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "nvme-tcp-export",
@@ -1530,7 +1530,7 @@
         },
         {
           "name": "smb-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "smb-encryption",
@@ -1729,11 +1729,11 @@
       "fields": [
         {
           "name": "address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "broadcast",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -1752,11 +1752,11 @@
         },
         {
           "name": "netmask",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "network",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         }
       ]
     },
@@ -1766,7 +1766,7 @@
       "fields": [
         {
           "name": "address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -1785,7 +1785,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "published",
@@ -1844,7 +1844,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "rate-limit",
@@ -1998,14 +1998,14 @@
         },
         {
           "name": "dst-address",
-          "description": "A.B.C.D/M    (IP prefix)"
+          "description": "A.B.C.D/M (IP prefix)"
         },
         {
           "name": "gateway"
         },
         {
           "name": "pref-src",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "route-tag"
@@ -2133,11 +2133,11 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "mtu",
@@ -2187,7 +2187,7 @@
         },
         {
           "name": "forced-mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "lacp-mode"
@@ -2198,7 +2198,7 @@
         },
         {
           "name": "lacp-system-id",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "lacp-system-priority"
@@ -2257,7 +2257,7 @@
       "fields": [
         {
           "name": "admin-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "ageing-time",
@@ -2284,11 +2284,11 @@
         },
         {
           "name": "dhcp-agent-circuit-id",
-          "description": "Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.\r\nThe string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).\r\nThe string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.\r\nExample: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.\r\nThe following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.\r\nFor the compatibility with previous versions, where the remote-id value was fixed, the semicolon appearing in the default value expression is not\r\nincluded in the remote-id value, in the case when the vlan filtering is not enabled."
+          "description": "Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC. For the compatibility with previous versions, where the remote-id value was fixed, the semicolon appearing in the default value expression is not included in the remote-id value, in the case when the vlan filtering is not enabled."
         },
         {
           "name": "dhcp-agent-remote-id",
-          "description": "Specify the relay agent remote-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.\r\nThe string length is limited to 255 characters with the default value being: $(BRIDGEMAC).\r\nThe string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.\r\nExample: 'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'.\r\nThe following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
+          "description": "Specify the relay agent remote-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(BRIDGEMAC). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
         },
         {
           "name": "dhcp-snooping",
@@ -2296,11 +2296,11 @@
         },
         {
           "name": "dhcpv6-agent-circuit-id",
-          "description": "Specify the DHCPv6 option 18 value to be added to the DHCPv6 messages passing through the bridge.\r\nThe string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).\r\nThe string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.\r\nExample: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.\r\nThe following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
+          "description": "Specify the DHCPv6 option 18 value to be added to the DHCPv6 messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
         },
         {
           "name": "dhcpv6-agent-remote-id",
-          "description": "Specify the DHCPv6 option 37 value to be added to the DHCPv6 messages passing through the bridge.\r\nThe string length is limited to 255 characters with the default value being: $(BRIDGEMAC).\r\nThe string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.\r\nExample: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.\r\nThe following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
+          "description": "Specify the DHCPv6 option 37 value to be added to the DHCPv6 messages passing through the bridge. The string length is limited to 255 characters with the default value being: $(BRIDGEMAC). The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign. Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'. The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC."
         },
         {
           "name": "dhcpv6-snooping",
@@ -2346,14 +2346,14 @@
         },
         {
           "name": "last-member-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "last-member-query-count"
         },
         {
           "name": "last-member-query-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "max-hops"
@@ -2367,14 +2367,14 @@
         },
         {
           "name": "membership-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "mlag-heartbeat"
         },
         {
           "name": "mlag-init-delay",
-          "description": "1m..1h    (time interval)"
+          "description": "1m..1h (time interval)"
         },
         {
           "name": "mlag-lacp-fallback",
@@ -2423,7 +2423,7 @@
         },
         {
           "name": "querier-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "querier-uses-bridge-address",
@@ -2431,11 +2431,11 @@
         },
         {
           "name": "query-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "query-response-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "ra-guard",
@@ -2453,7 +2453,7 @@
         },
         {
           "name": "startup-query-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "transmit-hold-count"
@@ -2602,7 +2602,7 @@
         },
         {
           "name": "sniff-target",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "sniff-target-port"
@@ -2936,7 +2936,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "vid"
@@ -3452,7 +3452,7 @@
         },
         {
           "name": "request-interval",
-          "description": "1m..1d    (time interval)"
+          "description": "1m..1d (time interval)"
         },
         {
           "name": "wan-interface-list"
@@ -3503,7 +3503,7 @@
         },
         {
           "name": "auth-timeout",
-          "description": "100ms..71w2h27m52s950ms    (time interval)"
+          "description": "100ms..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "auth-types",
@@ -3537,18 +3537,18 @@
         },
         {
           "name": "reauth-period",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "reauth-timeout",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "reject-vlan-id"
         },
         {
           "name": "retrans-timeout",
-          "description": "100ms..71w2h27m52s950ms    (time interval)"
+          "description": "100ms..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "server-fail-vlan-id"
@@ -3598,11 +3598,11 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "loop-protect"
@@ -3614,7 +3614,7 @@
         },
         {
           "name": "loop-protect-send-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "mac-address",
@@ -3677,7 +3677,7 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
@@ -3693,11 +3693,11 @@
         },
         {
           "name": "loop-protect-send-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mtu",
@@ -3729,7 +3729,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mirror",
@@ -3777,7 +3777,7 @@
         },
         {
           "name": "dst-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "dst-address6",
@@ -3785,7 +3785,7 @@
         },
         {
           "name": "dst-mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "dst-port"
@@ -3825,7 +3825,7 @@
         },
         {
           "name": "src-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "src-address6",
@@ -3833,7 +3833,7 @@
         },
         {
           "name": "src-mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "src-port"
@@ -3914,11 +3914,11 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "mtu",
@@ -3961,7 +3961,7 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
@@ -4013,7 +4013,7 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
@@ -4061,7 +4061,7 @@
         },
         {
           "name": "keepalive",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "local-address",
@@ -4165,7 +4165,7 @@
         },
         {
           "name": "src-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "use-ipsec",
@@ -4235,7 +4235,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mtu",
@@ -4583,11 +4583,11 @@
         },
         {
           "name": "loop-protect-send-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mode",
@@ -4608,7 +4608,7 @@
       "fields": [
         {
           "name": "admin-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "arp",
@@ -4635,7 +4635,7 @@
         },
         {
           "name": "hwmp-prep-lifetime",
-          "description": "0s..1h    (time interval)"
+          "description": "0s..1h (time interval)"
         },
         {
           "name": "hwmp-preq-destination-only",
@@ -4650,15 +4650,15 @@
         },
         {
           "name": "hwmp-preq-waiting-time",
-          "description": "1s..30s    (time interval)"
+          "description": "1s..30s (time interval)"
         },
         {
           "name": "hwmp-rann-interval",
-          "description": "0s..30m    (time interval)"
+          "description": "0s..30m (time interval)"
         },
         {
           "name": "hwmp-rann-lifetime",
-          "description": "0s..1h    (time interval)"
+          "description": "0s..1h (time interval)"
         },
         {
           "name": "hwmp-rann-propagation-delay"
@@ -4696,7 +4696,7 @@
         },
         {
           "name": "hello-interval",
-          "description": "1s..1m    (time interval)"
+          "description": "1s..1m (time interval)"
         },
         {
           "name": "interface"
@@ -4747,7 +4747,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "max-mtu",
@@ -4857,7 +4857,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "max-mtu",
@@ -5009,7 +5009,7 @@
         },
         {
           "name": "remote-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "use-peer-dns",
@@ -5555,7 +5555,7 @@
         },
         {
           "name": "container-mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "dhcp",
@@ -5574,7 +5574,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "name",
@@ -5607,7 +5607,7 @@
         },
         {
           "name": "forced-mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "interface",
@@ -5623,7 +5623,7 @@
         },
         {
           "name": "loop-protect-send-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "mtu",
@@ -5688,7 +5688,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mtu",
@@ -5883,11 +5883,11 @@
         },
         {
           "name": "loop-protect-send-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "max-fdb-size"
@@ -6004,7 +6004,7 @@
         },
         {
           "name": "channel.reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "channel.reselect-time"
@@ -6030,7 +6030,7 @@
         },
         {
           "name": "configuration.beacon-interval",
-          "description": "100ms..1s    (time interval)"
+          "description": "100ms..1s (time interval)"
         },
         {
           "name": "configuration.chains",
@@ -6149,7 +6149,7 @@
         },
         {
           "name": "interworking.hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "interworking.hotspot20",
@@ -6233,7 +6233,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "master-interface"
@@ -6255,7 +6255,7 @@
         },
         {
           "name": "radio-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "security"
@@ -6332,18 +6332,18 @@
         },
         {
           "name": "security.ft-r0-key-lifetime",
-          "description": "1s..6w3d12h15m    (time interval)"
+          "description": "1s..6w3d12h15m (time interval)"
         },
         {
           "name": "security.ft-reassociation-deadline",
-          "description": "0s..1m10s    (time interval)"
+          "description": "0s..1m10s (time interval)"
         },
         {
           "name": "security.group-encryption"
         },
         {
           "name": "security.group-key-update",
-          "description": "30s..7101w3d6h28m15s    (time interval)"
+          "description": "30s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "security.management-encryption"
@@ -6489,11 +6489,11 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mac-address-mask",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "multi-passphrase-group"
@@ -6515,7 +6515,7 @@
         },
         {
           "name": "time",
-          "description": "0s..1d    (time interval)"
+          "description": "0s..1d (time interval)"
         },
         {
           "name": "vlan-id"
@@ -6633,7 +6633,7 @@
         },
         {
           "name": "reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "reselect-time"
@@ -6686,7 +6686,7 @@
         },
         {
           "name": "beacon-interval",
-          "description": "100ms..1s    (time interval)"
+          "description": "100ms..1s (time interval)"
         },
         {
           "name": "chains",
@@ -6715,7 +6715,7 @@
         },
         {
           "name": "channel.reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "channel.reselect-time"
@@ -6812,7 +6812,7 @@
         },
         {
           "name": "interworking.hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "interworking.hotspot20",
@@ -6985,18 +6985,18 @@
         },
         {
           "name": "security.ft-r0-key-lifetime",
-          "description": "1s..6w3d12h15m    (time interval)"
+          "description": "1s..6w3d12h15m (time interval)"
         },
         {
           "name": "security.ft-reassociation-deadline",
-          "description": "0s..1m10s    (time interval)"
+          "description": "0s..1m10s (time interval)"
         },
         {
           "name": "security.group-encryption"
         },
         {
           "name": "security.group-key-update",
-          "description": "30s..7101w3d6h28m15s    (time interval)"
+          "description": "30s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "security.management-encryption"
@@ -7160,7 +7160,7 @@
         },
         {
           "name": "hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "hotspot20",
@@ -7276,7 +7276,7 @@
         },
         {
           "name": "beacon-interval",
-          "description": "100ms..1s    (time interval)"
+          "description": "100ms..1s (time interval)"
         },
         {
           "name": "comment",
@@ -7346,7 +7346,7 @@
         },
         {
           "name": "interworking.hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "interworking.hotspot20",
@@ -7516,18 +7516,18 @@
         },
         {
           "name": "security.ft-r0-key-lifetime",
-          "description": "1s..6w3d12h15m    (time interval)"
+          "description": "1s..6w3d12h15m (time interval)"
         },
         {
           "name": "security.ft-reassociation-deadline",
-          "description": "0s..1m10s    (time interval)"
+          "description": "0s..1m10s (time interval)"
         },
         {
           "name": "security.group-encryption"
         },
         {
           "name": "security.group-key-update",
-          "description": "30s..7101w3d6h28m15s    (time interval)"
+          "description": "30s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "security.management-encryption"
@@ -7625,7 +7625,7 @@
         },
         {
           "name": "channel.reselect-interval",
-          "description": "1s..42w6d    (time interval)"
+          "description": "1s..42w6d (time interval)"
         },
         {
           "name": "channel.reselect-time"
@@ -7723,7 +7723,7 @@
         },
         {
           "name": "radio-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "slave-configurations"
@@ -7837,18 +7837,18 @@
         },
         {
           "name": "ft-r0-key-lifetime",
-          "description": "1s..6w3d12h15m    (time interval)"
+          "description": "1s..6w3d12h15m (time interval)"
         },
         {
           "name": "ft-reassociation-deadline",
-          "description": "0s..1m10s    (time interval)"
+          "description": "0s..1m10s (time interval)"
         },
         {
           "name": "group-encryption"
         },
         {
           "name": "group-key-update",
-          "description": "30s..7101w3d6h28m15s    (time interval)"
+          "description": "30s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "management-encryption"
@@ -8023,7 +8023,7 @@
         },
         {
           "name": "client-keepalive",
-          "description": "0s..18h12m15s    (time interval)"
+          "description": "0s..18h12m15s (time interval)"
         },
         {
           "name": "client-listen-port"
@@ -8055,7 +8055,7 @@
         },
         {
           "name": "persistent-keepalive",
-          "description": "0s..18h12m15s    (time interval)"
+          "description": "0s..18h12m15s (time interval)"
         },
         {
           "name": "preshared-key"
@@ -8298,7 +8298,7 @@
         },
         {
           "name": "on-fail-retry-time",
-          "description": "100ms..1s    (time interval)"
+          "description": "100ms..1s (time interval)"
         },
         {
           "name": "preamble-mode",
@@ -8342,7 +8342,7 @@
         },
         {
           "name": "station-bridge-clone-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "station-roaming"
@@ -8466,7 +8466,7 @@
         },
         {
           "name": "private-key",
-          "description": "Private key  of the client to validate during authentication"
+          "description": "Private key of the client to validate during authentication"
         },
         {
           "name": "private-pre-shared-key",
@@ -8477,7 +8477,7 @@
         },
         {
           "name": "time",
-          "description": "0s..1d    (time interval)"
+          "description": "0s..1d (time interval)"
         },
         {
           "name": "vlan-id"
@@ -8503,11 +8503,11 @@
         },
         {
           "name": "audio-monitor",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "filter-mac",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "frame-size"
@@ -8649,7 +8649,7 @@
         },
         {
           "name": "iw-hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "iw-hotspot20"
@@ -8685,7 +8685,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "security-profile"
@@ -8737,7 +8737,7 @@
         },
         {
           "name": "hessid",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "hotspot20",
@@ -9113,7 +9113,7 @@
         },
         {
           "name": "streaming-server",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         }
       ]
     },
@@ -9387,7 +9387,7 @@
         },
         {
           "name": "ip-range",
-          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ]    (IP address range)"
+          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ] (IP address range)"
         }
       ]
     },
@@ -9934,7 +9934,7 @@
         },
         {
           "name": "server-address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "support-broadband-tr101",
@@ -10149,7 +10149,7 @@
         },
         {
           "name": "caps-manager",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -10471,7 +10471,7 @@
         },
         {
           "name": "timeout",
-          "description": "0s..35w3d13h13m56s    (time interval)"
+          "description": "0s..35w3d13h13m56s (time interval)"
         }
       ]
     },
@@ -10632,7 +10632,7 @@
         },
         {
           "name": "sniff-target",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "sniff-target-port"
@@ -11239,7 +11239,7 @@
         },
         {
           "name": "route-dst",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "routing-mark",
@@ -11250,7 +11250,7 @@
         },
         {
           "name": "sniff-target",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "sniff-target-port"
@@ -11500,7 +11500,7 @@
         },
         {
           "name": "socks5-server",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "socksify-service"
@@ -12264,7 +12264,7 @@
       "fields": [
         {
           "name": "address",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "address-pool",
@@ -12672,7 +12672,7 @@
         },
         {
           "name": "allowed-ip",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "disabled",
@@ -12722,7 +12722,7 @@
         },
         {
           "name": "forced-ip",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "interface"
@@ -12749,7 +12749,7 @@
         },
         {
           "name": "discover-interval",
-          "description": "5s..9h6m7s    (time interval)"
+          "description": "5s..9h6m7s (time interval)"
         },
         {
           "name": "dying-gasp",
@@ -13419,7 +13419,7 @@
         },
         {
           "name": "socks5-server",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "socks5-user",
@@ -13445,7 +13445,7 @@
         },
         {
           "name": "known-hosts-trusted-subnets",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "known-hosts-validation",
@@ -13526,7 +13526,7 @@
       "fields": [
         {
           "name": "active-flow-timeout",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "cache-entries"
@@ -13537,7 +13537,7 @@
         },
         {
           "name": "inactive-flow-timeout",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "interfaces"
@@ -13726,7 +13726,7 @@
         },
         {
           "name": "v9-template-timeout",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "version"
@@ -13762,7 +13762,7 @@
         },
         {
           "name": "forced-ip",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "interface",
@@ -13906,7 +13906,7 @@
         },
         {
           "name": "prefix-hint",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "rapid-commit",
@@ -14500,7 +14500,7 @@
         },
         {
           "name": "dst-prefix",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "headers"
@@ -14612,7 +14612,7 @@
         },
         {
           "name": "sniff-target",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "sniff-target-port"
@@ -14634,7 +14634,7 @@
         },
         {
           "name": "src-prefix",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "tcp-flags"
@@ -14824,7 +14824,7 @@
         },
         {
           "name": "to-address",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "to-ports"
@@ -15041,7 +15041,7 @@
         },
         {
           "name": "ra-interval",
-          "description": "3s..20m50s    (time interval)"
+          "description": "3s..20m50s (time interval)"
         },
         {
           "name": "ra-lifetime"
@@ -15176,7 +15176,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         }
       ]
     },
@@ -15197,7 +15197,7 @@
         },
         {
           "name": "prefix",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "prefix-length"
@@ -15352,7 +15352,7 @@
         },
         {
           "name": "lsr-id",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "path-vector-limit"
@@ -15699,7 +15699,7 @@
         },
         {
           "name": "auto-bandwidth-avg-interval",
-          "description": "1s..71w2h27m52s950ms    (time interval)"
+          "description": "1s..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "auto-bandwidth-range"
@@ -15709,7 +15709,7 @@
         },
         {
           "name": "auto-bandwidth-update-interval",
-          "description": "1m..71w2h27m52s950ms    (time interval)"
+          "description": "1m..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "bandwidth"
@@ -16104,7 +16104,7 @@
         },
         {
           "name": "remote-ipv6-prefix",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "routes",
@@ -16399,7 +16399,7 @@
         },
         {
           "name": "pcq-burst-time",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "pcq-classifier",
@@ -16509,7 +16509,7 @@
         },
         {
           "name": "radsec-timeout",
-          "description": "10ms..1m    (time interval)"
+          "description": "10ms..1m (time interval)"
         },
         {
           "name": "realm",
@@ -16680,7 +16680,7 @@
         },
         {
           "name": "keepalive-time",
-          "description": "1s..30m    (time interval)"
+          "description": "1s..30m (time interval)"
         },
         {
           "name": "listen",
@@ -16848,7 +16848,7 @@
         },
         {
           "name": "cluster-id",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -16958,7 +16958,7 @@
         },
         {
           "name": "keepalive-time",
-          "description": "1s..30m    (time interval)"
+          "description": "1s..30m (time interval)"
         },
         {
           "name": "multihop",
@@ -17409,7 +17409,7 @@
         },
         {
           "name": "id",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "name",
@@ -17430,15 +17430,15 @@
       "fields": [
         {
           "name": "last-member-query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-response-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "robustness"
@@ -17451,7 +17451,7 @@
       "fields": [
         {
           "name": "alternative-subnets",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -17467,15 +17467,15 @@
         },
         {
           "name": "last-member-query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-response-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "robustness"
@@ -17503,11 +17503,11 @@
         },
         {
           "name": "group",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "source",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "upstream-interface"
@@ -17712,7 +17712,7 @@
       "fields": [
         {
           "name": "area-id",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "comment",
@@ -17797,7 +17797,7 @@
         },
         {
           "name": "mpls-te-area",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "name",
@@ -17863,7 +17863,7 @@
         },
         {
           "name": "dead-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "disabled",
@@ -17872,7 +17872,7 @@
         },
         {
           "name": "hello-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "instance-id"
@@ -17888,11 +17888,11 @@
         },
         {
           "name": "retransmit-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "transmit-delay",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "type"
@@ -17903,7 +17903,7 @@
         },
         {
           "name": "vlink-neighbor-id",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "vlink-transit-area"
@@ -17936,7 +17936,7 @@
         },
         {
           "name": "dead-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "disabled",
@@ -17945,7 +17945,7 @@
         },
         {
           "name": "hello-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "instance-id"
@@ -17967,11 +17967,11 @@
         },
         {
           "name": "retransmit-interval",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "transmit-delay",
-          "description": "1s..18h12m15s    (time interval)"
+          "description": "1s..18h12m15s (time interval)"
         },
         {
           "name": "type"
@@ -18080,15 +18080,15 @@
         },
         {
           "name": "last-member-query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "query-response-interval",
-          "description": "1s..1h    (time interval)"
+          "description": "1s..1h (time interval)"
         },
         {
           "name": "robustness"
@@ -18446,11 +18446,11 @@
         },
         {
           "name": "check-gateway-ping-interval",
-          "description": "100ms..10m    (time interval)"
+          "description": "100ms..10m (time interval)"
         },
         {
           "name": "check-gateway-ping-timeout",
-          "description": "1ms..1s    (time interval)"
+          "description": "1ms..1s (time interval)"
         },
         {
           "name": "connected-in-chain"
@@ -18725,14 +18725,14 @@
         },
         {
           "name": "cpu-overtemp-startup-delay",
-          "description": "30s..5m    (time interval)"
+          "description": "30s..5m (time interval)"
         },
         {
           "name": "cpu-overtemp-threshold"
         },
         {
           "name": "fan-control-interval",
-          "description": "5s..30s    (time interval)"
+          "description": "5s..30s (time interval)"
         },
         {
           "name": "fan-full-speed-temp"
@@ -19070,7 +19070,7 @@
         },
         {
           "name": "broadcast-addresses",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "enabled",
@@ -19102,7 +19102,7 @@
       "fields": [
         {
           "name": "check-interval",
-          "description": "5m..7101w3d6h28m15s    (time interval)"
+          "description": "5m..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "enabled",
@@ -19178,7 +19178,7 @@
         },
         {
           "name": "hold-time",
-          "description": "0s..1m    (time interval)"
+          "description": "0s..1m (time interval)"
         },
         {
           "name": "on-event",
@@ -19196,7 +19196,7 @@
         },
         {
           "name": "hold-time",
-          "description": "0s..1m    (time interval)"
+          "description": "0s..1m (time interval)"
         },
         {
           "name": "on-event",
@@ -19217,7 +19217,7 @@
         },
         {
           "name": "boot-delay",
-          "description": "1s..9s    (time interval)"
+          "description": "1s..9s (time interval)"
         },
         {
           "name": "boot-device"
@@ -19255,7 +19255,7 @@
         },
         {
           "name": "init-delay",
-          "description": "0s..9s    (time interval)"
+          "description": "0s..9s (time interval)"
         },
         {
           "name": "preboot-etherboot"
@@ -19271,11 +19271,11 @@
         },
         {
           "name": "reformat-hold-button",
-          "description": "5s..5m    (time interval)"
+          "description": "5s..5m (time interval)"
         },
         {
           "name": "reformat-hold-button-max",
-          "description": "15s..10m    (time interval)"
+          "description": "15s..10m (time interval)"
         },
         {
           "name": "silent-boot",
@@ -19305,7 +19305,7 @@
         },
         {
           "name": "hold-time",
-          "description": "0s..1m    (time interval)"
+          "description": "0s..1m (time interval)"
         },
         {
           "name": "on-event",
@@ -19441,7 +19441,7 @@
         },
         {
           "name": "ping-timeout",
-          "description": "10s..10m    (time interval)"
+          "description": "10s..10m (time interval)"
         },
         {
           "name": "send-email-from",
@@ -19472,11 +19472,11 @@
         },
         {
           "name": "allowed-addresses4",
-          "description": "A.B.C.D/M    (IP prefix)"
+          "description": "A.B.C.D/M (IP prefix)"
         },
         {
           "name": "allowed-addresses6",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "authenticate",
@@ -19519,7 +19519,7 @@
         },
         {
           "name": "intercept-ip",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "intercept-port"
@@ -19758,7 +19758,7 @@
         },
         {
           "name": "mac-address",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mode-file"
@@ -19856,7 +19856,7 @@
         },
         {
           "name": "packet-interval",
-          "description": "20ms..71w2h27m52s950ms    (time interval)"
+          "description": "20ms..71w2h27m52s950ms (time interval)"
         },
         {
           "name": "packet-size"
@@ -19872,11 +19872,11 @@
         },
         {
           "name": "start-delay",
-          "description": "0s..1h    (time interval)"
+          "description": "0s..1h (time interval)"
         },
         {
           "name": "startup-delay",
-          "description": "0s..1h    (time interval)"
+          "description": "0s..1h (time interval)"
         },
         {
           "name": "test-script",
@@ -19915,7 +19915,7 @@
         },
         {
           "name": "thr-tcp-conn-time",
-          "description": "0s..30s    (time interval)"
+          "description": "0s..30s (time interval)"
         },
         {
           "name": "timeout",
@@ -19943,7 +19943,7 @@
         },
         {
           "name": "id",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "secrets",
@@ -20120,7 +20120,7 @@
         },
         {
           "name": "streaming-server",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         }
       ]
     },
@@ -20172,14 +20172,14 @@
         },
         {
           "name": "ip-dst",
-          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ]    (IP address range)"
+          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ] (IP address range)"
         },
         {
           "name": "ip-frag-off"
         },
         {
           "name": "ip-gateway",
-          "description": "A.B.C.D    (IP address)"
+          "description": "A.B.C.D (IP address)"
         },
         {
           "name": "ip-id"
@@ -20189,14 +20189,14 @@
         },
         {
           "name": "ip-src",
-          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ]    (IP address range)"
+          "description": "A.B.C.D[-A.B.C.D |0..32 |/A.B.C.D ] (IP address range)"
         },
         {
           "name": "ip-ttl"
         },
         {
           "name": "ipv6-dst",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "ipv6-flow-label"
@@ -20213,21 +20213,21 @@
         },
         {
           "name": "ipv6-src",
-          "description": "IPv6/0..128    (IPv6 prefix)"
+          "description": "IPv6/0..128 (IPv6 prefix)"
         },
         {
           "name": "ipv6-traffic-class"
         },
         {
           "name": "mac-dst",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "mac-protocol"
         },
         {
           "name": "mac-src",
-          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL    (MAC address)"
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
         },
         {
           "name": "name",
@@ -20485,7 +20485,7 @@
         },
         {
           "name": "periodic-inform-interval",
-          "description": "1s..7101w3d6h28m15s    (time interval)"
+          "description": "1s..7101w3d6h28m15s (time interval)"
         },
         {
           "name": "provisioning-code",

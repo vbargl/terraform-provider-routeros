@@ -20,11 +20,11 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `arp_timeout` | `arp-timeout` |  |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `forced_mac_address` | `forced-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `forced_mac_address` | `forced-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `interface` | `interface` | Physical interface to the network where are VLANs |
 | `loop_protect` | `loop-protect` |  |
 | `loop_protect_disable_time` | `loop-protect-disable-time` | time interval |
-| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s    (time interval) |
+| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s (time interval) |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `mvrp` | `mvrp` |  |
 | `name` | `name` | Name of the VLAN interface |

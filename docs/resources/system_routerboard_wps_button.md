@@ -18,7 +18,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `enabled` | `enabled` |  |
-| `hold_time` | `hold-time` | 0s..1m    (time interval) |
+| `hold_time` | `hold-time` | 0s..1m (time interval) |
 | `on_event` | `on-event` | string value |
 | `id` | | RouterOS object ID. Computed. |
 

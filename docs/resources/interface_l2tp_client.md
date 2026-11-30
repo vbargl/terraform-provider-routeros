@@ -34,7 +34,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `name` | `name` | Interface name |
 | `profile` | `profile` | Profile to use when connecting to the remote server |
 | `random_source_port` | `random-source-port` |  |
-| `src_address` | `src-address` | A.B.C.D    (IP address) |
+| `src_address` | `src-address` | A.B.C.D (IP address) |
 | `use_ipsec` | `use-ipsec` |  |
 | `use_peer_dns` | `use-peer-dns` |  |
 | `user` | `user` | The name of the user |

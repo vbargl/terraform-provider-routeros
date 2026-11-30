@@ -23,7 +23,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `frequency` | `frequency` |  |
 | `name` | `name` | Interface name |
 | `preamble_puncturing` | `preamble-puncturing` |  |
-| `reselect_interval` | `reselect-interval` | 1s..42w6d    (time interval) |
+| `reselect_interval` | `reselect-interval` | 1s..42w6d (time interval) |
 | `reselect_time` | `reselect-time` |  |
 | `secondary_frequency` | `secondary-frequency` |  |
 | `skip_dfs_channels` | `skip-dfs-channels` |  |

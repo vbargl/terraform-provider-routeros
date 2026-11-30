@@ -42,7 +42,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `name` | `name` | Name of DHCP server |
 | `parent_queue` | `parent-queue` |  |
 | `relay` | `relay` | DHCP relay address |
-| `server_address` | `server-address` | A.B.C.D    (IP address) |
+| `server_address` | `server-address` | A.B.C.D (IP address) |
 | `support_broadband_tr101` | `support-broadband-tr101` | Pass additional Option 82 Suboptions to RADIUS server as described in RFC 4679 and The Broadband Forum TR-101 |
 | `use_framed_as_classless` | `use-framed-as-classless` |  |
 | `use_radius` | `use-radius` | Use RADIUS server for authentication |

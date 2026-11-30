@@ -22,10 +22,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `down_delay` | `down-delay` | Time period the interface is disabled if a link failure has been detected |
-| `forced_mac_address` | `forced-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `forced_mac_address` | `forced-mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `lacp_mode` | `lacp-mode` |  |
 | `lacp_rate` | `lacp-rate` | Link Aggregation Control Protocol rate specifies how often to exchange with LACPDUs between bonding peer |
-| `lacp_system_id` | `lacp-system-id` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `lacp_system_id` | `lacp-system-id` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `lacp_system_priority` | `lacp-system-priority` |  |
 | `link_monitoring` | `link-monitoring` | Method for monitoring the link |
 | `mii_interval` | `mii-interval` | Time in milliseconds for monitoring mii-type link |

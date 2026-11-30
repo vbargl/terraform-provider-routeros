@@ -24,7 +24,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `enable_tun_ipv6` | `enable-tun-ipv6` | Enable ipv6 inside ovpn tunnel |
 | `ipv6_prefix_len` | `ipv6-prefix-len` | Prefix length used for tunneled ipv6 |
 | `keepalive_timeout` | `keepalive-timeout` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `max_mtu` | `max-mtu` | Maximum Transmission Unit |
 | `mode` | `mode` |  |
 | `name` | `name` | Interface name |

@@ -23,11 +23,11 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `hw_supported_modes` | `hw-supported-modes` |  |
 | `identity_regexp` | `identity-regexp` | string value |
-| `ip_address_ranges` | `ip-address-ranges` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ]    (IP address range) |
+| `ip_address_ranges` | `ip-address-ranges` | A.B.C.D[-A.B.C.D \|0..32 \|/A.B.C.D ] (IP address range) |
 | `master_configuration` | `master-configuration` |  |
 | `name_format` | `name-format` |  |
 | `name_prefix` | `name-prefix` | string value |
-| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `slave_configurations` | `slave-configurations` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |
 | `id` | | RouterOS object ID. Computed. |

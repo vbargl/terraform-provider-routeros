@@ -33,7 +33,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `pool_name` | `pool-name` | name of the pool that is created from the received prefix (applied only if prefix was requested) |
 | `pool_prefix_length` | `pool-prefix-length` | prefix length of the pool created from the received prefix (applied only if prefix was requested); if unset, prefix length is determined automatically |
 | `prefix_address_lists` | `prefix-address-lists` | address lists to which the received prefix will be added (applied only if prefix was requested) |
-| `prefix_hint` | `prefix-hint` | IPv6/0..128    (IPv6 prefix) |
+| `prefix_hint` | `prefix-hint` | IPv6/0..128 (IPv6 prefix) |
 | `rapid_commit` | `rapid-commit` | use Rapid Commit if possible |
 | `request` | `request` | info\|address\|prefix[,Request*] |
 | `script` | `script` | string value |

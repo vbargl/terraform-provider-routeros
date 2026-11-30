@@ -23,7 +23,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `domain_names` | `domain-names` | string value |
 | `esr` | `esr` |  |
-| `hessid` | `hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `hessid` | `hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `hotspot20` | `hotspot20` |  |
 | `hotspot20_dgaf` | `hotspot20-dgaf` |  |
 | `internet` | `internet` |  |

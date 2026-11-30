@@ -16,7 +16,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `accounting` | `accounting` |  |
-| `auth_timeout` | `auth-timeout` | 100ms..71w2h27m52s950ms    (time interval) |
+| `auth_timeout` | `auth-timeout` | 100ms..71w2h27m52s950ms (time interval) |
 | `auth_types` | `auth-types` | dot1x\|mac-auth[,AuthTypes*] |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
@@ -25,10 +25,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `interim_update` | `interim-update` | time interval |
 | `mac_auth_mode` | `mac-auth-mode` |  |
 | `radius_mac_format` | `radius-mac-format` |  |
-| `reauth_period` | `reauth-period` | 1s..7101w3d6h28m15s    (time interval) |
-| `reauth_timeout` | `reauth-timeout` | 1s..7101w3d6h28m15s    (time interval) |
+| `reauth_period` | `reauth-period` | 1s..7101w3d6h28m15s (time interval) |
+| `reauth_timeout` | `reauth-timeout` | 1s..7101w3d6h28m15s (time interval) |
 | `reject_vlan_id` | `reject-vlan-id` |  |
-| `retrans_timeout` | `retrans-timeout` | 100ms..71w2h27m52s950ms    (time interval) |
+| `retrans_timeout` | `retrans-timeout` | 100ms..71w2h27m52s950ms (time interval) |
 | `server_fail_vlan_id` | `server-fail-vlan-id` |  |
 | `id` | | RouterOS object ID. Computed. |
 

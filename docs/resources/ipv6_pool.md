@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `from_pool` | `from-pool` |  |
 | `name` | `name` | string value |
-| `prefix` | `prefix` | IPv6/0..128    (IPv6 prefix) |
+| `prefix` | `prefix` | IPv6/0..128 (IPv6 prefix) |
 | `prefix_length` | `prefix-length` |  |
 | `id` | | RouterOS object ID. Computed. |
 

@@ -19,7 +19,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `hello_interval` | `hello-interval` | 1s..1m    (time interval) |
+| `hello_interval` | `hello-interval` | 1s..1m (time interval) |
 | `interface` | `interface` |  |
 | `mesh` | `mesh` |  |
 | `path_cost` | `path-cost` |  |

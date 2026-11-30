@@ -32,8 +32,8 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `local_address` | `local-address` |  |
 | `loop_protect` | `loop-protect` |  |
 | `loop_protect_disable_time` | `loop-protect-disable-time` | time interval |
-| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s    (time interval) |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s (time interval) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `max_fdb_size` | `max-fdb-size` |  |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Interface name |

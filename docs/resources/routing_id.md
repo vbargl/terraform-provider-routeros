@@ -19,7 +19,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `routeros_id` | `id` | A.B.C.D    (IP address) |
+| `routeros_id` | `id` | A.B.C.D (IP address) |
 | `name` | `name` | string value |
 | `select_dynamic_id` | `select-dynamic-id` | any\|only-static\|only-loopback\|only-vrf\|only-active\|lowest[,SelectDynamicId*] |
 | `select_from_vrf` | `select-from-vrf` |  |

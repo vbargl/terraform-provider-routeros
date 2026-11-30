@@ -17,9 +17,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `last_member_query_interval` | `last-member-query-interval` | 1s..1h    (time interval) |
-| `query_interval` | `query-interval` | 1s..1h    (time interval) |
-| `query_response_interval` | `query-response-interval` | 1s..1h    (time interval) |
+| `last_member_query_interval` | `last-member-query-interval` | 1s..1h (time interval) |
+| `query_interval` | `query-interval` | 1s..1h (time interval) |
+| `query_response_interval` | `query-response-interval` | 1s..1h (time interval) |
 | `robustness` | `robustness` |  |
 | `id` | | RouterOS object ID. Computed. |
 

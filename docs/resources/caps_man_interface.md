@@ -24,7 +24,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `channel_control_channel_width` | `channel.control-channel-width` |  |
 | `channel_extension_channel` | `channel.extension-channel` |  |
 | `channel_frequency` | `channel.frequency` |  |
-| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d    (time interval) |
+| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d (time interval) |
 | `channel_save_selected` | `channel.save-selected` |  |
 | `channel_secondary_frequency` | `channel.secondary-frequency` |  |
 | `channel_skip_dfs_channels` | `channel.skip-dfs-channels` |  |
@@ -32,9 +32,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `comment` | `comment` | Short description of the item |
 | `configuration` | `configuration` |  |
 | `configuration_country` | `configuration.country` |  |
-| `configuration_disconnect_timeout` | `configuration.disconnect-timeout` | 0s..15s    (time interval) |
+| `configuration_disconnect_timeout` | `configuration.disconnect-timeout` | 0s..15s (time interval) |
 | `configuration_distance` | `configuration.distance` |  |
-| `configuration_frame_lifetime` | `configuration.frame-lifetime` | 0s..15s    (time interval) |
+| `configuration_frame_lifetime` | `configuration.frame-lifetime` | 0s..15s (time interval) |
 | `configuration_guard_interval` | `configuration.guard-interval` |  |
 | `configuration_hide_ssid` | `configuration.hide-ssid` |  |
 | `configuration_hw_protection_mode` | `configuration.hw-protection-mode` |  |
@@ -62,11 +62,11 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disable_running_check` | `disable-running-check` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `l2mtu` | `l2mtu` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `master_interface` | `master-interface` |  |
 | `mtu` | `mtu` |  |
 | `name` | `name` | string value |
-| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `radio_name` | `radio-name` | string value |
 | `rates` | `rates` |  |
 | `rates_basic` | `rates.basic` | 1Mbps\|2Mbps\|5.5Mbps\|11Mbps\|6Mbps\|9Mbps\|12Mbps\|18Mbps\|24Mbps\|36Mbps\|48Mbps\|54Mbps[,RatesBasic*] |
@@ -82,7 +82,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `security_eap_radius_accounting` | `security.eap-radius-accounting` |  |
 | `security_encryption` | `security.encryption` | aes-ccm\|tkip[,SecurityEncryption*] |
 | `security_group_encryption` | `security.group-encryption` |  |
-| `security_group_key_update` | `security.group-key-update` | 30s..1d    (time interval) |
+| `security_group_key_update` | `security.group-key-update` | 30s..1d (time interval) |
 | `security_tls_certificate` | `security.tls-certificate` |  |
 | `security_tls_mode` | `security.tls-mode` |  |
 | `id` | | RouterOS object ID. Computed. |

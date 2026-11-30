@@ -164,6 +164,7 @@ func menuOf(path string, n node) *Menu {
 			if field.Description == "" {
 				field.Description = description(arg)
 			}
+			field.Description = strings.Join(strings.Fields(field.Description), " ")
 			values := completions(arg)
 			if _, yes := values["yes"]; yes && len(values) == 2 {
 				_, field.Bool = values["no"]

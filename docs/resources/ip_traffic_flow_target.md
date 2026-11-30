@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `port` | `port` |  |
 | `src_address` | `src-address` |  |
 | `v9_template_refresh` | `v9-template-refresh` |  |
-| `v9_template_timeout` | `v9-template-timeout` | 1s..7101w3d6h28m15s    (time interval) |
+| `v9_template_timeout` | `v9-template-timeout` | 1s..7101w3d6h28m15s (time interval) |
 | `version` | `version` |  |
 | `id` | | RouterOS object ID. Computed. |
 

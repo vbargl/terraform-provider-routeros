@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `auto_send_supout` | `auto-send-supout` |  |
 | `automatic_supout` | `automatic-supout` |  |
 | `ping_start_after_boot` | `ping-start-after-boot` | time interval |
-| `ping_timeout` | `ping-timeout` | 10s..10m    (time interval) |
+| `ping_timeout` | `ping-timeout` | 10s..10m (time interval) |
 | `send_email_from` | `send-email-from` | string value |
 | `send_email_to` | `send-email-to` | string value |
 | `send_smtp_server` | `send-smtp-server` |  |

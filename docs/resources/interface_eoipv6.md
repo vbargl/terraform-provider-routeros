@@ -23,12 +23,12 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `dont_fragment` | `dont-fragment` |  |
 | `dscp` | `dscp` |  |
-| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s    (time interval) |
+| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s (time interval) |
 | `local_address` | `local-address` | see documentation |
 | `loop_protect` | `loop-protect` |  |
 | `loop_protect_disable_time` | `loop-protect-disable-time` | time interval |
-| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s    (time interval) |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s (time interval) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Interface name |
 | `remote_address` | `remote-address` |  |

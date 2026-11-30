@@ -77,10 +77,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `psd` | `psd` | Detect TCP un UDP scans |
 | `random` | `random` | Match packets randomly with given probability |
 | `realm` | `realm` |  |
-| `route_dst` | `route-dst` | A.B.C.D    (IP address) |
+| `route_dst` | `route-dst` | A.B.C.D (IP address) |
 | `routing_mark` | `routing-mark` | Mark name for policy routing |
 | `sniff_id` | `sniff-id` |  |
-| `sniff_target` | `sniff-target` | A.B.C.D    (IP address) |
+| `sniff_target` | `sniff-target` | A.B.C.D (IP address) |
 | `sniff_target_port` | `sniff-target-port` |  |
 | `src_address` | `src-address` | Source address with mask |
 | `src_address_list` | `src-address-list` | Source address list name in which packet will be placed |

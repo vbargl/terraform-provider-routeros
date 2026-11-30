@@ -18,7 +18,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `allowed_hostname` | `allowed-hostname` | Only IP address of this hostname (as known to DHCP server) will be allowed to access content |
-| `allowed_ip` | `allowed-ip` | A.B.C.D    (IP address) |
+| `allowed_ip` | `allowed-ip` | A.B.C.D (IP address) |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `friendly_name` | `friendly-name` | string value |
 | `interface` | `interface` |  |

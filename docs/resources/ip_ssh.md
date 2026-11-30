@@ -21,7 +21,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `forwarding_enabled` | `forwarding-enabled` |  |
 | `host_key_size` | `host-key-size` |  |
 | `host_key_type` | `host-key-type` |  |
-| `known_hosts_trusted_subnets` | `known-hosts-trusted-subnets` | IPv6/0..128    (IPv6 prefix) |
+| `known_hosts_trusted_subnets` | `known-hosts-trusted-subnets` | IPv6/0..128 (IPv6 prefix) |
 | `known_hosts_validation` | `known-hosts-validation` |  |
 | `password_authentication` | `password-authentication` |  |
 | `publickey_authentication_options` | `publickey-authentication-options` |  |

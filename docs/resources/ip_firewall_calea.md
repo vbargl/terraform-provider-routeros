@@ -67,7 +67,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `realm` | `realm` |  |
 | `routing_mark` | `routing-mark` |  |
 | `sniff_id` | `sniff-id` |  |
-| `sniff_target` | `sniff-target` | A.B.C.D    (IP address) |
+| `sniff_target` | `sniff-target` | A.B.C.D (IP address) |
 | `sniff_target_port` | `sniff-target-port` |  |
 | `src_address` | `src-address` |  |
 | `src_address_list` | `src-address-list` |  |

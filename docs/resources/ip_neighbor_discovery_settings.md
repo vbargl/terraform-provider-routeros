@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `add_dns_entries` | `add-dns-entries` |  |
 | `add_dns_entries_suffix` | `add-dns-entries-suffix` | string value, min length 1, max length 64 |
 | `discover_interface_list` | `discover-interface-list` |  |
-| `discover_interval` | `discover-interval` | 5s..9h6m7s    (time interval) |
+| `discover_interval` | `discover-interval` | 5s..9h6m7s (time interval) |
 | `dying_gasp` | `dying-gasp` |  |
 | `lldp_mac_phy_config` | `lldp-mac-phy-config` |  |
 | `lldp_max_frame_size` | `lldp-max-frame-size` |  |

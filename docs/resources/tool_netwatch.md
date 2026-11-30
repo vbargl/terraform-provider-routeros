@@ -31,13 +31,13 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `interval` | `interval` | Ping interval in seconds |
 | `name` | `name` | string value |
 | `packet_count` | `packet-count` |  |
-| `packet_interval` | `packet-interval` | 20ms..71w2h27m52s950ms    (time interval) |
+| `packet_interval` | `packet-interval` | 20ms..71w2h27m52s950ms (time interval) |
 | `packet_size` | `packet-size` |  |
 | `port` | `port` |  |
 | `record_type` | `record-type` |  |
 | `src_address` | `src-address` |  |
-| `start_delay` | `start-delay` | 0s..1h    (time interval) |
-| `startup_delay` | `startup-delay` | 0s..1h    (time interval) |
+| `start_delay` | `start-delay` | 0s..1h (time interval) |
+| `startup_delay` | `startup-delay` | 0s..1h (time interval) |
 | `test_script` | `test-script` | string value |
 | `thr_avg` | `thr-avg` | time interval |
 | `thr_http_time` | `thr-http-time` | time interval |
@@ -46,7 +46,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `thr_loss_percent` | `thr-loss-percent` |  |
 | `thr_max` | `thr-max` | time interval |
 | `thr_stdev` | `thr-stdev` | time interval |
-| `thr_tcp_conn_time` | `thr-tcp-conn-time` | 0s..30s    (time interval) |
+| `thr_tcp_conn_time` | `thr-tcp-conn-time` | 0s..30s (time interval) |
 | `timeout` | `timeout` | Timeout in seconds after which host is considered down |
 | `ttl` | `ttl` |  |
 | `type` | `type` |  |

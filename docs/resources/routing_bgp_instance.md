@@ -17,7 +17,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `always_compare_med` | `always-compare-med` |  |
 | `as` | `as` | 0..4294967295 |
-| `cluster_id` | `cluster-id` | A.B.C.D    (IP address) |
+| `cluster_id` | `cluster-id` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `ignore_as_path_len` | `ignore-as-path-len` |  |

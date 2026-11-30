@@ -24,11 +24,11 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `dont_fragment` | `dont-fragment` |  |
 | `dscp` | `dscp` |  |
-| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s    (time interval) |
-| `local_address` | `local-address` | A.B.C.D    (IP address) |
+| `keepalive` | `keepalive` | 1s..7101w3d6h28m15s (time interval) |
+| `local_address` | `local-address` | A.B.C.D (IP address) |
 | `loop_protect` | `loop-protect` |  |
 | `loop_protect_disable_time` | `loop-protect-disable-time` | time interval |
-| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s    (time interval) |
+| `loop_protect_send_interval` | `loop-protect-send-interval` | 1s..7101w3d6h28m15s (time interval) |
 | `mac_address` | `mac-address` | MAC address of the EoIP interface |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Tunnel name |

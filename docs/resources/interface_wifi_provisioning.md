@@ -26,7 +26,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `master_configuration` | `master-configuration` |  |
 | `multi_link_mode` | `multi-link-mode` |  |
 | `name_format` | `name-format` | string value |
-| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `radio_mac` | `radio-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `slave_configurations` | `slave-configurations` |  |
 | `slave_name_format` | `slave-name-format` | string value |
 | `supported_bands` | `supported-bands` |  |

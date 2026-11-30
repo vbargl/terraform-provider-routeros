@@ -20,7 +20,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `channel_control_channel_width` | `channel.control-channel-width` |  |
 | `channel_extension_channel` | `channel.extension-channel` |  |
 | `channel_frequency` | `channel.frequency` |  |
-| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d    (time interval) |
+| `channel_reselect_interval` | `channel.reselect-interval` | 1s..42w6d (time interval) |
 | `channel_save_selected` | `channel.save-selected` |  |
 | `channel_secondary_frequency` | `channel.secondary-frequency` |  |
 | `channel_skip_dfs_channels` | `channel.skip-dfs-channels` |  |
@@ -40,9 +40,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `datapath_openflow_switch` | `datapath.openflow-switch` |  |
 | `datapath_vlan_id` | `datapath.vlan-id` |  |
 | `datapath_vlan_mode` | `datapath.vlan-mode` |  |
-| `disconnect_timeout` | `disconnect-timeout` | 0s..15s    (time interval) |
+| `disconnect_timeout` | `disconnect-timeout` | 0s..15s (time interval) |
 | `distance` | `distance` |  |
-| `frame_lifetime` | `frame-lifetime` | 0s..15s    (time interval) |
+| `frame_lifetime` | `frame-lifetime` | 0s..15s (time interval) |
 | `guard_interval` | `guard-interval` |  |
 | `hide_ssid` | `hide-ssid` |  |
 | `hw_protection_mode` | `hw-protection-mode` |  |
@@ -70,7 +70,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `security_eap_radius_accounting` | `security.eap-radius-accounting` |  |
 | `security_encryption` | `security.encryption` | aes-ccm\|tkip[,SecurityEncryption*] |
 | `security_group_encryption` | `security.group-encryption` |  |
-| `security_group_key_update` | `security.group-key-update` | 30s..1d    (time interval) |
+| `security_group_key_update` | `security.group-key-update` | 30s..1d (time interval) |
 | `security_tls_certificate` | `security.tls-certificate` |  |
 | `security_tls_mode` | `security.tls-mode` |  |
 | `ssid` | `ssid` | string value, max length 32 |

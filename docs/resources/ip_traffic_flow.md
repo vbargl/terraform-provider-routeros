@@ -17,10 +17,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `active_flow_timeout` | `active-flow-timeout` | 1s..7101w3d6h28m15s    (time interval) |
+| `active_flow_timeout` | `active-flow-timeout` | 1s..7101w3d6h28m15s (time interval) |
 | `cache_entries` | `cache-entries` |  |
 | `enabled` | `enabled` |  |
-| `inactive_flow_timeout` | `inactive-flow-timeout` | 1s..7101w3d6h28m15s    (time interval) |
+| `inactive_flow_timeout` | `inactive-flow-timeout` | 1s..7101w3d6h28m15s (time interval) |
 | `interfaces` | `interfaces` |  |
 | `packet_sampling` | `packet-sampling` |  |
 | `sampling_interval` | `sampling-interval` |  |

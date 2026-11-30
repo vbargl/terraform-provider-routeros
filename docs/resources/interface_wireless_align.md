@@ -20,8 +20,8 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `active_mode` | `active-mode` |  |
 | `audio_max` | `audio-max` |  |
 | `audio_min` | `audio-min` |  |
-| `audio_monitor` | `audio-monitor` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
-| `filter_mac` | `filter-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `audio_monitor` | `audio-monitor` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
+| `filter_mac` | `filter-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `frame_size` | `frame-size` |  |
 | `frames_per_second` | `frames-per-second` |  |
 | `receive_all` | `receive-all` |  |

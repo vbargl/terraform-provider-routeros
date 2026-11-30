@@ -19,7 +19,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `address` | `address` | Network address |
 | `boot_file_name` | `boot-file-name` | Boot file name |
-| `caps_manager` | `caps-manager` | A.B.C.D    (IP address) |
+| `caps_manager` | `caps-manager` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `dhcp_option` | `dhcp-option` |  |
 | `dhcp_option_set` | `dhcp-option-set` |  |

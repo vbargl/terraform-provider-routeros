@@ -17,12 +17,12 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `address` | `address` | A.B.C.D    (IP address) |
+| `address` | `address` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `device` | `device` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `interface` | `interface` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `published` | `published` |  |
 | `id` | | RouterOS object ID. Computed. |
 

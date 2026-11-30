@@ -29,7 +29,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `iw_authentication_types` | `iw-authentication-types` |  |
 | `iw_connection_capabilities` | `iw-connection-capabilities` |  |
 | `iw_esr` | `iw-esr` |  |
-| `iw_hessid` | `iw-hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `iw_hessid` | `iw-hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `iw_hotspot20` | `iw-hotspot20` |  |
 | `iw_hotspot20_dgaf` | `iw-hotspot20-dgaf` |  |
 | `iw_internet` | `iw-internet` |  |
@@ -40,7 +40,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `iw_roaming_ois` | `iw-roaming-ois` | string value |
 | `iw_uesa` | `iw-uesa` |  |
 | `iw_venue` | `iw-venue` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `security_profile` | `security-profile` |  |
 | `signal_range` | `signal-range` |  |
 | `ssid` | `ssid` | string value |

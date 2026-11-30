@@ -18,7 +18,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `broadcast` | `broadcast` |  |
-| `broadcast_addresses` | `broadcast-addresses` | A.B.C.D    (IP address) |
+| `broadcast_addresses` | `broadcast-addresses` | A.B.C.D (IP address) |
 | `enabled` | `enabled` |  |
 | `local_clock_stratum` | `local-clock-stratum` |  |
 | `manycast` | `manycast` |  |

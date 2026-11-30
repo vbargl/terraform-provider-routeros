@@ -48,7 +48,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `name` | `name` | Associative name of the queue type |
 | `pcq_burst_rate` | `pcq-burst-rate` |  |
 | `pcq_burst_threshold` | `pcq-burst-threshold` |  |
-| `pcq_burst_time` | `pcq-burst-time` | 1s..7101w3d6h28m15s    (time interval) |
+| `pcq_burst_time` | `pcq-burst-time` | 1s..7101w3d6h28m15s (time interval) |
 | `pcq_classifier` | `pcq-classifier` | The classifier of grouping traffic flow |
 | `pcq_dst_address_mask` | `pcq-dst-address-mask` |  |
 | `pcq_dst_address6_mask` | `pcq-dst-address6-mask` |  |

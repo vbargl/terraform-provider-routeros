@@ -19,8 +19,8 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | --- | --- | --- |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `downstream_interfaces` | `downstream-interfaces` |  |
-| `group` | `group` | A.B.C.D    (IP address) |
-| `source` | `source` | A.B.C.D    (IP address) |
+| `group` | `group` | A.B.C.D (IP address) |
+| `source` | `source` | A.B.C.D (IP address) |
 | `upstream_interface` | `upstream-interface` |  |
 | `id` | | RouterOS object ID. Computed. |
 

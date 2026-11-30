@@ -37,7 +37,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `pin` | `pin` | string value |
 | `port` | `port` | Serial port |
 | `profile` | `profile` | Local profile to use for dialout |
-| `remote_address` | `remote-address` | A.B.C.D    (IP address) |
+| `remote_address` | `remote-address` | A.B.C.D (IP address) |
 | `use_peer_dns` | `use-peer-dns` | Enable/Disable using of peer DNS |
 | `user` | `user` | User name to use for dialout |
 | `id` | | RouterOS object ID. Computed. |

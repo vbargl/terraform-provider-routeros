@@ -29,7 +29,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `interface` | `interface` |  |
 | `ip_range` | `ip-range` | Temporary IP addresses that will be assigned to devices during install process |
 | `keep_old_configuration` | `keep-old-configuration` |  |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mode_file` | `mode-file` |  |
 | `remove_branding` | `remove-branding` |  |
 | `script_file` | `script-file` |  |

@@ -29,9 +29,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `device` | `device` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `distance` | `distance` |  |
-| `dst_address` | `dst-address` | A.B.C.D/M    (IP prefix) |
+| `dst_address` | `dst-address` | A.B.C.D/M (IP prefix) |
 | `gateway` | `gateway` |  |
-| `pref_src` | `pref-src` | A.B.C.D    (IP address) |
+| `pref_src` | `pref-src` | A.B.C.D (IP address) |
 | `route_tag` | `route-tag` |  |
 | `routing_mark` | `routing-mark` | string value |
 | `scope` | `scope` |  |

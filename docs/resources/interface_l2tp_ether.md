@@ -28,7 +28,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `local_address` | `local-address` | local IPv4 or IPv6 address (unmanaged L2TP connection) |
 | `local_session_id` | `local-session-id` | local session ID (unmanaged L2TP connection) |
 | `local_tunnel_id` | `local-tunnel-id` | local tunnel ID (unmanaged L2TP connection) |
-| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `mac_address` | `mac-address` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `mtu` | `mtu` | Maximum Transmit Unit |
 | `name` | `name` | Interface name |
 | `peer_cookie` | `peer-cookie` | cookie hex value for received packets (8 or 16 characters or empty) (unmanaged L2TP connection) |

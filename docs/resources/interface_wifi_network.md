@@ -22,7 +22,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `aaa_nas_identifier` | `aaa.nas-identifier` | string value |
 | `aaa_password_format` | `aaa.password-format` | string value |
 | `aaa_username_format` | `aaa.username-format` | string value |
-| `beacon_interval` | `beacon-interval` | 100ms..1s    (time interval) |
+| `beacon_interval` | `beacon-interval` | 100ms..1s (time interval) |
 | `comment` | `comment` | Short description of the item |
 | `datapath_bridge` | `datapath.bridge` |  |
 | `datapath_bridge_cost` | `datapath.bridge-cost` |  |
@@ -42,7 +42,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `interworking_connection_capabilities` | `interworking.connection-capabilities` |  |
 | `interworking_domain_names` | `interworking.domain-names` | string value |
 | `interworking_esr` | `interworking.esr` |  |
-| `interworking_hessid` | `interworking.hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `interworking_hessid` | `interworking.hessid` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `interworking_hotspot20` | `interworking.hotspot20` |  |
 | `interworking_hotspot20_dgaf` | `interworking.hotspot20-dgaf` |  |
 | `interworking_internet` | `interworking.internet` |  |
@@ -89,10 +89,10 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `security_ft_nas_identifier` | `security.ft-nas-identifier` | string value, min length 2, max length 96 |
 | `security_ft_over_ds` | `security.ft-over-ds` |  |
 | `security_ft_preserve_vlanid` | `security.ft-preserve-vlanid` |  |
-| `security_ft_r0_key_lifetime` | `security.ft-r0-key-lifetime` | 1s..6w3d12h15m    (time interval) |
-| `security_ft_reassociation_deadline` | `security.ft-reassociation-deadline` | 0s..1m10s    (time interval) |
+| `security_ft_r0_key_lifetime` | `security.ft-r0-key-lifetime` | 1s..6w3d12h15m (time interval) |
+| `security_ft_reassociation_deadline` | `security.ft-reassociation-deadline` | 0s..1m10s (time interval) |
 | `security_group_encryption` | `security.group-encryption` |  |
-| `security_group_key_update` | `security.group-key-update` | 30s..7101w3d6h28m15s    (time interval) |
+| `security_group_key_update` | `security.group-key-update` | 30s..7101w3d6h28m15s (time interval) |
 | `security_management_encryption` | `security.management-encryption` |  |
 | `security_management_protection` | `security.management-protection` |  |
 | `security_multi_passphrase_group` | `security.multi-passphrase-group` |  |

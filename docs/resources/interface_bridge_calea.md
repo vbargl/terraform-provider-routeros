@@ -54,7 +54,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `packet_mark` | `packet-mark` |  |
 | `packet_type` | `packet-type` | Packet type |
 | `sniff_id` | `sniff-id` |  |
-| `sniff_target` | `sniff-target` | A.B.C.D    (IP address) |
+| `sniff_target` | `sniff-target` | A.B.C.D (IP address) |
 | `sniff_target_port` | `sniff-target-port` |  |
 | `src_address` | `src-address` | Source address |
 | `src_address6` | `src-address6` |  |

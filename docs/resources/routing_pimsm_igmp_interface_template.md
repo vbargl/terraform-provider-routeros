@@ -20,9 +20,9 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `instance` | `instance` |  |
 | `interfaces` | `interfaces` |  |
-| `last_member_query_interval` | `last-member-query-interval` | 1s..1h    (time interval) |
-| `query_interval` | `query-interval` | 1s..1h    (time interval) |
-| `query_response_interval` | `query-response-interval` | 1s..1h    (time interval) |
+| `last_member_query_interval` | `last-member-query-interval` | 1s..1h (time interval) |
+| `query_interval` | `query-interval` | 1s..1h (time interval) |
+| `query_response_interval` | `query-response-interval` | 1s..1h (time interval) |
 | `robustness` | `robustness` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |
 | `id` | | RouterOS object ID. Computed. |

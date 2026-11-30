@@ -74,7 +74,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `nv2_qos` | `nv2-qos` |  |
 | `nv2_queue_count` | `nv2-queue-count` |  |
 | `nv2_security` | `nv2-security` |  |
-| `on_fail_retry_time` | `on-fail-retry-time` | 100ms..1s    (time interval) |
+| `on_fail_retry_time` | `on-fail-retry-time` | 100ms..1s (time interval) |
 | `preamble_mode` | `preamble-mode` | The synchronization field in a wireless packet |
 | `prism_cardtype` | `prism-cardtype` | The output of the Prism chipset based card |
 | `radio_name` | `radio-name` | A Descriptive name of the card |
@@ -86,7 +86,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `security_profile` | `security-profile` |  |
 | `skip_dfs_channels` | `skip-dfs-channels` |  |
 | `ssid` | `ssid` | Service Set Identifier |
-| `station_bridge_clone_mac` | `station-bridge-clone-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL    (MAC address) |
+| `station_bridge_clone_mac` | `station-bridge-clone-mac` | AB[:\|-\|.]CD[:\|-\|.]EF[:\|-\|.]GH[:\|-\|.]IJ[:\|-\|.]KL (MAC address) |
 | `station_roaming` | `station-roaming` |  |
 | `supported_rates_a_g` | `supported-rates-a/g` | Rates to be supported in 802.11a or 802.11g standard |
 | `supported_rates_b` | `supported-rates-b` | Rates to be supported in 802.11b standard |

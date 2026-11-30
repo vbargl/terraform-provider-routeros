@@ -17,14 +17,14 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
-| `address` | `address` | A.B.C.D    (IP address) |
-| `broadcast` | `broadcast` | A.B.C.D    (IP address) |
+| `address` | `address` | A.B.C.D (IP address) |
+| `broadcast` | `broadcast` | A.B.C.D (IP address) |
 | `comment` | `comment` | Short description of the item |
 | `device` | `device` |  |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `interface` | `interface` |  |
-| `netmask` | `netmask` | A.B.C.D    (IP address) |
-| `network` | `network` | A.B.C.D    (IP address) |
+| `netmask` | `netmask` | A.B.C.D (IP address) |
+| `network` | `network` | A.B.C.D (IP address) |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

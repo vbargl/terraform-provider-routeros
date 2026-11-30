@@ -18,7 +18,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | Attribute | RouterOS property | Description |
 | --- | --- | --- |
 | `disabled` | `disabled` | Defines whether item is ignored or used |
-| `forced_ip` | `forced-ip` | A.B.C.D    (IP address) |
+| `forced_ip` | `forced-ip` | A.B.C.D (IP address) |
 | `interface` | `interface` | Interface name |
 | `type` | `type` | Interface type |
 | `id` | | RouterOS object ID. Computed. |

@@ -27,7 +27,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `disabled` | `disabled` | Defines whether item is ignored or used |
 | `domain` | `domain` | The domain of the radius |
 | `protocol` | `protocol` |  |
-| `radsec_timeout` | `radsec-timeout` | 10ms..1m    (time interval) |
+| `radsec_timeout` | `radsec-timeout` | 10ms..1m (time interval) |
 | `realm` | `realm` | Explicitly stated realm (user domain) |
 | `require_message_auth` | `require-message-auth` |  |
 | `service` | `service` | Name of the service |
