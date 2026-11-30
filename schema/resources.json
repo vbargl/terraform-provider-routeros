@@ -1,0 +1,8 @@
+{
+  "resources": [
+    {"menu": "/ip/dns", "pattern": "settings"},
+    {"menu": "/ip/dns/static", "pattern": "list"},
+    {"menu": "/ip/firewall/filter", "pattern": "ordered-list"},
+    {"menu": "/system/identity", "pattern": "settings"}
+  ]
+}

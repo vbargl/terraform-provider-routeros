@@ -1,0 +1,261 @@
+package provider
+
+import (
+	"context"
+	"errors"
+	"regexp"
+	"slices"
+	"testing"
+
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
+)
+
+func generatedResource(t *testing.T, name string, client commandRunner) *generatedObject {
+	t.Helper()
+	for _, menu := range generatedMenus {
+		if menu.name == name {
+			return &generatedObject{generatedMenu: menu, client: client}
+		}
+	}
+	t.Fatalf("no generated resource named %s", name)
+	return nil
+}
+
+// generatedConfig builds a config and plan. Omitted attributes are null in the
+// config and unknown in a create plan, or carry state values in an update plan.
+func generatedConfig(t *testing.T, r *generatedObject, config map[string]string, state map[string]string) (tfsdk.Config, tfsdk.Plan, tfsdk.State) {
+	t.Helper()
+	var schema resource.SchemaResponse
+	r.Schema(t.Context(), resource.SchemaRequest{}, &schema)
+	empty := tftypes.NewValue(schema.Schema.Type().TerraformType(t.Context()), nil)
+	cfg := tfsdk.Config{Schema: schema.Schema, Raw: empty}
+	plan := tfsdk.Plan{Schema: schema.Schema, Raw: empty}
+	prior := tfsdk.State{Schema: schema.Schema, Raw: empty}
+	attrs := []string{"id"}
+	for _, f := range r.fields {
+		attrs = append(attrs, f.attr)
+	}
+	if r.ordered() {
+		attrs = append(attrs, "place_before")
+	}
+	for _, attr := range attrs {
+		configured, inConfig := config[attr]
+		stored, inState := state[attr]
+		planned := types.StringUnknown()
+		switch {
+		case inConfig:
+			planned = types.StringValue(configured)
+		case inState:
+			planned = types.StringValue(stored)
+		case attr == "place_before":
+			planned = types.StringNull()
+		}
+		value := types.StringNull()
+		if inConfig {
+			value = types.StringValue(configured)
+		}
+		stateValue := types.StringNull()
+		if inState {
+			stateValue = types.StringValue(stored)
+		}
+		for target, v := range map[*tftypes.Value]types.String{&cfg.Raw: value, &plan.Raw: planned, &prior.Raw: stateValue} {
+			s := tfsdk.State{Schema: schema.Schema, Raw: *target}
+			if diagnostics := s.SetAttribute(t.Context(), path.Root(attr), v); diagnostics.HasError() {
+				t.Fatal(diagnostics)
+			}
+			*target = s.Raw
+		}
+	}
+	return cfg, plan, prior
+}
+
+func TestGeneratedSchemasAreValidAndNamesUnique(t *testing.T) {
+	names := map[string]bool{}
+	secret := regexp.MustCompile(`(password|passphrase|secrets?|(^|_)key)$`)
+	p := &routerProvider{}
+	for _, constructor := range p.Resources(t.Context()) {
+		r := constructor()
+		var metadata resource.MetadataResponse
+		r.Metadata(t.Context(), resource.MetadataRequest{ProviderTypeName: "routeros"}, &metadata)
+		if names[metadata.TypeName] {
+			t.Errorf("duplicate resource %s", metadata.TypeName)
+		}
+		names[metadata.TypeName] = true
+		var schema resource.SchemaResponse
+		r.Schema(t.Context(), resource.SchemaRequest{}, &schema)
+		if diagnostics := schema.Schema.ValidateImplementation(t.Context()); diagnostics.HasError() {
+			t.Errorf("%s: %v", metadata.TypeName, diagnostics)
+		}
+		if _, generated := r.(*generatedObject); !generated {
+			continue
+		}
+		for attr := range schema.Schema.Attributes {
+			if secret.MatchString(attr) && attr != "public_key" {
+				t.Errorf("%s exposes secret attribute %s", metadata.TypeName, attr)
+			}
+		}
+	}
+	for _, name := range []string{"routeros_ip_dns_static", "routeros_ip_firewall_filter", "routeros_system_identity", "routeros_ip_dns", "routeros_nat_rule", "routeros_ip_address"} {
+		if !names[name] {
+			t.Errorf("missing resource %s", name)
+		}
+	}
+}
+
+func TestGeneratedDNSRecordLifecycle(t *testing.T) {
+	var row map[string]string
+	var writes [][]string
+	r := generatedResource(t, "ip_dns_static", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/dns/static/add":
+			writes = append(writes, words)
+			// RouterOS omits type for A records and reports booleans as true/false.
+			row = map[string]string{".id": "*1", "name": "kanzo.example", "address": "172.23.0.2", "ttl": "5m", "comment": "console:kanzo-dns", "disabled": "false", "match-subdomain": "false", "dynamic": "false"}
+			return nil, "*1", nil
+		case "/ip/dns/static/set":
+			writes = append(writes, words)
+			row["ttl"] = "1h"
+			return nil, "", nil
+		case "/ip/dns/static/print":
+			if !slices.Contains(words, "=.proplist=.id,address,address-list,cname,comment,disabled,forward-to,match-subdomain,mx-exchange,mx-preference,name,ns,regexp,srv-port,srv-priority,srv-target,srv-weight,text,ttl,type,dynamic") {
+				t.Fatalf("unexpected projection: %v", words)
+			}
+			if row == nil {
+				return nil, "", nil
+			}
+			return []map[string]string{{".id": "*0"}, row}, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	}))
+	config := map[string]string{"name": "kanzo.example", "type": "A", "address": "172.23.0.2", "ttl": "5m", "comment": "console:kanzo-dns"}
+	cfg, plan, _ := generatedConfig(t, r, config, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if !slices.Equal(writes[0], []string{"/ip/dns/static/add", "=address=172.23.0.2", "=comment=console:kanzo-dns", "=name=kanzo.example", "=ttl=5m", "=type=A"}) {
+		t.Fatalf("add sent unexpected words: %v", writes[0])
+	}
+	for attr, want := range map[string]string{"id": "*1", "type": "A", "disabled": "no", "match_subdomain": "no", "cname": "", "ttl": "5m"} {
+		var got types.String
+		created.State.GetAttribute(t.Context(), path.Root(attr), &got)
+		if got.ValueString() != want || got.IsUnknown() {
+			t.Errorf("%s = %v, want %q", attr, got, want)
+		}
+	}
+
+	// An update sends only the changed managed attribute.
+	state := map[string]string{"id": "*1", "name": "kanzo.example", "type": "A", "address": "172.23.0.2", "ttl": "5m", "comment": "console:kanzo-dns", "disabled": "false"}
+	config["ttl"], config["disabled"] = "1h", "no"
+	cfg, plan, prior := generatedConfig(t, r, config, state)
+	updated := resource.UpdateResponse{State: prior}
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: prior}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 2 || !slices.Equal(writes[1], []string{"/ip/dns/static/set", "=.id=*1", "=ttl=1h"}) {
+		t.Fatalf("set sent unexpected words: %v", writes)
+	}
+}
+
+func TestGeneratedSingletonSetsWithoutID(t *testing.T) {
+	settings := map[string]string{"allow-remote-requests": "false", "servers": "192.0.2.53", "cache-size": "2048KiB"}
+	var writes [][]string
+	r := generatedResource(t, "ip_dns", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/dns/print":
+			return []map[string]string{settings}, "", nil
+		case "/ip/dns/set":
+			writes = append(writes, words)
+			settings["allow-remote-requests"] = "true"
+			return nil, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	}))
+	cfg, plan, _ := generatedConfig(t, r, map[string]string{"allow_remote_requests": "yes", "servers": "192.0.2.53"}, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if len(writes) != 1 || !slices.Equal(writes[0], []string{"/ip/dns/set", "=allow-remote-requests=yes"}) {
+		t.Fatalf("unexpected settings writes: %v", writes)
+	}
+	var id, cache types.String
+	created.State.GetAttribute(t.Context(), path.Root("id"), &id)
+	created.State.GetAttribute(t.Context(), path.Root("cache_size"), &cache)
+	if id.ValueString() != "/ip/dns" || cache.ValueString() != "2048KiB" {
+		t.Fatalf("unexpected state: %v %v", id, cache)
+	}
+	deleted := resource.DeleteResponse{}
+	r.client = nil
+	r.Delete(t.Context(), resource.DeleteRequest{State: created.State}, &deleted)
+	if deleted.Diagnostics.HasError() {
+		t.Fatal("deleting a singleton must not touch the router")
+	}
+}
+
+func TestGeneratedReadRejectsDynamicObjects(t *testing.T) {
+	r := generatedResource(t, "ip_dns_static", runFunc(func(context.Context, ...string) ([]map[string]string, string, error) {
+		return []map[string]string{{".id": "*1", "dynamic": "true"}}, "", nil
+	}))
+	if _, err := r.read(t.Context(), "*1", ""); err == nil {
+		t.Fatal("expected dynamic object rejection")
+	}
+}
+
+func TestGeneratedOrderedListPlacesAndMoves(t *testing.T) {
+	rows := []map[string]string{{".id": "*B"}}
+	var writes [][]string
+	r := generatedResource(t, "ip_firewall_filter", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/firewall/filter/add":
+			writes = append(writes, words)
+			// RouterOS ignored the position: the rule lands after its anchor.
+			rows = append(rows, map[string]string{".id": "*A", "chain": "forward", "action": "accept"})
+			return nil, "*A", nil
+		case "/ip/firewall/filter/move":
+			writes = append(writes, words)
+			rows = []map[string]string{rows[1], rows[0]}
+			return nil, "", nil
+		case "/ip/firewall/filter/print":
+			return rows, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	}))
+	config := map[string]string{"chain": "forward", "action": "accept", "place_before": "*B"}
+	cfg, plan, _ := generatedConfig(t, r, config, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if !slices.Contains(writes[0], "=place-before=*B") {
+		t.Fatalf("add did not request the position: %v", writes[0])
+	}
+	// The refreshed state has no position, so the update moves the rule.
+	var anchor types.String
+	created.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if !anchor.IsNull() {
+		t.Fatalf("a rule after its anchor was recorded as placed: %v", anchor)
+	}
+	state := map[string]string{"id": "*A", "chain": "forward", "action": "accept"}
+	cfg, plan, prior := generatedConfig(t, r, config, state)
+	updated := resource.UpdateResponse{State: prior}
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: prior}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 2 || !slices.Equal(writes[1], []string{"/ip/firewall/filter/move", "=numbers=*A", "=destination=*B"}) {
+		t.Fatalf("unexpected writes: %v", writes)
+	}
+	updated.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if anchor.ValueString() != "*B" {
+		t.Fatalf("position not recorded after move: %v", anchor)
+	}
+}

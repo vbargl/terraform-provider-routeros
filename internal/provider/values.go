@@ -50,6 +50,16 @@ func (r *managedObject) normalize(field, value string) string {
 			}
 			return strings.Join(addresses, ",")
 		}
+	case "connection-state", "connection-nat-state":
+		// RouterOS returns the states in its own order.
+		negated := strings.HasPrefix(value, "!")
+		states := strings.Split(strings.TrimPrefix(value, "!"), ",")
+		slices.Sort(states)
+		value = strings.Join(states, ",")
+		if negated {
+			value = "!" + value
+		}
+		return value
 	case "allowed-address":
 		addresses := strings.Split(value, ",")
 		for index, address := range addresses {
