@@ -313,10 +313,10 @@ func TestContainerReferencesSeveralLists(t *testing.T) {
 		values[key] = value
 	}
 	values["envlists"], values["mountlists"] = "common,knockerupper", "common,knockerupper,secrets"
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, values)
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if created.Diagnostics.HasError() {
 		t.Fatal(created.Diagnostics)
 	}

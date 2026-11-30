@@ -124,3 +124,27 @@ func TestOwnedGroupNeedsGroupAndKey(t *testing.T) {
 		}
 	}
 }
+
+func TestLifecycleNeedsCommandsAndFlags(t *testing.T) {
+	schema := &Schema{Version: "7.25.2", Menus: []Menu{{Path: "/container", Fields: []Field{{Name: "name"}},
+		ReadOnly: []Field{{Name: "running"}, {Name: "stopped"}}, Commands: []string{"start", "stop"}}}}
+	good := Lifecycle{Flags: []string{"running", "stopped"}, Ready: []string{"stopped"}, Running: []string{"running"}, Start: "start", Stop: "stop"}
+	fields := []Override{{Name: "name", Required: true, Replace: true}}
+	if _, err := selectMenus(schema, []Resource{{Menu: "/container", Pattern: "lifecycle", Lifecycle: &good, Fields: fields}}); err != nil {
+		t.Fatal(err)
+	}
+	missingCommand, missingFlag := good, good
+	missingCommand.Start = "launch"
+	missingFlag.Flags = []string{"healthy"}
+	for _, entry := range []Resource{
+		{Menu: "/container", Pattern: "lifecycle", Lifecycle: &missingCommand, Fields: fields},
+		{Menu: "/container", Pattern: "lifecycle", Lifecycle: &missingFlag, Fields: fields},
+		{Menu: "/container", Pattern: "lifecycle", Fields: fields},
+		{Menu: "/container", Pattern: "list", Lifecycle: &good, Fields: fields},
+		{Menu: "/container", Pattern: "lifecycle", Lifecycle: &good, Fields: []Override{{Name: "name", List: true}}},
+	} {
+		if _, err := selectMenus(schema, []Resource{entry}); err == nil {
+			t.Errorf("expected %+v to be rejected", entry)
+		}
+	}
+}

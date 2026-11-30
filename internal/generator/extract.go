@@ -25,6 +25,8 @@ type Menu struct {
 	Fields    []Field `json:"fields"`
 	// ReadOnly properties can be read but not set, for example public-key.
 	ReadOnly []Field `json:"readonly,omitempty"`
+	// Commands of the menu besides add, set, remove, print and the common ones.
+	Commands []string `json:"commands,omitempty"`
 }
 
 type Field struct {
@@ -104,6 +106,7 @@ func extract(version string, sources []string, files []string) (*Schema, error) 
 			return slices.ContainsFunc(menu.Fields, func(f Field) bool { return f.Name == r.Name })
 		})
 		sort.Slice(menu.ReadOnly, func(i, j int) bool { return menu.ReadOnly[i].Name < menu.ReadOnly[j].Name })
+		sort.Strings(menu.Commands)
 		schema.Menus = append(schema.Menus, *menu)
 	}
 	sort.Slice(schema.Menus, func(i, j int) bool { return schema.Menus[i].Path < schema.Menus[j].Path })
@@ -141,6 +144,13 @@ func menuOf(path string, n node) *Menu {
 		return nil
 	}
 	menu := &Menu{Path: path}
+	common := map[string]bool{"add": true, "set": true, "remove": true, "print": true, "move": true, "edit": true, "export": true,
+		"find": true, "get": true, "comment": true, "disable": true, "enable": true, "reset": true, "unset": true}
+	for name, raw := range n {
+		if child := decode(raw); child != nil && nodeType(child) == "cmd" && !common[name] {
+			menu.Commands = append(menu.Commands, name)
+		}
+	}
 	var writable []node
 	switch {
 	case add != nil && decode(n["remove"]) != nil:
@@ -195,6 +205,11 @@ func merge(menus map[string]*Menu, menu *Menu) {
 		return
 	}
 	existing.Ordered = existing.Ordered || menu.Ordered
+	for _, command := range menu.Commands {
+		if !slices.Contains(existing.Commands, command) {
+			existing.Commands = append(existing.Commands, command)
+		}
+	}
 	existing.Dynamic = existing.Dynamic || menu.Dynamic
 	for _, field := range menu.Fields {
 		if !slices.ContainsFunc(existing.Fields, func(f Field) bool { return f.Name == field.Name }) {

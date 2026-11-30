@@ -168,6 +168,12 @@ var checks = map[string]func(values map[string]string, unknown map[string]bool, 
 			diagnostics.AddAttributeError(attr(interfaceField), "Missing VPN scope", "Specify the WireGuard or ZeroTier interface in the direction of the chain.")
 		}
 	},
+	// A container takes its image from exactly one source.
+	"image-source": func(values map[string]string, unknown map[string]bool, diagnostics *diag.Diagnostics) {
+		if !unknown["remote-image"] && !unknown["file"] && (values["remote-image"] == "") == (values["file"] == "") {
+			diagnostics.AddAttributeError(attr("remote-image"), "Image source required", "Set exactly one of remote_image and file.")
+		}
+	},
 	// RouterOS matches and translates ports only for TCP and UDP.
 	"ports-need-protocol": func(values map[string]string, unknown map[string]bool, diagnostics *diag.Diagnostics) {
 		for _, field := range []string{"src-port", "dst-port", "to-ports"} {
