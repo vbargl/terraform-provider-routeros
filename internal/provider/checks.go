@@ -145,6 +145,16 @@ var validators = map[string]func(string) (bool, string, string){
 		prefix, err := netip.ParsePrefix(value)
 		return err == nil && prefix.Addr().Is4() && prefix.Bits() > 0, "Invalid rule match", "Supply an explicit IPv4 prefix narrower than /0."
 	},
+	"ipv4-host": func(value string) (bool, string, string) {
+		prefix, err := netip.ParsePrefix(value)
+		return err == nil && prefix.Addr().Is4() && prefix.Bits() == 32, "Invalid service destination", "Specify a single IPv4 host as a /32 prefix."
+	},
+	// A single decimal port, not a list or range.
+	"port": func(value string) (bool, string, string) {
+		port, err := strconv.Atoi(value)
+		return err == nil && port >= 1 && port <= 65535 && strconv.Itoa(port) == value, "Invalid service port",
+			"Specify one decimal port between 1 and 65535, not a range or list."
+	},
 	"ipv4": func(value string) (bool, string, string) {
 		addr, err := netip.ParseAddr(value)
 		return err == nil && addr.Is4(), "Invalid IPv4 address", "Supply a single IPv4 address."

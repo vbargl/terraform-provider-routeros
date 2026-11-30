@@ -4,6 +4,19 @@ variables {
   address = "127.0.0.1:8729"
 }
 
+run "public_service_nat" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/service-nat"
+  }
+
+  assert {
+    condition     = routeros_service_nat_rule.smtp.dst_port == "25" && routeros_service_nat_rule.smtp.to_addresses == "192.168.1.20"
+    error_message = "Port forwarding must support an explicit service and target host."
+  }
+}
+
 run "separate_generations" {
   command = plan
 
