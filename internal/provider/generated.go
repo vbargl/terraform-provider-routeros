@@ -1,6 +1,6 @@
 package provider
 
-//go:generate go run ../generator generate -schema ../../schema/routeros-7.25.2.json -out generated_menus.go -docs ../../docs/resources
+//go:generate go run ../generator generate -schema ../../schema/routeros-7.25.2.json -resources ../../schema/resources.json -out generated_menus.go -docs ../../docs/resources
 
 import (
 	"context"
@@ -32,13 +32,28 @@ type generatedField struct {
 	kind                     fieldKind
 }
 
+// pattern is the behavior a generated resource shares with other menus.
+type pattern int
+
+const (
+	// listPattern manages one object by ID.
+	listPattern pattern = iota
+	// orderedListPattern is a list whose position is managed with place_before.
+	orderedListPattern
+	// settingsPattern manages the single settings object of a menu.
+	settingsPattern
+)
+
 // generatedMenu describes a resource derived from the RouterOS command tree.
-// A list menu manages one object by ID. A singleton menu manages settings.
 type generatedMenu struct {
-	name, menu                  string
-	singleton, ordered, dynamic bool
-	fields                      []generatedField
+	name, menu string
+	pattern    pattern
+	dynamic    bool
+	fields     []generatedField
 }
+
+func (m generatedMenu) ordered() bool   { return m.pattern == orderedListPattern }
+func (m generatedMenu) singleton() bool { return m.pattern == settingsPattern }
 
 type generatedObject struct {
 	generatedMenu
@@ -76,11 +91,11 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 			Description: strings.TrimSpace(f.description + " RouterOS property " + f.field + "."),
 		}
 	}
-	if r.ordered {
+	if r.ordered() {
 		attributes["place_before"] = schema.StringAttribute{Optional: true, Description: "ID of an object that must appear later in the same menu. Omit to leave position unmanaged."}
 	}
 	summary := "Manage objects in the RouterOS " + r.menu + " menu."
-	if r.singleton {
+	if r.singleton() {
 		summary = "Manage the settings of the RouterOS " + r.menu + " menu. Destroying the resource leaves the settings unchanged."
 	}
 	resp.Schema = schema.Schema{
@@ -92,7 +107,7 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 
 func (r *generatedObject) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	r.client, _ = req.ProviderData.(commandRunner)
-	if client, ok := req.ProviderData.(*routerClient); ok && r.ordered {
+	if client, ok := req.ProviderData.(*routerClient); ok && r.ordered() {
 		lock, _ := orderedMenuLocks.LoadOrStore([2]string{client.address, r.menu}, &sync.Mutex{})
 		r.menuLock = lock.(*sync.Mutex)
 	}
@@ -118,7 +133,7 @@ func (r *generatedObject) ready(diagnostics *diag.Diagnostics) bool {
 // ordered menus, place-before is set to anchor when the anchor appears later.
 func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[string]string, error) {
 	words := []string{r.menu + "/print"}
-	if r.singleton {
+	if r.singleton() {
 		rows, _, err := r.client.run(ctx, words...)
 		if err != nil {
 			return nil, err
@@ -139,7 +154,7 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 		fields = append(fields, "dynamic")
 	}
 	words = append(words, "=.proplist="+strings.Join(fields, ","))
-	if !r.ordered {
+	if !r.ordered() {
 		words = append(words, "?.id="+strings.ToUpper(id))
 	}
 	rows, _, err := r.client.run(ctx, words...)
@@ -191,7 +206,7 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 		}
 		diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr), types.StringValue(value))...)
 	}
-	if r.ordered {
+	if r.ordered() {
 		anchor := types.StringNull()
 		if row["place-before"] != "" {
 			var before types.String
@@ -208,7 +223,7 @@ func (r *generatedObject) Read(ctx context.Context, req resource.ReadRequest, re
 	}
 	var id, anchor types.String
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("id"), &id)...)
-	if r.ordered {
+	if r.ordered() {
 		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("place_before"), &anchor)...)
 	}
 	if resp.Diagnostics.HasError() {
@@ -231,7 +246,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		return
 	}
 	var anchor types.String
-	if r.ordered {
+	if r.ordered() {
 		diagnostics.Append(plan.GetAttribute(ctx, path.Root("place_before"), &anchor)...)
 		if anchor.IsUnknown() || (!anchor.IsNull() && (!objectID.MatchString(anchor.ValueString()) || strings.EqualFold(anchor.ValueString(), id))) {
 			diagnostics.AddError("Invalid position anchor", "Supply the RouterOS object ID of another object in the same menu.")
@@ -241,7 +256,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		return
 	}
 	defer r.lock()()
-	if r.singleton {
+	if r.singleton() {
 		id = r.menu
 	}
 	command := "add"
@@ -259,7 +274,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		command = "set"
 	}
 	words := []string{r.menu + "/" + command}
-	if command == "set" && !r.singleton {
+	if command == "set" && !r.singleton() {
 		words = append(words, "=.id="+id)
 	}
 	omitted := map[string]bool{}
@@ -287,7 +302,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		return
 	}
 	minimum := 2
-	if r.singleton {
+	if r.singleton() {
 		minimum = 1
 	}
 	if command == "add" || len(words) > minimum {
@@ -304,7 +319,7 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			id = created
 		}
 	}
-	if r.ordered && command == "set" && !anchor.IsNull() && current["place-before"] == "" {
+	if r.ordered() && command == "set" && !anchor.IsNull() && current["place-before"] == "" {
 		if _, _, err := r.client.run(ctx, r.menu+"/move", "=numbers="+id, "=destination="+strings.ToUpper(anchor.ValueString())); err != nil {
 			diagnostics.AddError("Move RouterOS object", err.Error())
 			return
@@ -352,7 +367,7 @@ func (r *generatedObject) Update(ctx context.Context, req resource.UpdateRequest
 }
 
 func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	if r.singleton || !r.ready(&resp.Diagnostics) {
+	if r.singleton() || !r.ready(&resp.Diagnostics) {
 		return
 	}
 	var id types.String
@@ -373,9 +388,9 @@ func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest
 func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	id := strings.ToUpper(req.ID)
 	switch {
-	case r.singleton && req.ID == r.menu:
+	case r.singleton() && req.ID == r.menu:
 		id = r.menu
-	case r.singleton:
+	case r.singleton():
 		resp.Diagnostics.AddError("Invalid RouterOS settings ID", "Use the menu path "+r.menu+".")
 		return
 	case !objectID.MatchString(req.ID):
@@ -386,7 +401,7 @@ func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportSt
 }
 
 func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
-	if !r.ordered {
+	if !r.ordered() {
 		return
 	}
 	var anchor types.String

@@ -11,42 +11,23 @@ import (
 	"strings"
 )
 
-// handWritten resources keep their names and stricter behavior. A generated
-// resource with the same name is not created.
-var handWritten = map[string]bool{
-	"container": true, "container_config": true, "interface_bridge_port": true, "interface_veth": true,
-	"ip_address": true, "ip_pool": true, "ip_route": true,
-	// The env and mount list resources own every entry of their list name.
-	"container_envs": true, "container_mounts": true,
+// Resource is an allowlist entry. Only listed menus are generated. Add a menu
+// after its fixture passed the CHR suite.
+type Resource struct {
+	Menu    string `json:"menu"`
+	Pattern string `json:"pattern"`
+	// Name overrides the resource name derived from the menu path.
+	Name string `json:"name,omitempty"`
 }
 
-// excluded menus hold credentials as their essential value, or are not
-// declarative configuration. Their secret field cannot be managed, so an
-// object created without it would be unsafe or meaningless.
-var excluded = map[string]string{
-	"/app":                        "container application lifecycle with secrets",
-	"/certificate":                "certificate lifecycle needs signing and private keys",
-	"/certificate/crl":            "runtime certificate state",
-	"/certificate/scep-server":    "certificate lifecycle",
-	"/certificate/scep-server/ra": "challenge passwords",
-	"/disk":                       "hardware and storage lifecycle",
-	"/file":                       "file contents",
-	"/file/sync":                  "passwords",
-	"/interface/wifi/security/multi-passphrase": "passphrases",
-	"/ip/cloud/back-to-home-user":               "private keys",
-	"/ip/hotspot/user":                          "passwords",
-	"/ip/ipsec/active-peers":                    "runtime state",
-	"/ip/ipsec/identity":                        "secrets",
-	"/ip/smb/users":                             "passwords",
-	"/ip/socks/users":                           "passwords",
-	"/ppp/l2tp-secret":                          "secrets",
-	"/ppp/secret":                               "passwords",
-	"/routing/rip/keys":                         "keys",
-	"/snmp/community":                           "the community name is a credential",
-	"/system/ntp/key":                           "keys",
-	"/user":                                     "passwords",
-	"/user-manager/router":                      "shared secrets",
-	"/user-manager/user":                        "passwords",
+// patterns map an allowlist pattern to its runtime constant and the menu shape it requires.
+var patterns = map[string]struct {
+	constant string
+	fits     func(Menu) bool
+}{
+	"list":         {"listPattern", func(m Menu) bool { return !m.Singleton }},
+	"ordered-list": {"orderedListPattern", func(m Menu) bool { return !m.Singleton && m.Ordered }},
+	"settings":     {"settingsPattern", func(m Menu) bool { return m.Singleton }},
 }
 
 // sensitive matches settings that carry secrets. They are never sent, read or
@@ -68,21 +49,38 @@ func attributeName(field string) string {
 
 type generated struct {
 	Menu
-	Name  string
-	Attrs []string
+	Name, Pattern string
+	Attrs         []string
 }
 
-func selectMenus(schema *Schema) ([]generated, error) {
-	var result []generated
+func selectMenus(schema *Schema, resources []Resource) ([]generated, error) {
+	menus := map[string]Menu{}
 	for _, menu := range schema.Menus {
-		name := resourceName(menu.Path)
-		if handWritten[name] || excluded[menu.Path] != "" {
-			continue
+		menus[menu.Path] = menu
+	}
+	var result []generated
+	names := map[string]bool{}
+	for _, entry := range resources {
+		menu, found := menus[entry.Menu]
+		pattern, known := patterns[entry.Pattern]
+		switch {
+		case !found:
+			return nil, fmt.Errorf("%s: not a list or settings menu in RouterOS %s", entry.Menu, schema.Version)
+		case !known:
+			return nil, fmt.Errorf("%s: unknown pattern %q", entry.Menu, entry.Pattern)
+		case !pattern.fits(menu):
+			return nil, fmt.Errorf("%s: menu does not fit pattern %q", entry.Menu, entry.Pattern)
 		}
-		if !regexp.MustCompile(`^[a-z][a-z0-9_]*$`).MatchString(name) {
-			return nil, fmt.Errorf("%s: unsupported resource name %q", menu.Path, name)
+		name := entry.Name
+		if name == "" {
+			name = resourceName(menu.Path)
 		}
-		g := generated{Menu: menu, Name: name}
+		if !regexp.MustCompile(`^[a-z][a-z0-9_]*$`).MatchString(name) || names[name] {
+			return nil, fmt.Errorf("%s: invalid or duplicate resource name %q", menu.Path, name)
+		}
+		names[name] = true
+		g := generated{Menu: menu, Name: name, Pattern: pattern.constant}
+		g.Ordered = entry.Pattern == "ordered-list"
 		g.Fields = nil
 		seen := map[string]string{}
 		for _, field := range menu.Fields {
@@ -105,7 +103,7 @@ func selectMenus(schema *Schema) ([]generated, error) {
 			g.Attrs = append(g.Attrs, attr)
 		}
 		if len(g.Fields) == 0 {
-			continue
+			return nil, fmt.Errorf("%s: no manageable fields", menu.Path)
 		}
 		result = append(result, g)
 	}
@@ -113,17 +111,17 @@ func selectMenus(schema *Schema) ([]generated, error) {
 	return result, nil
 }
 
-func generate(schema *Schema, out, docs string) error {
-	menus, err := selectMenus(schema)
+func generate(schema *Schema, resources []Resource, out, docs string) error {
+	menus, err := selectMenus(schema, resources)
 	if err != nil {
 		return err
 	}
 	var code bytes.Buffer
-	fmt.Fprintf(&code, "// Code generated by internal/generator from schema/routeros-%s.json. DO NOT EDIT.\n\n", schema.Version)
+	fmt.Fprintf(&code, "// Code generated by internal/generator from schema/routeros-%s.json and schema/resources.json. DO NOT EDIT.\n\n", schema.Version)
 	fmt.Fprintf(&code, "package provider\n\nconst generatedSchemaVersion = %q\n\nvar generatedMenus = []generatedMenu{\n", schema.Version)
 	for _, menu := range menus {
-		fmt.Fprintf(&code, "{name: %q, menu: %q, singleton: %t, ordered: %t, dynamic: %t, fields: []generatedField{\n",
-			menu.Name, menu.Path, menu.Singleton, menu.Ordered, menu.Dynamic)
+		fmt.Fprintf(&code, "{name: %q, menu: %q, pattern: %s, dynamic: %t, fields: []generatedField{\n",
+			menu.Name, menu.Path, menu.Pattern, menu.Dynamic)
 		for index, field := range menu.Fields {
 			kind := "textField"
 			switch {

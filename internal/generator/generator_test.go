@@ -21,17 +21,32 @@ func TestExtractAndSelect(t *testing.T) {
 	if _, err := extract("7.26", nil, []string{"testdata/dump.json"}); err == nil {
 		t.Fatal("expected a version mismatch")
 	}
-	menus, err := selectMenus(schema)
+	for _, bad := range []Resource{
+		{Menu: "/interface/ethernet", Pattern: "list"},
+		{Menu: "/ip/dns", Pattern: "list"},
+		{Menu: "/interface/tunnel", Pattern: "ordered-list"},
+		{Menu: "/user", Pattern: "lifecycle"},
+	} {
+		if _, err := selectMenus(schema, []Resource{bad}); err == nil {
+			t.Errorf("expected %+v to be rejected", bad)
+		}
+	}
+	// /user is in the schema but not in the allowlist.
+	menus, err := selectMenus(schema, []Resource{
+		{Menu: "/interface/tunnel", Pattern: "list"},
+		{Menu: "/ip/dns", Pattern: "settings"},
+		{Menu: "/ip/dns/static", Pattern: "ordered-list"},
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := map[string][]string{}
 	for _, menu := range menus {
 		got[menu.Name] = menu.Attrs
-		if menu.Name == "ip_dns_static" && (!menu.Ordered || !menu.Dynamic || !menu.Fields[0].Bool) {
+		if menu.Name == "ip_dns_static" && (menu.Pattern != "orderedListPattern" || !menu.Ordered || !menu.Dynamic || !menu.Fields[0].Bool) {
 			t.Errorf("static flags lost: %+v", menu)
 		}
-		if menu.Name == "ip_dns" && (!menu.Singleton || !menu.Fields[0].Duration) {
+		if menu.Name == "ip_dns" && (menu.Pattern != "settingsPattern" || !menu.Fields[0].Duration) {
 			t.Errorf("settings flags lost: %+v", menu)
 		}
 	}

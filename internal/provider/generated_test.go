@@ -39,7 +39,7 @@ func generatedConfig(t *testing.T, r *generatedObject, config map[string]string,
 	for _, f := range r.fields {
 		attrs = append(attrs, f.attr)
 	}
-	if r.ordered {
+	if r.ordered() {
 		attrs = append(attrs, "place_before")
 	}
 	for _, attr := range attrs {
@@ -99,7 +99,7 @@ func TestGeneratedSchemasAreValidAndNamesUnique(t *testing.T) {
 			}
 		}
 	}
-	for _, name := range []string{"routeros_ip_dns_static", "routeros_ip_firewall_nat", "routeros_ip_dns", "routeros_nat_rule", "routeros_ip_address"} {
+	for _, name := range []string{"routeros_ip_dns_static", "routeros_ip_firewall_filter", "routeros_system_identity", "routeros_ip_dns", "routeros_nat_rule", "routeros_ip_address"} {
 		if !names[name] {
 			t.Errorf("missing resource %s", name)
 		}
@@ -206,5 +206,56 @@ func TestGeneratedReadRejectsDynamicObjects(t *testing.T) {
 	}))
 	if _, err := r.read(t.Context(), "*1", ""); err == nil {
 		t.Fatal("expected dynamic object rejection")
+	}
+}
+
+func TestGeneratedOrderedListPlacesAndMoves(t *testing.T) {
+	rows := []map[string]string{{".id": "*B"}}
+	var writes [][]string
+	r := generatedResource(t, "ip_firewall_filter", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/firewall/filter/add":
+			writes = append(writes, words)
+			// RouterOS ignored the position: the rule lands after its anchor.
+			rows = append(rows, map[string]string{".id": "*A", "chain": "forward", "action": "accept"})
+			return nil, "*A", nil
+		case "/ip/firewall/filter/move":
+			writes = append(writes, words)
+			rows = []map[string]string{rows[1], rows[0]}
+			return nil, "", nil
+		case "/ip/firewall/filter/print":
+			return rows, "", nil
+		}
+		return nil, "", errors.New("unexpected command")
+	}))
+	config := map[string]string{"chain": "forward", "action": "accept", "place_before": "*B"}
+	cfg, plan, _ := generatedConfig(t, r, config, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if !slices.Contains(writes[0], "=place-before=*B") {
+		t.Fatalf("add did not request the position: %v", writes[0])
+	}
+	// The refreshed state has no position, so the update moves the rule.
+	var anchor types.String
+	created.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if !anchor.IsNull() {
+		t.Fatalf("a rule after its anchor was recorded as placed: %v", anchor)
+	}
+	state := map[string]string{"id": "*A", "chain": "forward", "action": "accept"}
+	cfg, plan, prior := generatedConfig(t, r, config, state)
+	updated := resource.UpdateResponse{State: prior}
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: prior}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 2 || !slices.Equal(writes[1], []string{"/ip/firewall/filter/move", "=numbers=*A", "=destination=*B"}) {
+		t.Fatalf("unexpected writes: %v", writes)
+	}
+	updated.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if anchor.ValueString() != "*B" {
+		t.Fatalf("position not recorded after move: %v", anchor)
 	}
 }
