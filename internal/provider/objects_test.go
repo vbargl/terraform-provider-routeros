@@ -174,7 +174,7 @@ func TestRuleUpdateClearsOnlyChangedFieldAndMovesBeforeAnchor(t *testing.T) {
 		switch words[0] {
 		case "/ip/firewall/filter/print":
 			return rows, "", nil
-		case "/ip/firewall/filter/set":
+		case "/ip/firewall/filter/set", "/ip/firewall/filter/unset":
 			mutations = append(mutations, words)
 			rows[1]["comment"] = ""
 		case "/ip/firewall/filter/move":
@@ -194,7 +194,7 @@ func TestRuleUpdateClearsOnlyChangedFieldAndMovesBeforeAnchor(t *testing.T) {
 	if result.Diagnostics.HasError() {
 		t.Fatal(result.Diagnostics)
 	}
-	if len(mutations) != 2 || !slices.Equal(mutations[0], []string{"/ip/firewall/filter/set", "=.id=*A", "=comment="}) ||
+	if len(mutations) != 2 || !slices.Equal(mutations[0], []string{"/ip/firewall/filter/unset", "=value-name=comment", "=numbers=*A"}) ||
 		!slices.Equal(mutations[1], []string{"/ip/firewall/filter/move", "=numbers=*A", "=destination=*B"}) {
 		t.Errorf("unexpected rule mutations: %v", mutations)
 	}

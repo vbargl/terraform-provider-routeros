@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	rschema "github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -405,5 +406,61 @@ func TestUserPasswordIsRequiredAndWriteOnly(t *testing.T) {
 func TestNATRuleMatchesConnectionMark(t *testing.T) {
 	if _, ok := testDefinition(t, "nat_rule").field("connection-mark"); !ok {
 		t.Fatal("routeros_nat_rule lacks connection_mark")
+	}
+}
+
+func TestLookupListsObjectsInRouterOrder(t *testing.T) {
+	var lookup generatedLookup
+	for _, l := range generatedLookups {
+		if l.name == "ip_firewall_filter" {
+			lookup = l
+		}
+	}
+	d := &lookupDataSource{generatedLookup: lookup, client: runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		if words[0] != "/ip/firewall/filter/print" || !strings.Contains(words[1], "in-interface-list") {
+			t.Fatalf("unexpected read: %v", words)
+		}
+		return []map[string]string{
+			{".id": "*2", "chain": "forward", "action": "accept", "comment": "console:deny-unapproved"},
+			{".id": "*1", "chain": "input", "action": "drop", "in-interface-list": "!LAN"},
+		}, "", nil
+	})}
+	var schema datasource.SchemaResponse
+	d.Schema(t.Context(), datasource.SchemaRequest{}, &schema)
+	resp := datasource.ReadResponse{State: tfsdk.State{Schema: schema.Schema, Raw: tftypes.NewValue(schema.Schema.Type().TerraformType(t.Context()), nil)}}
+	d.Read(t.Context(), datasource.ReadRequest{}, &resp)
+	if resp.Diagnostics.HasError() {
+		t.Fatal(resp.Diagnostics)
+	}
+	var items []map[string]string
+	resp.State.GetAttribute(t.Context(), path.Root("items"), &items)
+	if len(items) != 2 || items[0]["id"] != "*2" || items[1]["in-interface-list"] != "!LAN" {
+		t.Fatalf("unexpected items: %v", items)
+	}
+	if _, present := items[1]["comment"]; present {
+		t.Fatal("a property RouterOS left out must be missing from the map")
+	}
+}
+
+func TestDNSRecordChangesFlushTheCache(t *testing.T) {
+	var commands []string
+	r := generatedResource(t, "ip_dns_static", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		commands = append(commands, words[0])
+		switch words[0] {
+		case "/ip/dns/static/add":
+			return nil, "*1", nil
+		case "/ip/dns/static/print":
+			return []map[string]string{{".id": "*1", "name": "kanzo.example", "address": "172.23.0.2"}}, "", nil
+		}
+		return nil, "", nil
+	}))
+	cfg, plan, _ := generatedConfig(t, r, map[string]string{"name": "kanzo.example", "address": "172.23.0.2"}, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	deleted := resource.DeleteResponse{}
+	r.Delete(t.Context(), resource.DeleteRequest{State: created.State}, &deleted)
+	if created.Diagnostics.HasError() || deleted.Diagnostics.HasError() ||
+		!slices.Equal(commands, []string{"/ip/dns/static/add", "/ip/dns/static/print", "/ip/dns/cache/flush", "/ip/dns/static/print", "/ip/dns/static/remove", "/ip/dns/cache/flush"}) {
+		t.Fatalf("unexpected commands: %v %v %v", commands, created.Diagnostics, deleted.Diagnostics)
 	}
 }

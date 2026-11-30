@@ -140,6 +140,7 @@
         "cleanup",
         "restart",
         "setup",
+        "unset",
         "update"
       ]
     },
@@ -273,6 +274,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -492,6 +496,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -540,6 +547,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -756,6 +766,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -812,6 +825,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -1094,7 +1110,8 @@
         "hw-info",
         "possible-channels",
         "reselect-channel",
-        "scan"
+        "scan",
+        "unset"
       ]
     },
     {
@@ -1247,6 +1264,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -1301,6 +1321,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -1464,7 +1487,8 @@
         "issued-revoke",
         "scep-renew",
         "sign",
-        "sign-certificate-request"
+        "sign-certificate-request",
+        "unset"
       ]
     },
     {
@@ -1947,6 +1971,7 @@
         "shell",
         "start",
         "stop",
+        "unset",
         "update"
       ]
     },
@@ -2532,7 +2557,8 @@
         "scan",
         "smart-info",
         "test",
-        "trim"
+        "trim",
+        "unset"
       ]
     },
     {
@@ -3252,6 +3278,9 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -3459,6 +3488,9 @@
         {
           "name": "total-rate"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -3654,6 +3686,9 @@
         {
           "name": "unreachable"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -4010,6 +4045,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -4124,7 +4162,8 @@
       ],
       "commands": [
         "monitor",
-        "monitor-slaves"
+        "monitor-slaves",
+        "unset"
       ]
     },
     {
@@ -4361,7 +4400,8 @@
         }
       ],
       "commands": [
-        "monitor"
+        "monitor",
+        "unset"
       ]
     },
     {
@@ -4604,7 +4644,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -4851,7 +4892,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -4921,6 +4963,9 @@
         {
           "name": "remote-ip"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -4959,6 +5004,9 @@
         {
           "name": "on-interface"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -5252,7 +5300,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -5478,7 +5527,8 @@
         }
       ],
       "commands": [
-        "monitor"
+        "monitor",
+        "unset"
       ]
     },
     {
@@ -5516,7 +5566,8 @@
         }
       ],
       "commands": [
-        "monitor"
+        "monitor",
+        "unset"
       ]
     },
     {
@@ -5720,6 +5771,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -5823,6 +5877,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -5920,6 +5977,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -6425,7 +6485,8 @@
         "cable-test",
         "monitor",
         "reset-counters",
-        "reset-mac-address"
+        "reset-mac-address",
+        "unset"
       ]
     },
     {
@@ -6857,7 +6918,8 @@
         }
       ],
       "commands": [
-        "reset-counters"
+        "reset-counters",
+        "unset"
       ]
     },
     {
@@ -7315,7 +7377,8 @@
         }
       ],
       "commands": [
-        "reset-counters"
+        "reset-counters",
+        "unset"
       ]
     },
     {
@@ -7340,6 +7403,9 @@
         {
           "name": "switch"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7452,6 +7518,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7552,6 +7621,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7613,6 +7685,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7680,6 +7755,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7741,6 +7819,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -7966,7 +8047,8 @@
         }
       ],
       "commands": [
-        "monitor"
+        "monitor",
+        "unset"
       ]
     },
     {
@@ -8231,7 +8313,8 @@
         "firmware-upgrade",
         "monitor",
         "scan",
-        "show-capabilities"
+        "show-capabilities",
+        "unset"
       ]
     },
     {
@@ -9084,7 +9167,8 @@
         "firmware-upgrade",
         "info",
         "monitor",
-        "scan"
+        "scan",
+        "unset"
       ]
     },
     {
@@ -9249,7 +9333,8 @@
       ],
       "commands": [
         "monitor",
-        "scan"
+        "scan",
+        "unset"
       ]
     },
     {
@@ -9894,6 +9979,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -9984,7 +10072,8 @@
         }
       ],
       "commands": [
-        "monitor"
+        "monitor",
+        "unset"
       ]
     },
     {
@@ -10243,6 +10332,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -10783,6 +10875,7 @@
         "sniffer",
         "spectral-history",
         "spectral-scan",
+        "unset",
         "wps-client",
         "wps-push-button"
       ]
@@ -10834,6 +10927,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -10913,6 +11009,9 @@
         {
           "name": "match-count"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -11045,6 +11144,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -11482,6 +11584,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -11530,6 +11635,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -11656,6 +11764,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12021,6 +12132,9 @@
         {
           "name": "managed"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12111,6 +12225,9 @@
         {
           "name": "managed"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12172,6 +12289,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12321,6 +12441,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12361,6 +12484,9 @@
         {
           "name": "expired"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12419,6 +12545,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -12582,7 +12711,8 @@
         }
       ],
       "commands": [
-        "show-client-config"
+        "show-client-config",
+        "unset"
       ]
     },
     {
@@ -13032,6 +13162,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -15111,7 +15244,8 @@
       ],
       "commands": [
         "release",
-        "renew"
+        "renew",
+        "unset"
       ]
     },
     {
@@ -15200,7 +15334,8 @@
       ],
       "commands": [
         "monitor",
-        "reset-counters"
+        "reset-counters",
+        "unset"
       ]
     },
     {
@@ -15576,7 +15711,8 @@
       "commands": [
         "check-status",
         "make-static",
-        "send-reconfigure"
+        "send-reconfigure",
+        "unset"
       ]
     },
     {
@@ -15692,6 +15828,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -16223,7 +16362,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -16571,7 +16711,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -16896,7 +17037,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -17167,7 +17309,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -17351,7 +17494,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -17861,6 +18005,9 @@
           "name": "default",
           "description": "Default profile"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -17920,7 +18067,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -17978,6 +18126,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -18413,6 +18564,9 @@
         {
           "name": "default"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -18697,7 +18851,8 @@
         }
       ],
       "commands": [
-        "reset-counters"
+        "reset-counters",
+        "unset"
       ]
     },
     {
@@ -18781,6 +18936,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -19050,7 +19208,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -19101,7 +19260,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -19191,7 +19351,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -19334,7 +19495,8 @@
         }
       ],
       "commands": [
-        "check"
+        "check",
+        "unset"
       ]
     },
     {
@@ -19686,6 +19848,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -20169,6 +20334,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -20404,7 +20572,8 @@
       ],
       "commands": [
         "release",
-        "renew"
+        "renew",
+        "unset"
       ]
     },
     {
@@ -20735,7 +20904,8 @@
       ],
       "commands": [
         "make-static",
-        "send-reconfigure"
+        "send-reconfigure",
+        "unset"
       ]
     },
     {
@@ -21023,7 +21193,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -21264,7 +21435,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -21463,7 +21635,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -21637,7 +21810,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -21716,6 +21890,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22005,6 +22182,9 @@
         {
           "name": "vpn"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22087,6 +22267,9 @@
         {
           "name": "builtin"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22144,6 +22327,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22177,6 +22363,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22210,6 +22399,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22253,6 +22445,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22306,6 +22501,9 @@
         {
           "name": "vpls"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22375,6 +22573,9 @@
         {
           "name": "vpls"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22422,6 +22623,9 @@
         {
           "name": "vpls"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22461,7 +22665,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -22554,6 +22759,9 @@
         {
           "name": "remaining-bw-prios"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22608,6 +22816,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22725,7 +22936,8 @@
         }
       ],
       "commands": [
-        "reoptimize"
+        "reoptimize",
+        "unset"
       ]
     },
     {
@@ -22777,6 +22989,9 @@
         {
           "name": "openflow-fast-path-packets"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22877,6 +23092,9 @@
           "name": "used-by",
           "description": "Shows the user of the port"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -22936,6 +23154,9 @@
         {
           "name": "logging-active"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -23133,6 +23354,9 @@
           "name": "default",
           "description": "Default profile"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -23209,6 +23433,9 @@
         {
           "name": "last-logged-out"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -23407,7 +23634,8 @@
       ],
       "commands": [
         "reset-counters",
-        "reset-counters-all"
+        "reset-counters-all",
+        "unset"
       ]
     },
     {
@@ -23862,6 +24090,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24076,6 +24307,9 @@
         {
           "name": "local.default-address"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24118,6 +24352,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24172,6 +24409,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24342,6 +24582,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24416,6 +24659,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24474,6 +24720,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24571,6 +24820,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24601,6 +24853,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24631,6 +24886,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24733,6 +24991,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24764,6 +25025,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -24805,6 +25069,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25047,6 +25314,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25126,6 +25396,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25234,6 +25507,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25272,6 +25548,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25304,6 +25583,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25353,6 +25635,9 @@
         {
           "name": "transit-capable"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25388,6 +25673,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25459,6 +25747,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25552,6 +25843,9 @@
         {
           "name": "vlink-remote-address"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25632,6 +25926,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25771,6 +26068,9 @@
         {
           "name": "state"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25841,6 +26141,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -25959,6 +26262,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -26043,6 +26349,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -26092,6 +26401,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -26428,6 +26740,9 @@
         {
           "name": "vrf-interface"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -26474,7 +26789,8 @@
       ],
       "commands": [
         "rpki-check",
-        "rpki-query"
+        "rpki-query",
+        "unset"
       ]
     },
     {
@@ -26531,6 +26847,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -26594,6 +26913,9 @@
         {
           "name": "used"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -27639,6 +27961,9 @@
           "name": "run-count",
           "description": "Number of times event was triggered"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -27686,7 +28011,8 @@
         }
       ],
       "commands": [
-        "run"
+        "run",
+        "unset"
       ]
     },
     {
@@ -28249,6 +28575,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -28468,6 +28797,9 @@
         {
           "name": "tcp-connect-time"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -28963,6 +29295,9 @@
         {
           "name": "assumed-vlan-protocol"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -29056,6 +29391,9 @@
         {
           "name": "header-length"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -29105,6 +29443,9 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "unset"
       ]
     },
     {
@@ -30021,5 +30362,11 @@
         }
       ]
     }
+  ],
+  "actions": [
+    "/ip/dns/cache/find",
+    "/ip/dns/cache/flush",
+    "/ip/dns/cache/get",
+    "/ip/dns/cache/print"
   ]
 }

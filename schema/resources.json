@@ -2,8 +2,12 @@
   "resources": [
     {"menu": "/interface/bridge", "pattern": "list"},
     {"menu": "/ip/dns", "pattern": "settings"},
-    {"menu": "/ip/dns/static", "pattern": "list"},
+    {"menu": "/ip/dns/static", "pattern": "list", "after_write": "/ip/dns/cache/flush"},
     {"menu": "/ip/firewall/filter", "pattern": "ordered-list"},
+    {"menu": "/ip/firewall/filter", "pattern": "lookup"},
+    {"menu": "/ip/firewall/nat", "pattern": "lookup"},
+    {"menu": "/ip/firewall/mangle", "pattern": "lookup"},
+    {"menu": "/ip/dns/static", "pattern": "lookup"},
     {"menu": "/system/identity", "pattern": "settings"},
     {
       "menu": "/container",
