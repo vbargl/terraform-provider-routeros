@@ -491,7 +491,7 @@ func (r *managedObject) validateValues(values map[string]string, unknown map[str
 	}
 }
 
-// Service NAT is separate from WireGuard address translation: every rule is
+// Service NAT is separate from WireGuard address translation: every forward is
 // constrained to one ingress interface, one destination host and one TCP/UDP port.
 func (r *managedObject) validateServiceNAT(values map[string]string, unknown map[string]bool, diagnostics *diag.Diagnostics) {
 	if value, known := values["dst-address"]; known {
@@ -524,13 +524,7 @@ func (r *managedObject) validateServiceNAT(values map[string]string, unknown map
 				diagnostics.AddAttributeError(attr("to-addresses"), "Invalid service target", "Destination NAT requires a single IPv4 translation target.")
 			}
 		}
-	case chain == "srcnat" && action == "accept":
-		for _, field := range []string{"to-addresses", "to-ports"} {
-			if values[field] != "" {
-				diagnostics.AddAttributeError(attr(field), "Unexpected translation target", "A source-NAT bypass must not specify translation settings.")
-			}
-		}
 	default:
-		diagnostics.AddAttributeError(attr("action"), "Unsupported service NAT operation", "Use dstnat with dst-nat, or srcnat with accept to preserve the sender address.")
+		diagnostics.AddAttributeError(attr("action"), "Unsupported service NAT operation", "Use dstnat with dst-nat to forward one TCP or UDP service.")
 	}
 }

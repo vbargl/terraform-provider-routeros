@@ -19,7 +19,6 @@ func TestServiceNATScopesAndOperations(t *testing.T) {
 		valid  bool
 	}{
 		{"forward", nil, true},
-		{"source preservation", map[string]string{"chain": "srcnat", "action": "accept", "to-addresses": "", "to-ports": ""}, true},
 		{"all destinations", map[string]string{"dst-address": "0.0.0.0/0"}, false},
 		{"destination subnet", map[string]string{"dst-address": "192.0.2.0/24"}, false},
 		{"empty interface", map[string]string{"in-interface": ""}, false},
