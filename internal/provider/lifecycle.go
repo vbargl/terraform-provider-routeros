@@ -25,6 +25,10 @@ var (
 	lifecycleReadyTimeout  = 15 * time.Minute
 	lifecycleStateTimeout  = 2 * time.Minute
 	compareOnlyNormalizers = map[string]bool{"leading-slash": true}
+	// canonicalNormalizers give a loose attribute a better spelling than the
+	// router's. Other loose values are stored as RouterOS returns them,
+	// because RouterOS usually keeps the configured order and units.
+	canonicalNormalizers = map[string]bool{"prefix": true, "mac": true, "yes-no": true, "policy-set": true}
 )
 
 // lifecycleSpec maps RouterOS status flags to a run state. The first flag that

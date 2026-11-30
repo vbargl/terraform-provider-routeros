@@ -276,6 +276,225 @@
       ]
     },
     {
+      "path": "/caps-man/actual-interface-configuration",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "arp"
+        },
+        {
+          "name": "arp-timeout"
+        },
+        {
+          "name": "channel.band"
+        },
+        {
+          "name": "channel.control-channel-width"
+        },
+        {
+          "name": "channel.extension-channel"
+        },
+        {
+          "name": "channel.frequency"
+        },
+        {
+          "name": "channel.reselect-interval",
+          "description": "1s..42w6d (time interval)"
+        },
+        {
+          "name": "channel.save-selected",
+          "bool": true
+        },
+        {
+          "name": "channel.secondary-frequency"
+        },
+        {
+          "name": "channel.skip-dfs-channels",
+          "bool": true
+        },
+        {
+          "name": "channel.tx-power"
+        },
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "configuration.country"
+        },
+        {
+          "name": "configuration.disconnect-timeout",
+          "description": "0s..15s (time interval)"
+        },
+        {
+          "name": "configuration.distance"
+        },
+        {
+          "name": "configuration.frame-lifetime",
+          "description": "0s..15s (time interval)"
+        },
+        {
+          "name": "configuration.guard-interval"
+        },
+        {
+          "name": "configuration.hide-ssid",
+          "bool": true
+        },
+        {
+          "name": "configuration.hw-protection-mode"
+        },
+        {
+          "name": "configuration.hw-protection-threshold"
+        },
+        {
+          "name": "configuration.hw-retries"
+        },
+        {
+          "name": "configuration.installation"
+        },
+        {
+          "name": "configuration.keepalive-frames"
+        },
+        {
+          "name": "configuration.load-balancing-group"
+        },
+        {
+          "name": "configuration.max-sta-count"
+        },
+        {
+          "name": "configuration.mode"
+        },
+        {
+          "name": "configuration.multicast-helper"
+        },
+        {
+          "name": "configuration.rx-chains",
+          "description": "0|1|2|3[,ConfigurationRxChains*]"
+        },
+        {
+          "name": "configuration.ssid",
+          "description": "string value, max length 32"
+        },
+        {
+          "name": "configuration.tx-chains",
+          "description": "0|1|2|3[,ConfigurationTxChains*]"
+        },
+        {
+          "name": "datapath.bridge"
+        },
+        {
+          "name": "datapath.bridge-cost"
+        },
+        {
+          "name": "datapath.bridge-horizon"
+        },
+        {
+          "name": "datapath.client-to-client-forwarding",
+          "bool": true
+        },
+        {
+          "name": "datapath.interface-list"
+        },
+        {
+          "name": "datapath.local-forwarding",
+          "bool": true
+        },
+        {
+          "name": "datapath.openflow-switch"
+        },
+        {
+          "name": "datapath.vlan-id"
+        },
+        {
+          "name": "datapath.vlan-mode"
+        },
+        {
+          "name": "disable-running-check",
+          "bool": true
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "mac-address",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        },
+        {
+          "name": "master-interface"
+        },
+        {
+          "name": "mtu"
+        },
+        {
+          "name": "name",
+          "description": "string value"
+        },
+        {
+          "name": "radio-mac",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        },
+        {
+          "name": "security.authentication-types",
+          "description": "wpa-psk|wpa2-psk|wpa-eap|wpa2-eap[,SecurityAuthenticationTypes*]"
+        },
+        {
+          "name": "security.disable-pmkid",
+          "bool": true
+        },
+        {
+          "name": "security.eap-methods"
+        },
+        {
+          "name": "security.eap-radius-accounting",
+          "bool": true
+        },
+        {
+          "name": "security.encryption",
+          "description": "aes-ccm|tkip[,SecurityEncryption*]"
+        },
+        {
+          "name": "security.group-encryption"
+        },
+        {
+          "name": "security.group-key-update",
+          "description": "30s..1d (time interval)"
+        },
+        {
+          "name": "security.passphrase",
+          "description": "string value, min length 8, max length 63"
+        },
+        {
+          "name": "security.tls-certificate"
+        },
+        {
+          "name": "security.tls-mode"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bound"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "master"
+        },
+        {
+          "name": "running"
+        }
+      ]
+    },
+    {
       "path": "/caps-man/channel",
       "fields": [
         {
@@ -2317,6 +2536,86 @@
       ]
     },
     {
+      "path": "/disk/btrfs/filesystem",
+      "item": true,
+      "fields": [
+        {
+          "name": "default-subvolume"
+        },
+        {
+          "name": "label",
+          "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "balance-status"
+        },
+        {
+          "name": "balancing"
+        },
+        {
+          "name": "corruption-errors"
+        },
+        {
+          "name": "dev-ids"
+        },
+        {
+          "name": "devs"
+        },
+        {
+          "name": "flush-errors"
+        },
+        {
+          "name": "generation-errors"
+        },
+        {
+          "name": "missing-devs"
+        },
+        {
+          "name": "read-errors"
+        },
+        {
+          "name": "replace-status"
+        },
+        {
+          "name": "replacing"
+        },
+        {
+          "name": "scrub-status"
+        },
+        {
+          "name": "scrubbing"
+        },
+        {
+          "name": "spaces"
+        },
+        {
+          "name": "total-devs"
+        },
+        {
+          "name": "uuid"
+        },
+        {
+          "name": "write-errors"
+        }
+      ],
+      "commands": [
+        "add-device",
+        "balance-cancel",
+        "balance-start",
+        "remove-device",
+        "replace-cancel",
+        "replace-device",
+        "reset-counters",
+        "scrub-cancel",
+        "scrub-start"
+      ]
+    },
+    {
       "path": "/disk/btrfs/subvolume",
       "fields": [
         {
@@ -2627,6 +2926,225 @@
       ]
     },
     {
+      "path": "/dude/ros/health",
+      "item": true,
+      "fields": [
+        {
+          "name": "cpu-overtemp-check",
+          "bool": true
+        },
+        {
+          "name": "cpu-overtemp-startup-delay",
+          "description": "time interval",
+          "duration": true
+        },
+        {
+          "name": "cpu-overtemp-threshold"
+        },
+        {
+          "name": "device"
+        },
+        {
+          "name": "fan-mode"
+        },
+        {
+          "name": "fan-on-threshold"
+        },
+        {
+          "name": "fan-switch"
+        },
+        {
+          "name": "psu1-state"
+        },
+        {
+          "name": "psu2-state"
+        },
+        {
+          "name": "use-fan"
+        },
+        {
+          "name": "use-fan2"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-fan"
+        },
+        {
+          "name": "active-fan2"
+        },
+        {
+          "name": "battery"
+        },
+        {
+          "name": "board-temperature1"
+        },
+        {
+          "name": "board-temperature2"
+        },
+        {
+          "name": "board-temperature3"
+        },
+        {
+          "name": "cpu-temperature"
+        },
+        {
+          "name": "current"
+        },
+        {
+          "name": "fan-speed"
+        },
+        {
+          "name": "fan-speed2"
+        },
+        {
+          "name": "fan1-speed"
+        },
+        {
+          "name": "fan2-speed"
+        },
+        {
+          "name": "fan3-speed"
+        },
+        {
+          "name": "fan4-speed"
+        },
+        {
+          "name": "fan5-speed"
+        },
+        {
+          "name": "fan6-speed"
+        },
+        {
+          "name": "power-consumption"
+        },
+        {
+          "name": "psu1-current"
+        },
+        {
+          "name": "psu1-voltage"
+        },
+        {
+          "name": "psu2-current"
+        },
+        {
+          "name": "psu2-voltage"
+        },
+        {
+          "name": "temperature"
+        },
+        {
+          "name": "voltage"
+        }
+      ]
+    },
+    {
+      "path": "/dude/ros/interface",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "device"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "mtu"
+        },
+        {
+          "name": "name",
+          "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "fast-path"
+        },
+        {
+          "name": "fp-rx-byte"
+        },
+        {
+          "name": "fp-rx-packet"
+        },
+        {
+          "name": "fp-tx-byte"
+        },
+        {
+          "name": "fp-tx-packet"
+        },
+        {
+          "name": "last-link-down-time"
+        },
+        {
+          "name": "last-link-up-time"
+        },
+        {
+          "name": "link-downs"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "max-l2mtu"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "rx-byte"
+        },
+        {
+          "name": "rx-drop"
+        },
+        {
+          "name": "rx-error"
+        },
+        {
+          "name": "rx-packet"
+        },
+        {
+          "name": "slave"
+        },
+        {
+          "name": "tx-byte"
+        },
+        {
+          "name": "tx-drop"
+        },
+        {
+          "name": "tx-error"
+        },
+        {
+          "name": "tx-packet"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
       "path": "/dude/ros/lease",
       "dynamic": true,
       "fields": [
@@ -2733,6 +3251,65 @@
         },
         {
           "name": "status"
+        }
+      ]
+    },
+    {
+      "path": "/dude/ros/neighbor",
+      "item": true,
+      "fields": [
+        {
+          "name": "device"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "address"
+        },
+        {
+          "name": "address4"
+        },
+        {
+          "name": "address6"
+        },
+        {
+          "name": "age"
+        },
+        {
+          "name": "board"
+        },
+        {
+          "name": "identity"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "interface-name"
+        },
+        {
+          "name": "ipv6"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "platform"
+        },
+        {
+          "name": "software-id"
+        },
+        {
+          "name": "unpack"
+        },
+        {
+          "name": "uptime"
+        },
+        {
+          "name": "version"
         }
       ]
     },
@@ -2885,6 +3462,71 @@
       ]
     },
     {
+      "path": "/dude/ros/resource",
+      "item": true,
+      "fields": [
+        {
+          "name": "device"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "architecture-name"
+        },
+        {
+          "name": "bad-blocks"
+        },
+        {
+          "name": "board-name"
+        },
+        {
+          "name": "build-time"
+        },
+        {
+          "name": "cpu"
+        },
+        {
+          "name": "cpu-count"
+        },
+        {
+          "name": "cpu-frequency"
+        },
+        {
+          "name": "cpu-load"
+        },
+        {
+          "name": "free-hdd-space"
+        },
+        {
+          "name": "free-memory"
+        },
+        {
+          "name": "platform"
+        },
+        {
+          "name": "total-hdd-space"
+        },
+        {
+          "name": "total-memory"
+        },
+        {
+          "name": "uptime"
+        },
+        {
+          "name": "version"
+        },
+        {
+          "name": "write-sect-since-reboot"
+        },
+        {
+          "name": "write-sect-total"
+        }
+      ]
+    },
+    {
       "path": "/dude/ros/route",
       "dynamic": true,
       "fields": [
@@ -3011,6 +3653,41 @@
         },
         {
           "name": "unreachable"
+        }
+      ]
+    },
+    {
+      "path": "/dude/ros/routerboard",
+      "item": true,
+      "fields": [
+        {
+          "name": "device"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-firmware"
+        },
+        {
+          "name": "factory-firmware"
+        },
+        {
+          "name": "firmware-type"
+        },
+        {
+          "name": "model"
+        },
+        {
+          "name": "routerboard"
+        },
+        {
+          "name": "serial-number"
+        },
+        {
+          "name": "upgrade-firmware"
         }
       ]
     },
@@ -3149,6 +3826,129 @@
       ],
       "commands": [
         "monitor"
+      ]
+    },
+    {
+      "path": "/interface",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "actual-mtu"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "fp-rps-drop"
+        },
+        {
+          "name": "fp-rx-byte"
+        },
+        {
+          "name": "fp-rx-packet"
+        },
+        {
+          "name": "fp-tx-byte"
+        },
+        {
+          "name": "fp-tx-packet"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "last-link-down-time"
+        },
+        {
+          "name": "last-link-up-time"
+        },
+        {
+          "name": "link-downs"
+        },
+        {
+          "name": "mac-address"
+        },
+        {
+          "name": "max-l2mtu"
+        },
+        {
+          "name": "passthrough"
+        },
+        {
+          "name": "power-limited"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "rx-byte"
+        },
+        {
+          "name": "rx-drop"
+        },
+        {
+          "name": "rx-error"
+        },
+        {
+          "name": "rx-packet"
+        },
+        {
+          "name": "slave"
+        },
+        {
+          "name": "tx-byte"
+        },
+        {
+          "name": "tx-drop"
+        },
+        {
+          "name": "tx-error"
+        },
+        {
+          "name": "tx-packet"
+        },
+        {
+          "name": "tx-queue-drop"
+        },
+        {
+          "name": "type",
+          "description": "Type of the interface"
+        },
+        {
+          "name": "vrf"
+        }
+      ],
+      "commands": [
+        "blink",
+        "monitor-traffic",
+        "recursive-print",
+        "reset-counters"
       ]
     },
     {
@@ -5123,6 +5923,944 @@
       ]
     },
     {
+      "path": "/interface/ethernet",
+      "item": true,
+      "fields": [
+        {
+          "name": "advertise"
+        },
+        {
+          "name": "arp",
+          "description": "Address Resolution Protocol"
+        },
+        {
+          "name": "arp-accept",
+          "bool": true
+        },
+        {
+          "name": "arp-timeout"
+        },
+        {
+          "name": "auto-negotiation",
+          "description": "When enabled the interface \"advertises\" the maximum capabilities to achieve the best connection possible",
+          "bool": true
+        },
+        {
+          "name": "bandwidth"
+        },
+        {
+          "name": "cable-settings",
+          "description": "Ethernet cable type"
+        },
+        {
+          "name": "combo-mode"
+        },
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "disable-running-check",
+          "description": "Disable running check",
+          "bool": true
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "fec-mode"
+        },
+        {
+          "name": "l2mtu"
+        },
+        {
+          "name": "loop-protect"
+        },
+        {
+          "name": "loop-protect-disable-time",
+          "description": "time interval",
+          "duration": true
+        },
+        {
+          "name": "loop-protect-send-interval",
+          "description": "1s..7101w3d6h28m15s (time interval)"
+        },
+        {
+          "name": "mac-address",
+          "description": "MAC address"
+        },
+        {
+          "name": "mdix-enable",
+          "bool": true
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "orig-mac-address",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        },
+        {
+          "name": "rx-flow-control"
+        },
+        {
+          "name": "sfp-ignore-rx-los",
+          "bool": true
+        },
+        {
+          "name": "sfp-rate-select"
+        },
+        {
+          "name": "sfp-shutdown-temperature"
+        },
+        {
+          "name": "speed",
+          "description": "sets the data transmission speed of the interface"
+        },
+        {
+          "name": "tx-flow-control"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-learned"
+        },
+        {
+          "name": "custom-drop-packet"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "driver-rx-byte"
+        },
+        {
+          "name": "driver-rx-packet"
+        },
+        {
+          "name": "driver-tx-byte"
+        },
+        {
+          "name": "driver-tx-packet"
+        },
+        {
+          "name": "fc-fec-block-corrected"
+        },
+        {
+          "name": "fc-fec-block-uncorrected"
+        },
+        {
+          "name": "fc-fec-rx-block"
+        },
+        {
+          "name": "loop-protect-status"
+        },
+        {
+          "name": "not-learned"
+        },
+        {
+          "name": "policy-drop-packet"
+        },
+        {
+          "name": "rs-fec-codewords"
+        },
+        {
+          "name": "rs-fec-corrected"
+        },
+        {
+          "name": "rs-fec-symbol-error"
+        },
+        {
+          "name": "rs-fec-uncorrected"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "rx-1024-1518"
+        },
+        {
+          "name": "rx-1024-max"
+        },
+        {
+          "name": "rx-128-255"
+        },
+        {
+          "name": "rx-1519-max"
+        },
+        {
+          "name": "rx-256-511"
+        },
+        {
+          "name": "rx-512-1023"
+        },
+        {
+          "name": "rx-64"
+        },
+        {
+          "name": "rx-65-127"
+        },
+        {
+          "name": "rx-align-error"
+        },
+        {
+          "name": "rx-broadcast"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-carrier-error"
+        },
+        {
+          "name": "rx-code-error"
+        },
+        {
+          "name": "rx-control"
+        },
+        {
+          "name": "rx-drop"
+        },
+        {
+          "name": "rx-error-events"
+        },
+        {
+          "name": "rx-fcs-error"
+        },
+        {
+          "name": "rx-fragment"
+        },
+        {
+          "name": "rx-ip-header-checksum-error"
+        },
+        {
+          "name": "rx-jabber"
+        },
+        {
+          "name": "rx-length-error"
+        },
+        {
+          "name": "rx-multicast"
+        },
+        {
+          "name": "rx-overflow"
+        },
+        {
+          "name": "rx-packet"
+        },
+        {
+          "name": "rx-pause"
+        },
+        {
+          "name": "rx-tcp-checksum-error"
+        },
+        {
+          "name": "rx-too-long"
+        },
+        {
+          "name": "rx-too-short"
+        },
+        {
+          "name": "rx-udp-checksum-error"
+        },
+        {
+          "name": "rx-unicast"
+        },
+        {
+          "name": "rx-unknown-op"
+        },
+        {
+          "name": "slave"
+        },
+        {
+          "name": "switch"
+        },
+        {
+          "name": "tx-1024-1518"
+        },
+        {
+          "name": "tx-1024-max"
+        },
+        {
+          "name": "tx-128-255"
+        },
+        {
+          "name": "tx-1519-max"
+        },
+        {
+          "name": "tx-256-511"
+        },
+        {
+          "name": "tx-512-1023"
+        },
+        {
+          "name": "tx-64"
+        },
+        {
+          "name": "tx-65-127"
+        },
+        {
+          "name": "tx-broadcast"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-carrier-sense-error"
+        },
+        {
+          "name": "tx-collision"
+        },
+        {
+          "name": "tx-control"
+        },
+        {
+          "name": "tx-deferred"
+        },
+        {
+          "name": "tx-drop"
+        },
+        {
+          "name": "tx-drop-byte"
+        },
+        {
+          "name": "tx-drop-packet"
+        },
+        {
+          "name": "tx-drop-queue0-byte"
+        },
+        {
+          "name": "tx-drop-queue0-packet"
+        },
+        {
+          "name": "tx-drop-queue1-byte"
+        },
+        {
+          "name": "tx-drop-queue1-packet"
+        },
+        {
+          "name": "tx-drop-queue2-byte"
+        },
+        {
+          "name": "tx-drop-queue2-packet"
+        },
+        {
+          "name": "tx-drop-queue3-byte"
+        },
+        {
+          "name": "tx-drop-queue3-packet"
+        },
+        {
+          "name": "tx-drop-queue4-byte"
+        },
+        {
+          "name": "tx-drop-queue4-packet"
+        },
+        {
+          "name": "tx-drop-queue5-byte"
+        },
+        {
+          "name": "tx-drop-queue5-packet"
+        },
+        {
+          "name": "tx-drop-queue6-byte"
+        },
+        {
+          "name": "tx-drop-queue6-packet"
+        },
+        {
+          "name": "tx-drop-queue7-byte"
+        },
+        {
+          "name": "tx-drop-queue7-packet"
+        },
+        {
+          "name": "tx-excessive-collision"
+        },
+        {
+          "name": "tx-excessive-deferred"
+        },
+        {
+          "name": "tx-fcs-error"
+        },
+        {
+          "name": "tx-fragment"
+        },
+        {
+          "name": "tx-jabber"
+        },
+        {
+          "name": "tx-late-collision"
+        },
+        {
+          "name": "tx-multicast"
+        },
+        {
+          "name": "tx-multiple-collision"
+        },
+        {
+          "name": "tx-packet"
+        },
+        {
+          "name": "tx-pause"
+        },
+        {
+          "name": "tx-pause-honored"
+        },
+        {
+          "name": "tx-queue-custom0-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom0-drop-packet"
+        },
+        {
+          "name": "tx-queue-custom1-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom1-drop-packet"
+        },
+        {
+          "name": "tx-queue0-byte"
+        },
+        {
+          "name": "tx-queue0-packet"
+        },
+        {
+          "name": "tx-queue1-byte"
+        },
+        {
+          "name": "tx-queue1-packet"
+        },
+        {
+          "name": "tx-queue2-byte"
+        },
+        {
+          "name": "tx-queue2-packet"
+        },
+        {
+          "name": "tx-queue3-byte"
+        },
+        {
+          "name": "tx-queue3-packet"
+        },
+        {
+          "name": "tx-queue4-byte"
+        },
+        {
+          "name": "tx-queue4-packet"
+        },
+        {
+          "name": "tx-queue5-byte"
+        },
+        {
+          "name": "tx-queue5-packet"
+        },
+        {
+          "name": "tx-queue6-byte"
+        },
+        {
+          "name": "tx-queue6-packet"
+        },
+        {
+          "name": "tx-queue7-byte"
+        },
+        {
+          "name": "tx-queue7-packet"
+        },
+        {
+          "name": "tx-rx-1024-1518"
+        },
+        {
+          "name": "tx-rx-1024-max"
+        },
+        {
+          "name": "tx-rx-128-255"
+        },
+        {
+          "name": "tx-rx-1519-max"
+        },
+        {
+          "name": "tx-rx-256-511"
+        },
+        {
+          "name": "tx-rx-512-1023"
+        },
+        {
+          "name": "tx-rx-64"
+        },
+        {
+          "name": "tx-rx-65-127"
+        },
+        {
+          "name": "tx-single-collision"
+        },
+        {
+          "name": "tx-too-long"
+        },
+        {
+          "name": "tx-too-short"
+        },
+        {
+          "name": "tx-total-collision"
+        },
+        {
+          "name": "tx-underrun"
+        },
+        {
+          "name": "tx-unicast"
+        }
+      ],
+      "commands": [
+        "blink",
+        "cable-test",
+        "monitor",
+        "reset-counters",
+        "reset-mac-address"
+      ]
+    },
+    {
+      "path": "/interface/ethernet/pon",
+      "item": true,
+      "fields": [
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "olt-max-mtu"
+        },
+        {
+          "name": "status",
+          "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/interface/ethernet/switch",
+      "item": true,
+      "fields": [
+        {
+          "name": "cpu-flow-control",
+          "bool": true
+        },
+        {
+          "name": "mirror-source"
+        },
+        {
+          "name": "mirror-target"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "switch-all-ports",
+          "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-learned"
+        },
+        {
+          "name": "custom-drop-packet"
+        },
+        {
+          "name": "driver-rx-byte"
+        },
+        {
+          "name": "driver-rx-packet"
+        },
+        {
+          "name": "driver-tx-byte"
+        },
+        {
+          "name": "driver-tx-packet"
+        },
+        {
+          "name": "fc-fec-block-corrected"
+        },
+        {
+          "name": "fc-fec-block-uncorrected"
+        },
+        {
+          "name": "fc-fec-rx-block"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "not-learned"
+        },
+        {
+          "name": "policy-drop-packet"
+        },
+        {
+          "name": "rs-fec-codewords"
+        },
+        {
+          "name": "rs-fec-corrected"
+        },
+        {
+          "name": "rs-fec-symbol-error"
+        },
+        {
+          "name": "rs-fec-uncorrected"
+        },
+        {
+          "name": "rx-1024-1518"
+        },
+        {
+          "name": "rx-1024-max"
+        },
+        {
+          "name": "rx-128-255"
+        },
+        {
+          "name": "rx-1519-max"
+        },
+        {
+          "name": "rx-256-511"
+        },
+        {
+          "name": "rx-512-1023"
+        },
+        {
+          "name": "rx-64"
+        },
+        {
+          "name": "rx-65-127"
+        },
+        {
+          "name": "rx-align-error"
+        },
+        {
+          "name": "rx-broadcast"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-carrier-error"
+        },
+        {
+          "name": "rx-code-error"
+        },
+        {
+          "name": "rx-control"
+        },
+        {
+          "name": "rx-drop"
+        },
+        {
+          "name": "rx-error-events"
+        },
+        {
+          "name": "rx-fcs-error"
+        },
+        {
+          "name": "rx-fragment"
+        },
+        {
+          "name": "rx-ip-header-checksum-error"
+        },
+        {
+          "name": "rx-jabber"
+        },
+        {
+          "name": "rx-length-error"
+        },
+        {
+          "name": "rx-multicast"
+        },
+        {
+          "name": "rx-overflow"
+        },
+        {
+          "name": "rx-packet"
+        },
+        {
+          "name": "rx-pause"
+        },
+        {
+          "name": "rx-tcp-checksum-error"
+        },
+        {
+          "name": "rx-too-long"
+        },
+        {
+          "name": "rx-too-short"
+        },
+        {
+          "name": "rx-udp-checksum-error"
+        },
+        {
+          "name": "rx-unicast"
+        },
+        {
+          "name": "rx-unknown-op"
+        },
+        {
+          "name": "tx-1024-1518"
+        },
+        {
+          "name": "tx-1024-max"
+        },
+        {
+          "name": "tx-128-255"
+        },
+        {
+          "name": "tx-1519-max"
+        },
+        {
+          "name": "tx-256-511"
+        },
+        {
+          "name": "tx-512-1023"
+        },
+        {
+          "name": "tx-64"
+        },
+        {
+          "name": "tx-65-127"
+        },
+        {
+          "name": "tx-broadcast"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-carrier-sense-error"
+        },
+        {
+          "name": "tx-collision"
+        },
+        {
+          "name": "tx-control"
+        },
+        {
+          "name": "tx-deferred"
+        },
+        {
+          "name": "tx-drop"
+        },
+        {
+          "name": "tx-drop-byte"
+        },
+        {
+          "name": "tx-drop-packet"
+        },
+        {
+          "name": "tx-drop-queue0-byte"
+        },
+        {
+          "name": "tx-drop-queue0-packet"
+        },
+        {
+          "name": "tx-drop-queue1-byte"
+        },
+        {
+          "name": "tx-drop-queue1-packet"
+        },
+        {
+          "name": "tx-drop-queue2-byte"
+        },
+        {
+          "name": "tx-drop-queue2-packet"
+        },
+        {
+          "name": "tx-drop-queue3-byte"
+        },
+        {
+          "name": "tx-drop-queue3-packet"
+        },
+        {
+          "name": "tx-drop-queue4-byte"
+        },
+        {
+          "name": "tx-drop-queue4-packet"
+        },
+        {
+          "name": "tx-drop-queue5-byte"
+        },
+        {
+          "name": "tx-drop-queue5-packet"
+        },
+        {
+          "name": "tx-drop-queue6-byte"
+        },
+        {
+          "name": "tx-drop-queue6-packet"
+        },
+        {
+          "name": "tx-drop-queue7-byte"
+        },
+        {
+          "name": "tx-drop-queue7-packet"
+        },
+        {
+          "name": "tx-excessive-collision"
+        },
+        {
+          "name": "tx-excessive-deferred"
+        },
+        {
+          "name": "tx-fcs-error"
+        },
+        {
+          "name": "tx-fragment"
+        },
+        {
+          "name": "tx-jabber"
+        },
+        {
+          "name": "tx-late-collision"
+        },
+        {
+          "name": "tx-multicast"
+        },
+        {
+          "name": "tx-multiple-collision"
+        },
+        {
+          "name": "tx-packet"
+        },
+        {
+          "name": "tx-pause"
+        },
+        {
+          "name": "tx-pause-honored"
+        },
+        {
+          "name": "tx-queue-custom0-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom0-drop-packet"
+        },
+        {
+          "name": "tx-queue-custom1-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom1-drop-packet"
+        },
+        {
+          "name": "tx-queue0-byte"
+        },
+        {
+          "name": "tx-queue0-packet"
+        },
+        {
+          "name": "tx-queue1-byte"
+        },
+        {
+          "name": "tx-queue1-packet"
+        },
+        {
+          "name": "tx-queue2-byte"
+        },
+        {
+          "name": "tx-queue2-packet"
+        },
+        {
+          "name": "tx-queue3-byte"
+        },
+        {
+          "name": "tx-queue3-packet"
+        },
+        {
+          "name": "tx-queue4-byte"
+        },
+        {
+          "name": "tx-queue4-packet"
+        },
+        {
+          "name": "tx-queue5-byte"
+        },
+        {
+          "name": "tx-queue5-packet"
+        },
+        {
+          "name": "tx-queue6-byte"
+        },
+        {
+          "name": "tx-queue6-packet"
+        },
+        {
+          "name": "tx-queue7-byte"
+        },
+        {
+          "name": "tx-queue7-packet"
+        },
+        {
+          "name": "tx-rx-1024-1518"
+        },
+        {
+          "name": "tx-rx-1024-max"
+        },
+        {
+          "name": "tx-rx-128-255"
+        },
+        {
+          "name": "tx-rx-1519-max"
+        },
+        {
+          "name": "tx-rx-256-511"
+        },
+        {
+          "name": "tx-rx-512-1023"
+        },
+        {
+          "name": "tx-rx-64"
+        },
+        {
+          "name": "tx-rx-65-127"
+        },
+        {
+          "name": "tx-single-collision"
+        },
+        {
+          "name": "tx-too-long"
+        },
+        {
+          "name": "tx-too-short"
+        },
+        {
+          "name": "tx-total-collision"
+        },
+        {
+          "name": "tx-underrun"
+        },
+        {
+          "name": "tx-unicast"
+        },
+        {
+          "name": "type"
+        }
+      ],
+      "commands": [
+        "reset-counters"
+      ]
+    },
+    {
       "path": "/interface/ethernet/switch/host",
       "dynamic": true,
       "fields": [
@@ -5169,6 +6907,438 @@
         },
         {
           "name": "timeout"
+        }
+      ]
+    },
+    {
+      "path": "/interface/ethernet/switch/port",
+      "item": true,
+      "fields": [
+        {
+          "name": "default-vlan-id"
+        },
+        {
+          "name": "vlan-header"
+        },
+        {
+          "name": "vlan-mode"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "current-learned"
+        },
+        {
+          "name": "custom-drop-packet"
+        },
+        {
+          "name": "driver-rx-byte"
+        },
+        {
+          "name": "driver-rx-packet"
+        },
+        {
+          "name": "driver-tx-byte"
+        },
+        {
+          "name": "driver-tx-packet"
+        },
+        {
+          "name": "fc-fec-block-corrected"
+        },
+        {
+          "name": "fc-fec-block-uncorrected"
+        },
+        {
+          "name": "fc-fec-rx-block"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "not-learned"
+        },
+        {
+          "name": "policy-drop-packet"
+        },
+        {
+          "name": "rs-fec-codewords"
+        },
+        {
+          "name": "rs-fec-corrected"
+        },
+        {
+          "name": "rs-fec-symbol-error"
+        },
+        {
+          "name": "rs-fec-uncorrected"
+        },
+        {
+          "name": "running"
+        },
+        {
+          "name": "rx-1024-1518"
+        },
+        {
+          "name": "rx-1024-max"
+        },
+        {
+          "name": "rx-128-255"
+        },
+        {
+          "name": "rx-1519-max"
+        },
+        {
+          "name": "rx-256-511"
+        },
+        {
+          "name": "rx-512-1023"
+        },
+        {
+          "name": "rx-64"
+        },
+        {
+          "name": "rx-65-127"
+        },
+        {
+          "name": "rx-align-error"
+        },
+        {
+          "name": "rx-broadcast"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-carrier-error"
+        },
+        {
+          "name": "rx-code-error"
+        },
+        {
+          "name": "rx-control"
+        },
+        {
+          "name": "rx-drop"
+        },
+        {
+          "name": "rx-error-events"
+        },
+        {
+          "name": "rx-fcs-error"
+        },
+        {
+          "name": "rx-fragment"
+        },
+        {
+          "name": "rx-ip-header-checksum-error"
+        },
+        {
+          "name": "rx-jabber"
+        },
+        {
+          "name": "rx-length-error"
+        },
+        {
+          "name": "rx-multicast"
+        },
+        {
+          "name": "rx-overflow"
+        },
+        {
+          "name": "rx-packet"
+        },
+        {
+          "name": "rx-pause"
+        },
+        {
+          "name": "rx-tcp-checksum-error"
+        },
+        {
+          "name": "rx-too-long"
+        },
+        {
+          "name": "rx-too-short"
+        },
+        {
+          "name": "rx-udp-checksum-error"
+        },
+        {
+          "name": "rx-unicast"
+        },
+        {
+          "name": "rx-unknown-op"
+        },
+        {
+          "name": "switch"
+        },
+        {
+          "name": "tx-1024-1518"
+        },
+        {
+          "name": "tx-1024-max"
+        },
+        {
+          "name": "tx-128-255"
+        },
+        {
+          "name": "tx-1519-max"
+        },
+        {
+          "name": "tx-256-511"
+        },
+        {
+          "name": "tx-512-1023"
+        },
+        {
+          "name": "tx-64"
+        },
+        {
+          "name": "tx-65-127"
+        },
+        {
+          "name": "tx-broadcast"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-carrier-sense-error"
+        },
+        {
+          "name": "tx-collision"
+        },
+        {
+          "name": "tx-control"
+        },
+        {
+          "name": "tx-deferred"
+        },
+        {
+          "name": "tx-drop"
+        },
+        {
+          "name": "tx-drop-byte"
+        },
+        {
+          "name": "tx-drop-packet"
+        },
+        {
+          "name": "tx-drop-queue0-byte"
+        },
+        {
+          "name": "tx-drop-queue0-packet"
+        },
+        {
+          "name": "tx-drop-queue1-byte"
+        },
+        {
+          "name": "tx-drop-queue1-packet"
+        },
+        {
+          "name": "tx-drop-queue2-byte"
+        },
+        {
+          "name": "tx-drop-queue2-packet"
+        },
+        {
+          "name": "tx-drop-queue3-byte"
+        },
+        {
+          "name": "tx-drop-queue3-packet"
+        },
+        {
+          "name": "tx-drop-queue4-byte"
+        },
+        {
+          "name": "tx-drop-queue4-packet"
+        },
+        {
+          "name": "tx-drop-queue5-byte"
+        },
+        {
+          "name": "tx-drop-queue5-packet"
+        },
+        {
+          "name": "tx-drop-queue6-byte"
+        },
+        {
+          "name": "tx-drop-queue6-packet"
+        },
+        {
+          "name": "tx-drop-queue7-byte"
+        },
+        {
+          "name": "tx-drop-queue7-packet"
+        },
+        {
+          "name": "tx-excessive-collision"
+        },
+        {
+          "name": "tx-excessive-deferred"
+        },
+        {
+          "name": "tx-fcs-error"
+        },
+        {
+          "name": "tx-fragment"
+        },
+        {
+          "name": "tx-jabber"
+        },
+        {
+          "name": "tx-late-collision"
+        },
+        {
+          "name": "tx-multicast"
+        },
+        {
+          "name": "tx-multiple-collision"
+        },
+        {
+          "name": "tx-packet"
+        },
+        {
+          "name": "tx-pause"
+        },
+        {
+          "name": "tx-pause-honored"
+        },
+        {
+          "name": "tx-queue-custom0-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom0-drop-packet"
+        },
+        {
+          "name": "tx-queue-custom1-drop-byte"
+        },
+        {
+          "name": "tx-queue-custom1-drop-packet"
+        },
+        {
+          "name": "tx-queue0-byte"
+        },
+        {
+          "name": "tx-queue0-packet"
+        },
+        {
+          "name": "tx-queue1-byte"
+        },
+        {
+          "name": "tx-queue1-packet"
+        },
+        {
+          "name": "tx-queue2-byte"
+        },
+        {
+          "name": "tx-queue2-packet"
+        },
+        {
+          "name": "tx-queue3-byte"
+        },
+        {
+          "name": "tx-queue3-packet"
+        },
+        {
+          "name": "tx-queue4-byte"
+        },
+        {
+          "name": "tx-queue4-packet"
+        },
+        {
+          "name": "tx-queue5-byte"
+        },
+        {
+          "name": "tx-queue5-packet"
+        },
+        {
+          "name": "tx-queue6-byte"
+        },
+        {
+          "name": "tx-queue6-packet"
+        },
+        {
+          "name": "tx-queue7-byte"
+        },
+        {
+          "name": "tx-queue7-packet"
+        },
+        {
+          "name": "tx-rx-1024-1518"
+        },
+        {
+          "name": "tx-rx-1024-max"
+        },
+        {
+          "name": "tx-rx-128-255"
+        },
+        {
+          "name": "tx-rx-1519-max"
+        },
+        {
+          "name": "tx-rx-256-511"
+        },
+        {
+          "name": "tx-rx-512-1023"
+        },
+        {
+          "name": "tx-rx-64"
+        },
+        {
+          "name": "tx-rx-65-127"
+        },
+        {
+          "name": "tx-single-collision"
+        },
+        {
+          "name": "tx-too-long"
+        },
+        {
+          "name": "tx-too-short"
+        },
+        {
+          "name": "tx-total-collision"
+        },
+        {
+          "name": "tx-underrun"
+        },
+        {
+          "name": "tx-unicast"
+        }
+      ],
+      "commands": [
+        "reset-counters"
+      ]
+    },
+    {
+      "path": "/interface/ethernet/switch/port-isolation",
+      "item": true,
+      "fields": [
+        {
+          "name": "forwarding-override"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "switch"
         }
       ]
     },
@@ -5973,6 +8143,95 @@
         {
           "name": "about"
         }
+      ]
+    },
+    {
+      "path": "/interface/lte",
+      "item": true,
+      "fields": [
+        {
+          "name": "allow-roaming",
+          "bool": true
+        },
+        {
+          "name": "apn-profiles"
+        },
+        {
+          "name": "band",
+          "description": "LTE band"
+        },
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "modem-init",
+          "description": "string to send upon modem initialization"
+        },
+        {
+          "name": "mtu",
+          "description": "Maximum Transmit Unit"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        },
+        {
+          "name": "network-mode"
+        },
+        {
+          "name": "nr-band",
+          "description": "NR band"
+        },
+        {
+          "name": "operator",
+          "description": "operator locking, use numeric value: mccmnc"
+        },
+        {
+          "name": "pin",
+          "description": "string value"
+        },
+        {
+          "name": "sms-protocol"
+        },
+        {
+          "name": "sms-read",
+          "description": "This setting is ignored if any interface is enabled in /tool/sms",
+          "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "advertised-mtu"
+        },
+        {
+          "name": "default-name"
+        },
+        {
+          "name": "inactive"
+        },
+        {
+          "name": "master"
+        },
+        {
+          "name": "running"
+        }
+      ],
+      "commands": [
+        "at-chat",
+        "cell-monitor",
+        "firmware-upgrade",
+        "monitor",
+        "scan",
+        "show-capabilities"
       ]
     },
     {
@@ -10163,6 +12422,28 @@
       ]
     },
     {
+      "path": "/interface/wifi/steering/neighbor-group",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "bssids"
+        },
+        {
+          "name": "name",
+          "description": "Interface name"
+        }
+      ]
+    },
+    {
       "path": "/interface/wireguard",
       "fields": [
         {
@@ -11108,6 +13389,70 @@
       ]
     },
     {
+      "path": "/interface/wireless/manual-tx-power-table",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "manual-tx-powers",
+          "description": "Define tx-power in dBm for each rate, separate by commas"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "name",
+          "description": "Name of the wireless interface"
+        }
+      ]
+    },
+    {
+      "path": "/interface/wireless/nstreme",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "disable-csma",
+          "bool": true
+        },
+        {
+          "name": "enable-nstreme",
+          "description": "Whether to switch the card into the nstreme mode",
+          "bool": true
+        },
+        {
+          "name": "enable-polling",
+          "description": "Whether to use polling for clients",
+          "bool": true
+        },
+        {
+          "name": "framer-limit",
+          "description": "Maximal frame size"
+        },
+        {
+          "name": "framer-policy",
+          "description": "The method how to combine frames"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "name",
+          "description": "Reference name of the interface"
+        }
+      ]
+    },
+    {
       "path": "/interface/wireless/nstreme-dual",
       "fields": [
         {
@@ -11543,6 +13888,108 @@
       ]
     },
     {
+      "path": "/iot/bluetooth",
+      "item": true,
+      "fields": [
+        {
+          "name": "antenna"
+        },
+        {
+          "name": "name",
+          "description": "string value"
+        },
+        {
+          "name": "random-static-address",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "offline"
+        },
+        {
+          "name": "public-address"
+        },
+        {
+          "name": "rx-acl"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "rx-errors"
+        },
+        {
+          "name": "rx-evt"
+        },
+        {
+          "name": "tx-acl"
+        },
+        {
+          "name": "tx-bytes"
+        },
+        {
+          "name": "tx-cmd"
+        },
+        {
+          "name": "tx-errors"
+        }
+      ],
+      "commands": [
+        "decode-ad",
+        "reset-counters"
+      ]
+    },
+    {
+      "path": "/iot/bluetooth/advertisers",
+      "item": true,
+      "fields": [
+        {
+          "name": "ad-structures"
+        },
+        {
+          "name": "channel-map",
+          "description": "37|38|39[,ChannelMap*]"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "legacy",
+          "bool": true
+        },
+        {
+          "name": "max-interval"
+        },
+        {
+          "name": "min-interval"
+        },
+        {
+          "name": "own-address-type",
+          "description": "Address type used in AdvA field"
+        },
+        {
+          "name": "phy"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "ad-size"
+        },
+        {
+          "name": "device"
+        }
+      ]
+    },
+    {
       "path": "/iot/bluetooth/advertisers/ad-structures",
       "fields": [
         {
@@ -11560,6 +14007,160 @@
       "readonly": [
         {
           "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/iot/bluetooth/peripheral-devices",
+      "item": true,
+      "fields": [
+        {
+          "name": "address",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        },
+        {
+          "name": "address-type"
+        },
+        {
+          "name": "mtik-key",
+          "description": "string value"
+        },
+        {
+          "name": "name",
+          "description": "string value"
+        },
+        {
+          "name": "persist",
+          "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "beacon-types"
+        },
+        {
+          "name": "eddy-battery-voltage"
+        },
+        {
+          "name": "eddy-eid"
+        },
+        {
+          "name": "eddy-instance"
+        },
+        {
+          "name": "eddy-namespace"
+        },
+        {
+          "name": "eddy-packet-count"
+        },
+        {
+          "name": "eddy-rssi-at-1m"
+        },
+        {
+          "name": "eddy-temperature"
+        },
+        {
+          "name": "eddy-tx-power"
+        },
+        {
+          "name": "eddy-uptime"
+        },
+        {
+          "name": "eddy-version"
+        },
+        {
+          "name": "ibeacon-major"
+        },
+        {
+          "name": "ibeacon-minor"
+        },
+        {
+          "name": "ibeacon-rssi-at-1m"
+        },
+        {
+          "name": "ibeacon-uuid"
+        },
+        {
+          "name": "last-data",
+          "description": "Advertisement data in hex format"
+        },
+        {
+          "name": "last-seen"
+        },
+        {
+          "name": "mtik-acc-x"
+        },
+        {
+          "name": "mtik-acc-y"
+        },
+        {
+          "name": "mtik-acc-z"
+        },
+        {
+          "name": "mtik-battery"
+        },
+        {
+          "name": "mtik-encrypted"
+        },
+        {
+          "name": "mtik-flags"
+        },
+        {
+          "name": "mtik-temperature"
+        },
+        {
+          "name": "mtik-uptime"
+        },
+        {
+          "name": "mtik-version"
+        },
+        {
+          "name": "rssi"
+        }
+      ]
+    },
+    {
+      "path": "/iot/bluetooth/scanners",
+      "item": true,
+      "fields": [
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "filter-duplicates",
+          "description": "Discard duplicate advertisements from the same advertiser"
+        },
+        {
+          "name": "filter-policy"
+        },
+        {
+          "name": "interval"
+        },
+        {
+          "name": "own-address-type",
+          "description": "Address type used in scan requests"
+        },
+        {
+          "name": "phy"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "window"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "device"
         }
       ]
     },
@@ -11589,6 +14190,140 @@
       "readonly": [
         {
           "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/iot/lora",
+      "item": true,
+      "fields": [
+        {
+          "name": "alt"
+        },
+        {
+          "name": "antenna"
+        },
+        {
+          "name": "antenna-gain"
+        },
+        {
+          "name": "channel-plan"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "forward",
+          "description": "crc-validation|dev-addr-validation|proprietary-traffic[,Forward*]"
+        },
+        {
+          "name": "gateway-id",
+          "description": "string value"
+        },
+        {
+          "name": "lat"
+        },
+        {
+          "name": "lbt-enabled",
+          "bool": true
+        },
+        {
+          "name": "listen-time"
+        },
+        {
+          "name": "long"
+        },
+        {
+          "name": "name",
+          "description": "string value, min length 1"
+        },
+        {
+          "name": "network"
+        },
+        {
+          "name": "rssi-threshold"
+        },
+        {
+          "name": "servers"
+        },
+        {
+          "name": "spoof-gps",
+          "bool": true
+        },
+        {
+          "name": "tx-immediate-delay-us"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "band"
+        },
+        {
+          "name": "firmware-id"
+        },
+        {
+          "name": "rx-packets"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "tx-packets"
+        },
+        {
+          "name": "tx-toa"
+        },
+        {
+          "name": "version"
+        }
+      ],
+      "commands": [
+        "reset-devices",
+        "send"
+      ]
+    },
+    {
+      "path": "/iot/lora/channels",
+      "item": true,
+      "fields": [
+        {
+          "name": "bandwidth"
+        },
+        {
+          "name": "datarate"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "freq-off"
+        },
+        {
+          "name": "radio"
+        },
+        {
+          "name": "spread-factor"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "freq"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "type"
         }
       ]
     },
@@ -11639,6 +14374,43 @@
       "readonly": [
         {
           "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/iot/lora/radios",
+      "item": true,
+      "fields": [
+        {
+          "name": "center-freq"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "tx-freq-max"
+        },
+        {
+          "name": "tx-freq-min"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "rssi-off"
+        },
+        {
+          "name": "tx-enabled"
+        },
+        {
+          "name": "type"
         }
       ]
     },
@@ -11910,6 +14682,38 @@
         {
           "name": "token-refresh-handicap"
         }
+      ]
+    },
+    {
+      "path": "/iot/wiliot/servers",
+      "item": true,
+      "fields": [
+        {
+          "name": "address",
+          "description": "string value, min length 1"
+        },
+        {
+          "name": "certificate"
+        },
+        {
+          "name": "name",
+          "description": "string value, min length 1"
+        },
+        {
+          "name": "port"
+        },
+        {
+          "name": "ssl",
+          "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
+      ],
+      "commands": [
+        "defaults"
       ]
     },
     {
@@ -14551,6 +17355,42 @@
       ]
     },
     {
+      "path": "/ip/firewall/service-port",
+      "item": true,
+      "fields": [
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "ports",
+          "description": "Port number"
+        },
+        {
+          "name": "sip-direct-media",
+          "bool": true
+        },
+        {
+          "name": "sip-timeout",
+          "description": "time interval",
+          "duration": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "name",
+          "description": "The name of the port"
+        }
+      ]
+    },
+    {
       "path": "/ip/hotspot",
       "fields": [
         {
@@ -14777,6 +17617,30 @@
         {
           "name": "default",
           "description": "Default profile"
+        }
+      ]
+    },
+    {
+      "path": "/ip/hotspot/service-port",
+      "item": true,
+      "fields": [
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "ports",
+          "description": "List of ports for this service"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "name",
+          "description": "The name of the service"
         }
       ]
     },
@@ -15269,6 +18133,35 @@
         {
           "name": "about"
         }
+      ]
+    },
+    {
+      "path": "/ip/ipsec/key/rsa",
+      "item": true,
+      "fields": [
+        {
+          "name": "name",
+          "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "key-size"
+        },
+        {
+          "name": "private-key"
+        },
+        {
+          "name": "rsa"
+        }
+      ],
+      "commands": [
+        "export-pub-key",
+        "generate-key",
+        "import"
       ]
     },
     {
@@ -16009,6 +18902,32 @@
       ]
     },
     {
+      "path": "/ip/pool/used",
+      "item": true,
+      "fields": [
+        {
+          "name": "address",
+          "description": "A.B.C.D (IP address)"
+        },
+        {
+          "name": "info",
+          "description": "string value"
+        },
+        {
+          "name": "owner",
+          "description": "string value"
+        },
+        {
+          "name": "pool"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
+      ]
+    },
+    {
       "path": "/ip/proxy",
       "singleton": true,
       "fields": [
@@ -16183,6 +19102,45 @@
       "commands": [
         "reset-counters",
         "reset-counters-all"
+      ]
+    },
+    {
+      "path": "/ip/proxy/connections",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "client"
+        },
+        {
+          "name": "dst-address"
+        },
+        {
+          "name": "last-protocol"
+        },
+        {
+          "name": "rx-bytes"
+        },
+        {
+          "name": "server"
+        },
+        {
+          "name": "src-address"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "tx-bytes"
+        }
       ]
     },
     {
@@ -16377,6 +19335,71 @@
       ],
       "commands": [
         "check"
+      ]
+    },
+    {
+      "path": "/ip/service",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "address",
+          "description": "IP address from which the service is accessible"
+        },
+        {
+          "name": "available-from"
+        },
+        {
+          "name": "certificate"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        },
+        {
+          "name": "max-sessions"
+        },
+        {
+          "name": "port",
+          "description": "Port for specific IP service"
+        },
+        {
+          "name": "tls-version"
+        },
+        {
+          "name": "vrf"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "connection"
+        },
+        {
+          "name": "container"
+        },
+        {
+          "name": "invalid"
+        },
+        {
+          "name": "local"
+        },
+        {
+          "name": "name",
+          "description": "Name of the IP service"
+        },
+        {
+          "name": "netns"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "remote"
+        }
       ]
     },
     {
@@ -16662,6 +19685,40 @@
       "readonly": [
         {
           "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/ip/socks/connections",
+      "item": true,
+      "fields": [
+        {
+          "name": "dst-address",
+          "description": "Server's IP address"
+        },
+        {
+          "name": "rx",
+          "description": "Bytes received"
+        },
+        {
+          "name": "src-address",
+          "description": "Client's IP address"
+        },
+        {
+          "name": "tx",
+          "description": "Bytes transmitted"
+        },
+        {
+          "name": "type",
+          "description": "Connection type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "user"
         }
       ]
     },
@@ -19767,6 +22824,62 @@
       ]
     },
     {
+      "path": "/port",
+      "item": true,
+      "fields": [
+        {
+          "name": "baud-rate",
+          "description": "Baud rate (bits/s)"
+        },
+        {
+          "name": "data-bits",
+          "description": "Number of bits for data"
+        },
+        {
+          "name": "flow-control",
+          "description": "Type of flow control"
+        },
+        {
+          "name": "latency-timer"
+        },
+        {
+          "name": "name",
+          "description": "New port name"
+        },
+        {
+          "name": "parity",
+          "description": "Parity"
+        },
+        {
+          "name": "stop-bits",
+          "description": "Number of bits for control"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "channels"
+        },
+        {
+          "name": "device"
+        },
+        {
+          "name": "inactive",
+          "description": "Inactive port"
+        },
+        {
+          "name": "line-state",
+          "description": "The name of signal"
+        },
+        {
+          "name": "used-by",
+          "description": "Shows the user of the port"
+        }
+      ]
+    },
+    {
       "path": "/port/remote-access",
       "fields": [
         {
@@ -20095,6 +23208,31 @@
         },
         {
           "name": "last-logged-out"
+        }
+      ]
+    },
+    {
+      "path": "/queue/interface",
+      "item": true,
+      "fields": [
+        {
+          "name": "queue",
+          "description": "Queue type which will be used for the interface"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-queue"
+        },
+        {
+          "name": "default-queue"
+        },
+        {
+          "name": "interface",
+          "description": "Interface name"
         }
       ]
     },
@@ -21912,6 +25050,85 @@
       ]
     },
     {
+      "path": "/routing/isis/interface",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "hello-interval"
+        },
+        {
+          "name": "instance"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "l1.csnp-interval"
+        },
+        {
+          "name": "l1.hello-dr-interval"
+        },
+        {
+          "name": "l1.hello-interval"
+        },
+        {
+          "name": "l1.hello-multiplier"
+        },
+        {
+          "name": "l1.metric"
+        },
+        {
+          "name": "l1.passive"
+        },
+        {
+          "name": "l1.priority"
+        },
+        {
+          "name": "l1.psnp-interval"
+        },
+        {
+          "name": "l2.csnp-interval"
+        },
+        {
+          "name": "l2.hello-dr-interval"
+        },
+        {
+          "name": "l2.hello-interval"
+        },
+        {
+          "name": "l2.hello-multiplier"
+        },
+        {
+          "name": "l2.metric"
+        },
+        {
+          "name": "l2.passive"
+        },
+        {
+          "name": "l2.priority"
+        },
+        {
+          "name": "l2.psnp-interval"
+        },
+        {
+          "name": "ptp"
+        },
+        {
+          "name": "ptp.3way-state"
+        },
+        {
+          "name": "ptp.usage",
+          "description": "l1|l2[,PtpUsage*]"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        }
+      ]
+    },
+    {
       "path": "/routing/isis/interface-template",
       "ordered": true,
       "fields": [
@@ -22016,6 +25233,76 @@
         },
         {
           "name": "inactive"
+        }
+      ]
+    },
+    {
+      "path": "/routing/isis/lsp",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "age"
+        },
+        {
+          "name": "body",
+          "description": "string value"
+        },
+        {
+          "name": "checksum"
+        },
+        {
+          "name": "instance"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "lsp-id",
+          "description": "string value"
+        },
+        {
+          "name": "sequence"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "inactive"
+        }
+      ]
+    },
+    {
+      "path": "/routing/isis/neighbor",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "instance"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "level-type"
+        },
+        {
+          "name": "snpa",
+          "description": "AB[:|-|.]CD[:|-|.]EF[:|-|.]GH[:|-|.]IJ[:|-|.]KL (MAC address)"
+        },
+        {
+          "name": "srcid",
+          "description": "string value"
+        },
+        {
+          "name": "state"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },
@@ -22344,6 +25631,70 @@
         },
         {
           "name": "inactive"
+        }
+      ]
+    },
+    {
+      "path": "/routing/ospf/neighbor",
+      "item": true,
+      "dynamic": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "address"
+        },
+        {
+          "name": "adjacency"
+        },
+        {
+          "name": "area"
+        },
+        {
+          "name": "bdr"
+        },
+        {
+          "name": "db-summaries"
+        },
+        {
+          "name": "dr"
+        },
+        {
+          "name": "instance"
+        },
+        {
+          "name": "interface"
+        },
+        {
+          "name": "ls-requests"
+        },
+        {
+          "name": "ls-retransmits"
+        },
+        {
+          "name": "priority"
+        },
+        {
+          "name": "router-id"
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "state-changes"
+        },
+        {
+          "name": "timeout"
+        },
+        {
+          "name": "virtual"
         }
       ]
     },
@@ -22792,6 +26143,290 @@
       "readonly": [
         {
           "name": "about"
+        }
+      ]
+    },
+    {
+      "path": "/routing/route",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "disabled",
+          "description": "Defines whether item is ignored or used",
+          "bool": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active"
+        },
+        {
+          "name": "afi"
+        },
+        {
+          "name": "belongs-to"
+        },
+        {
+          "name": "bgp"
+        },
+        {
+          "name": "bgp-mpls-vpn"
+        },
+        {
+          "name": "bgp-net"
+        },
+        {
+          "name": "bgp.aggregator"
+        },
+        {
+          "name": "bgp.as-path"
+        },
+        {
+          "name": "bgp.atomic-aggregate"
+        },
+        {
+          "name": "bgp.cluster-list"
+        },
+        {
+          "name": "bgp.communities"
+        },
+        {
+          "name": "bgp.esi"
+        },
+        {
+          "name": "bgp.ext-communities"
+        },
+        {
+          "name": "bgp.igp-metric"
+        },
+        {
+          "name": "bgp.large-communities"
+        },
+        {
+          "name": "bgp.local-pref"
+        },
+        {
+          "name": "bgp.med"
+        },
+        {
+          "name": "bgp.nexthop"
+        },
+        {
+          "name": "bgp.origin"
+        },
+        {
+          "name": "bgp.originator-id"
+        },
+        {
+          "name": "bgp.otc"
+        },
+        {
+          "name": "bgp.out-nexthop"
+        },
+        {
+          "name": "bgp.pmsi"
+        },
+        {
+          "name": "bgp.session"
+        },
+        {
+          "name": "bgp.unknown"
+        },
+        {
+          "name": "bgp.weight"
+        },
+        {
+          "name": "blackhole"
+        },
+        {
+          "name": "check-gateway"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "contribution"
+        },
+        {
+          "name": "debug.fwp-ptr"
+        },
+        {
+          "name": "debug.input.ptr"
+        },
+        {
+          "name": "debug.input.raw"
+        },
+        {
+          "name": "debug.input.refs"
+        },
+        {
+          "name": "debug.input.size"
+        },
+        {
+          "name": "debug.merge.ptr"
+        },
+        {
+          "name": "debug.merge.raw"
+        },
+        {
+          "name": "debug.merge.refs"
+        },
+        {
+          "name": "debug.merge.size"
+        },
+        {
+          "name": "debug.route-ptr"
+        },
+        {
+          "name": "dhcp"
+        },
+        {
+          "name": "distance"
+        },
+        {
+          "name": "dst-address"
+        },
+        {
+          "name": "ecmp"
+        },
+        {
+          "name": "evpn"
+        },
+        {
+          "name": "filtered"
+        },
+        {
+          "name": "gateway"
+        },
+        {
+          "name": "hoplimit"
+        },
+        {
+          "name": "hw-offloaded"
+        },
+        {
+          "name": "immediate-gw"
+        },
+        {
+          "name": "isis"
+        },
+        {
+          "name": "isis.metric"
+        },
+        {
+          "name": "isis.type"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "ldp-address"
+        },
+        {
+          "name": "ldp-mapping"
+        },
+        {
+          "name": "ldp.label"
+        },
+        {
+          "name": "ldp.peer-id"
+        },
+        {
+          "name": "local-address"
+        },
+        {
+          "name": "modem"
+        },
+        {
+          "name": "mpls.in-label"
+        },
+        {
+          "name": "mpls.labels"
+        },
+        {
+          "name": "mpls.out-label"
+        },
+        {
+          "name": "mtu"
+        },
+        {
+          "name": "nexthop-id"
+        },
+        {
+          "name": "ospf"
+        },
+        {
+          "name": "ospf.metric"
+        },
+        {
+          "name": "ospf.tag"
+        },
+        {
+          "name": "ospf.type"
+        },
+        {
+          "name": "pref-src"
+        },
+        {
+          "name": "rip"
+        },
+        {
+          "name": "rip.metric"
+        },
+        {
+          "name": "rip.tag"
+        },
+        {
+          "name": "route-cost"
+        },
+        {
+          "name": "route-distinguisher"
+        },
+        {
+          "name": "routing-table"
+        },
+        {
+          "name": "rpki"
+        },
+        {
+          "name": "scope"
+        },
+        {
+          "name": "slaac"
+        },
+        {
+          "name": "static"
+        },
+        {
+          "name": "target-scope"
+        },
+        {
+          "name": "total-cost"
+        },
+        {
+          "name": "unreachable"
+        },
+        {
+          "name": "ve-block-offset"
+        },
+        {
+          "name": "ve-block-size"
+        },
+        {
+          "name": "ve-id"
+        },
+        {
+          "name": "vpn"
+        },
+        {
+          "name": "vrf-interface"
         }
       ]
     },
@@ -23771,6 +27406,38 @@
       ]
     },
     {
+      "path": "/system/resource/irq",
+      "item": true,
+      "fields": [
+        {
+          "name": "cpu"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "active-cpu"
+        },
+        {
+          "name": "count"
+        },
+        {
+          "name": "irq"
+        },
+        {
+          "name": "per-cpu-count"
+        },
+        {
+          "name": "read-only"
+        },
+        {
+          "name": "users"
+        }
+      ]
+    },
+    {
       "path": "/system/routerboard/mode-button",
       "singleton": true,
       "fields": [
@@ -24020,6 +27687,68 @@
       ],
       "commands": [
         "run"
+      ]
+    },
+    {
+      "path": "/system/script/environment",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "value",
+          "description": "string value"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "name"
+        }
+      ]
+    },
+    {
+      "path": "/system/script/job",
+      "item": true,
+      "fields": [
+        {
+          "name": "comment",
+          "description": "Short description of the item"
+        },
+        {
+          "name": "started",
+          "description": "The script that is already started"
+        },
+        {
+          "name": "type"
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
+        },
+        {
+          "name": "owner",
+          "description": "User's name who created the script"
+        },
+        {
+          "name": "parent"
+        },
+        {
+          "name": "policy",
+          "description": "The name of the specific policy"
+        },
+        {
+          "name": "script",
+          "description": "Name of the script"
+        },
+        {
+          "name": "trace"
+        }
       ]
     },
     {
@@ -24409,6 +28138,30 @@
         {
           "name": "enabled",
           "bool": true
+        }
+      ]
+    },
+    {
+      "path": "/tool/mac-server/sessions",
+      "item": true,
+      "fields": [
+        {
+          "name": "interface",
+          "description": "Interface the client is connected to"
+        },
+        {
+          "name": "src-address",
+          "description": "MAC address the client is connected from"
+        },
+        {
+          "name": "uptime",
+          "description": "How long the client is connected to the server",
+          "duration": true
+        }
+      ],
+      "readonly": [
+        {
+          "name": "about"
         }
       ]
     },

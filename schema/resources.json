@@ -75,6 +75,97 @@
       ]
     },
     {
+      "menu": "/certificate",
+      "pattern": "list",
+      "name": "certificate",
+      "description": "Create a certificate on the router and sign it with its own key. The private key never leaves the router. Changing any setting replaces the certificate.",
+      "after_add": {"command": "sign", "argument": "number"},
+      "fields": [
+        {"name": "name", "required": true, "replace": true, "description": "Certificate name, used by services such as routeros_ip_service."},
+        {"name": "common-name", "required": true, "replace": true},
+        {"name": "subject-alt-name", "loose": true, "replace": true, "description": "For example DNS:router.example,IP:192.0.2.1."},
+        {"name": "key-usage", "loose": true, "replace": true, "normalize": "set", "validate": ["self-signed-usage"], "description": "Comma-separated key usages. Include key-cert-sign, because the certificate signs itself. Omit for the RouterOS default, which includes it."},
+        {"name": "days-valid", "loose": true, "replace": true},
+        {"name": "key-size", "loose": true, "replace": true},
+        {"name": "digest-algorithm", "loose": true, "replace": true},
+        {"name": "organization", "loose": true, "replace": true},
+        {"name": "unit", "loose": true, "replace": true},
+        {"name": "locality", "loose": true, "replace": true},
+        {"name": "state", "loose": true, "replace": true},
+        {"name": "country", "loose": true, "replace": true},
+        {"name": "fingerprint", "computed": true, "present": true, "description": "SHA-256 fingerprint of the signed certificate."},
+        {"name": "invalid-after", "computed": true, "description": "End of the validity period."}
+      ]
+    },
+    {
+      "menu": "/ip/firewall/mangle",
+      "pattern": "ordered-list",
+      "name": "ip_firewall_mangle",
+      "description": "Manage an IPv4 mangle rule, for example to mark connections that a later NAT rule matches with connection_mark. Rules default to disabled.",
+      
+      "checks": ["ports-need-protocol"],
+      "fields": [
+        {"name": "chain", "required": true},
+        {"name": "action", "required": true},
+        {"name": "in-interface", "loose": true},
+        {"name": "out-interface", "loose": true},
+        {"name": "src-address", "loose": true, "normalize": "prefix"},
+        {"name": "dst-address", "loose": true, "normalize": "prefix"},
+        {"name": "protocol", "loose": true},
+        {"name": "src-port", "loose": true},
+        {"name": "dst-port", "loose": true},
+        {"name": "connection-state", "loose": true, "normalize": "state-set", "values": ["established", "related", "new", "invalid", "untracked"]},
+        {"name": "connection-nat-state", "loose": true, "normalize": "state-set", "values": ["srcnat", "dstnat"]},
+        {"name": "connection-mark", "loose": true},
+        {"name": "new-connection-mark", "loose": true},
+        {"name": "passthrough", "loose": true, "normalize": "yes-no", "values": ["yes", "no"]},
+        {"name": "comment", "loose": true},
+        {"name": "disabled", "default": "yes", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/ip/service",
+      "pattern": "item",
+      "name": "ip_service",
+      "description": "Manage the settings of one RouterOS service, such as www-ssl or api-ssl. The service is adopted by name and never added or removed; destroying the resource leaves its settings unchanged.",
+      "fields": [
+        {"name": "name", "role": "key", "description": "Service name, for example www-ssl."},
+        {"name": "port", "loose": true},
+        {"name": "available-from", "loose": true, "normalize": "prefix-set", "description": "Comma-separated prefixes allowed to connect. Empty allows every address. Older RouterOS versions call it address."},
+        {"name": "certificate", "loose": true, "description": "Certificate name for TLS services."},
+        {"name": "tls-version", "loose": true},
+        {"name": "max-sessions", "loose": true},
+        {"name": "vrf", "loose": true},
+        {"name": "disabled", "loose": true, "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
+      "menu": "/user",
+      "pattern": "list",
+      "name": "user",
+      "description": "Manage a RouterOS user. The password is write-only. The provider account needs the policy right.",
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "group", "required": true},
+        {"name": "address", "loose": true, "normalize": "prefix-set", "description": "Comma-separated prefixes the user may log in from. Empty allows every address."},
+        {"name": "comment", "loose": true},
+        {"name": "disabled", "default": "no", "normalize": "yes-no", "values": ["yes", "no"]},
+        {"name": "password", "write_only": true, "required": true, "attribute": "password_wo", "description": "User password."}
+      ]
+    },
+    {
+      "menu": "/user/group",
+      "pattern": "list",
+      "name": "user_group",
+      "description": "Manage a RouterOS user group. The provider account needs the policy right.",
+      "fields": [
+        {"name": "name", "required": true},
+        {"name": "policy", "required": true, "normalize": "policy-set", "values": ["api", "ftp", "local", "password", "policy", "read", "reboot", "rest-api", "romon", "sensitive", "sniff", "ssh", "telnet", "test", "web", "winbox", "write"], "description": "Comma-separated granted policies, for example read,write,rest-api. Policies that are not listed are denied."},
+        {"name": "skin", "loose": true},
+        {"name": "comment", "loose": true}
+      ]
+    },
+    {
       "menu": "/ip/dhcp-server/lease",
       "pattern": "list",
       "name": "dhcp_lease",
@@ -227,6 +318,7 @@
         {"name": "src-port"},
         {"name": "dst-port"},
         {"name": "to-ports"},
+        {"name": "connection-mark"},
         {"name": "comment"},
         {"name": "disabled", "default": "yes", "normalize": "yes-no", "values": ["yes", "no"]}
       ]

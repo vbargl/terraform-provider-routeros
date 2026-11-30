@@ -17,18 +17,34 @@ resource "routeros_nat_rule" "dst" {
   comment      = "suite:dst"
 }
 
+# Marks connections that the dst-nat rule translates, for the src-nat rule.
+resource "routeros_ip_firewall_mangle" "ingress" {
+  chain               = "prerouting"
+  action              = "mark-connection"
+  in_interface        = routeros_wireguard_interface.vpn.name
+  dst_address         = "172.23.0.2/32"
+  protocol            = "tcp"
+  dst_port            = "443"
+  connection_state    = "new"
+  new_connection_mark = "suite-ingress"
+  passthrough         = "yes"
+  disabled            = "no"
+  comment             = ["created", "updated", "outside"][local.step]
+}
+
 resource "routeros_nat_rule" "src" {
-  chain         = "srcnat"
-  action        = "src-nat"
-  out_interface = routeros_wireguard_interface.vpn.name
-  src_address   = "172.23.0.0/16"
-  dst_address   = "172.27.27.9/32"
-  protocol      = "tcp"
-  dst_port      = "443"
-  to_addresses  = "172.27.27.2"
-  to_ports      = ["", "443", "8443"][local.step]
-  disabled      = "no"
-  comment       = "suite:src"
+  chain           = "srcnat"
+  action          = "src-nat"
+  out_interface   = routeros_wireguard_interface.vpn.name
+  src_address     = "172.23.0.0/16"
+  dst_address     = "172.27.27.9/32"
+  protocol        = "tcp"
+  dst_port        = "443"
+  to_addresses    = "172.27.27.2"
+  to_ports        = ["", "443", "8443"][local.step]
+  connection_mark = routeros_ip_firewall_mangle.ingress.new_connection_mark
+  disabled        = "no"
+  comment         = "suite:src"
 }
 
 resource "routeros_firewall_rule" "deny" {

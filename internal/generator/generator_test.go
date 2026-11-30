@@ -14,9 +14,12 @@ func TestExtractAndSelect(t *testing.T) {
 	for _, menu := range schema.Menus {
 		paths = append(paths, menu.Path)
 	}
-	// Fixed item lists are skipped.
-	if !reflect.DeepEqual(paths, []string{"/interface/tunnel", "/ip/dns", "/ip/dns/static", "/user"}) {
+	if !reflect.DeepEqual(paths, []string{"/interface/ethernet", "/interface/tunnel", "/ip/dns", "/ip/dns/static", "/user"}) {
 		t.Fatalf("unexpected menus: %v", paths)
+	}
+	// Fixed item lists have only set.
+	if ethernet := schema.Menus[0]; !ethernet.Item || len(ethernet.Fields) != 0 {
+		t.Fatalf("fixed item list: %+v", ethernet)
 	}
 	if _, err := extract("7.26", nil, []string{"testdata/dump.json"}); err == nil {
 		t.Fatal("expected a version mismatch")
@@ -142,6 +145,30 @@ func TestLifecycleNeedsCommandsAndFlags(t *testing.T) {
 		{Menu: "/container", Pattern: "lifecycle", Fields: fields},
 		{Menu: "/container", Pattern: "list", Lifecycle: &good, Fields: fields},
 		{Menu: "/container", Pattern: "lifecycle", Lifecycle: &good, Fields: []Override{{Name: "name", List: true}}},
+	} {
+		if _, err := selectMenus(schema, []Resource{entry}); err == nil {
+			t.Errorf("expected %+v to be rejected", entry)
+		}
+	}
+}
+
+func TestItemAndAfterAddRules(t *testing.T) {
+	schema := &Schema{Version: "7.25.2", Menus: []Menu{
+		{Path: "/ip/service", Item: true, Fields: []Field{{Name: "port"}}, ReadOnly: []Field{{Name: "name"}}},
+		{Path: "/certificate", Fields: []Field{{Name: "name"}}, Commands: []string{"sign"}},
+	}}
+	ok := []Resource{
+		{Menu: "/ip/service", Pattern: "item", Fields: []Override{{Name: "name", Role: "key"}, {Name: "port", Loose: true}}},
+		{Menu: "/certificate", Pattern: "list", AfterAdd: &Command{Command: "sign", Argument: "number"}, Fields: []Override{{Name: "name", Required: true}}},
+	}
+	if _, err := selectMenus(schema, ok); err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range []Resource{
+		{Menu: "/ip/service", Pattern: "item", Fields: []Override{{Name: "port", Loose: true}}},
+		{Menu: "/ip/service", Pattern: "list", Fields: []Override{{Name: "port", Loose: true}}},
+		{Menu: "/certificate", Pattern: "list", AfterAdd: &Command{Command: "sign"}, Fields: []Override{{Name: "name", Required: true}}},
+		{Menu: "/certificate", Pattern: "list", AfterAdd: &Command{Command: "renew", Argument: "number"}, Fields: []Override{{Name: "name", Required: true}}},
 	} {
 		if _, err := selectMenus(schema, []Resource{entry}); err == nil {
 			t.Errorf("expected %+v to be rejected", entry)
