@@ -12,11 +12,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
-func configFixture(t *testing.T) (*containerConfig, *[][]string, map[string]string) {
+func configFixture(t *testing.T) (*generatedObject, *[][]string, map[string]string) {
 	t.Helper()
 	row := map[string]string{"registry-url": "", "username": "", "tmpdir": "", "layer-dir": ""}
 	var commands [][]string
-	r := &containerConfig{client: runFunc(func(_ context.Context, command ...string) ([]map[string]string, string, error) {
+	r := &generatedObject{generatedMenu: testDefinition(t, "container_config"), client: runFunc(func(_ context.Context, command ...string) ([]map[string]string, string, error) {
 		commands = append(commands, command)
 		switch command[0] {
 		case "/container/config/print":
@@ -120,7 +120,7 @@ func TestContainerConfigLeavesOmittedFieldsAndRouterOnDestroy(t *testing.T) {
 }
 
 func TestContainerConfigRequiresPasswordVersion(t *testing.T) {
-	r := &containerConfig{}
+	r := &generatedObject{generatedMenu: testDefinition(t, "container_config")}
 	plan := resourcePlan(t, r, map[string]string{"password_wo": "secret"})
 	resp := resource.ValidateConfigResponse{}
 	r.ValidateConfig(t.Context(), resource.ValidateConfigRequest{Config: tfsdk.Config(plan)}, &resp)

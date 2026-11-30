@@ -82,9 +82,27 @@ func TestStrictOverrides(t *testing.T) {
 		{{Name: "name", Computed: true}},
 		{{Name: "name", Required: true, Default: "x"}},
 		{{Name: "name"}, {Name: "name"}},
+		{{Name: "ipsec-secret", WriteOnly: true}},
+		{{Name: "name", Loose: true, Required: true}},
 	} {
 		if _, err := selectMenus(schema, []Resource{{Menu: "/interface/tunnel", Pattern: "list", Fields: fields}}); err == nil {
 			t.Errorf("expected %+v to be rejected", fields)
 		}
+	}
+}
+
+func TestWriteOnlySecretNeedsItsOwnAttribute(t *testing.T) {
+	schema, err := extract("7.25.2", nil, []string{"testdata/dump.json"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	menus, err := selectMenus(schema, []Resource{{Menu: "/interface/tunnel", Pattern: "list", Fields: []Override{
+		{Name: "name", Loose: true}, {Name: "ipsec-secret", WriteOnly: true, Attribute: "ipsec_secret_wo"},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(menus[0].Attrs, []string{"name", "ipsec_secret_wo"}) {
+		t.Fatalf("unexpected attributes: %v", menus[0].Attrs)
 	}
 }

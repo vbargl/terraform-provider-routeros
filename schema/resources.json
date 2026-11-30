@@ -6,6 +6,21 @@
     {"menu": "/ip/firewall/filter", "pattern": "ordered-list"},
     {"menu": "/system/identity", "pattern": "settings"},
     {
+      "menu": "/container/config",
+      "pattern": "settings",
+      "name": "container_config",
+      "id": "container-config",
+      "description": "Manage the /container/config singleton. Destroying it only removes it from state; the router keeps its settings.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "registry-url", "loose": true, "description": "Registry for remote_image, for example https://registry.example.net. Omit to leave the router's value unmanaged."},
+        {"name": "username", "loose": true, "description": "Registry user. Omit to leave the router's value unmanaged."},
+        {"name": "tmpdir", "loose": true, "normalize": "leading-slash", "description": "Directory for image downloads, for example a tmpfs disk on routers with little flash. A leading slash is optional. Omit to leave the router's value unmanaged."},
+        {"name": "layer-dir", "loose": true, "normalize": "leading-slash", "description": "Directory for shared image layers. A leading slash is optional. Omit to leave the router's value unmanaged."},
+        {"name": "password", "write_only": true, "attribute": "password_wo", "description": "Registry password or token."}
+      ]
+    },
+    {
       "menu": "/ip/dhcp-server/lease",
       "pattern": "list",
       "name": "dhcp_lease",
