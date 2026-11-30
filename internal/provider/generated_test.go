@@ -141,7 +141,7 @@ func TestGeneratedDNSRecordLifecycle(t *testing.T) {
 	if !slices.Equal(writes[0], []string{"/ip/dns/static/add", "=address=172.23.0.2", "=comment=console:kanzo-dns", "=name=kanzo.example", "=ttl=5m", "=type=A"}) {
 		t.Fatalf("add sent unexpected words: %v", writes[0])
 	}
-	for attr, want := range map[string]string{"id": "*1", "type": "A", "disabled": "false", "cname": "", "ttl": "5m"} {
+	for attr, want := range map[string]string{"id": "*1", "type": "A", "disabled": "no", "match_subdomain": "no", "cname": "", "ttl": "5m"} {
 		var got types.String
 		created.State.GetAttribute(t.Context(), path.Root(attr), &got)
 		if got.ValueString() != want || got.IsUnknown() {

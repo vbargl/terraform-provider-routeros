@@ -185,6 +185,9 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 			value = before.ValueString()
 		case known && f.normalize(value) == f.normalize(before.ValueString()):
 			value = before.ValueString()
+		case f.kind == boolField:
+			// The API reports true and false; configurations use yes and no.
+			value = f.normalize(value)
 		}
 		diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr), types.StringValue(value))...)
 	}
