@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 
@@ -59,6 +60,10 @@ type generatedField struct {
 	validate   []string
 	// present requires a computed value on every read.
 	present bool
+	// replace requires replacement when the value changes.
+	replace bool
+	// list is a list of names, sent comma-separated, compared regardless of order.
+	list bool
 }
 
 // pattern is the behavior a generated resource shares with other menus.
@@ -73,6 +78,8 @@ const (
 	settingsPattern
 	// ownedGroupPattern owns every entry with one group name, keyed by a field.
 	ownedGroupPattern
+	// lifecyclePattern is a list object with a run state changed by commands.
+	lifecyclePattern
 )
 
 // generatedMenu describes a resource derived from the RouterOS command tree.
@@ -84,9 +91,10 @@ type generatedMenu struct {
 	// optional fields are always sent; optional ones have defaults.
 	strict bool
 	// id is the fixed state ID of a settings resource.
-	id     string
-	checks []string
-	fields []generatedField
+	id        string
+	checks    []string
+	lifecycle *lifecycleSpec
+	fields    []generatedField
 }
 
 func (m generatedMenu) ordered() bool   { return m.pattern == orderedListPattern }
@@ -162,20 +170,25 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 	}
 	for _, f := range r.fields {
 		description := strings.TrimSpace(f.description + " RouterOS property " + f.field + ".")
-		switch f.mode {
-		case requiredField:
-			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description}
-		case optionalField:
-			attributes[f.attr] = schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(f.defaultValue), Description: description}
-		case writeOnlyField:
+		switch {
+		case f.list:
+			attributes[f.attr] = listAttribute(f, description)
+		case f.mode == requiredField:
+			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description, PlanModifiers: stringModifiers(f, nil)}
+		case f.mode == optionalField:
+			attributes[f.attr] = schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(f.defaultValue), Description: description,
+				PlanModifiers: stringModifiers(f, nil)}
+		case f.mode == writeOnlyField:
 			attributes[f.attr] = schema.StringAttribute{Optional: true, Sensitive: true, WriteOnly: true,
 				Description: f.description + " Write-only: never stored in plan or state. Sent on create and whenever " + f.attr + "_version changes."}
 			attributes[f.attr+"_version"] = schema.StringAttribute{Optional: true,
 				Description: "Change this value to send " + f.attr + " again, for example after rotating it."}
 		default:
-			attributes[f.attr] = schema.StringAttribute{Optional: f.mode == looseField, Computed: true, PlanModifiers: keep, Description: description}
+			attributes[f.attr] = schema.StringAttribute{Optional: f.mode == looseField, Computed: true, Description: description,
+				PlanModifiers: stringModifiers(f, []planmodifier.String{stringplanmodifier.UseStateForUnknown()})}
 		}
 	}
+	r.lifecycleSchema(attributes)
 	if r.ordered() {
 		attributes["place_before"] = schema.StringAttribute{Optional: true, Description: "ID of an object that must appear later in the same menu. Omit to leave position unmanaged."}
 	}
@@ -238,6 +251,9 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 		return nil, errors.New("expected a RouterOS object ID")
 	}
 	fields = append([]string{".id"}, fields...)
+	if r.lifecycle != nil {
+		fields = append(fields, r.lifecycle.flags...)
+	}
 	if r.dynamic {
 		fields = append(fields, "dynamic")
 	}
@@ -283,6 +299,10 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior objectAttributes, id string, row map[string]string, planned map[string]bool, diagnostics *diag.Diagnostics) {
 	diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
 	for _, f := range r.fields {
+		if f.list {
+			storeList(ctx, state, prior, f, row, diagnostics)
+			continue
+		}
 		if f.mode == writeOnlyField {
 			var version types.String
 			diagnostics.Append(prior.GetAttribute(ctx, path.Root(f.attr+"_version"), &version)...)
@@ -295,7 +315,12 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 		known := !before.IsNull() && !before.IsUnknown()
 		value, present := row[f.field]
 		switch {
-		case f.mode != looseField && f.mode != writeOnlyField:
+		case f.mode != looseField && compareOnlyNormalizers[f.normalizer]:
+			// The normalized form only compares; state keeps the router spelling.
+			if known && f.normalize(value) == f.normalize(before.ValueString()) {
+				value = before.ValueString()
+			}
+		case f.mode != looseField:
 			value = f.normalize(value)
 			if known && value == f.normalize(before.ValueString()) {
 				value = before.ValueString()
@@ -324,6 +349,7 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 		}
 		diagnostics.Append(state.SetAttribute(ctx, path.Root("place_before"), anchor)...)
 	}
+	r.storeLifecycle(ctx, state, row, diagnostics)
 }
 
 func (r *generatedObject) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -409,6 +435,18 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			}
 			continue
 		}
+		if f.list {
+			value, names := list(ctx, config, f, diagnostics)
+			if value.IsNull() || value.IsUnknown() {
+				omitted[f.attr] = true
+				continue
+			}
+			values[f.field] = strings.Join(names, ",")
+			if (command == "add" && len(names) > 0) || (command == "set" && !sameNames(names, splitList(current[f.field]))) {
+				words = append(words, "="+f.field+"="+values[f.field])
+			}
+			continue
+		}
 		// Strict values come from the plan, which includes defaults. Loose
 		// values come from the configuration: the plan also carries values
 		// of omitted attributes from state.
@@ -491,6 +529,12 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			// Keep a known binding if the subsequent read fails.
 			diagnostics.Append(state.Set(ctx, plan.Raw)...)
 			for _, f := range r.fields {
+				if f.list {
+					if value, _ := list(ctx, plan, f, diagnostics); value.IsUnknown() {
+						diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr), types.ListNull(types.StringType))...)
+					}
+					continue
+				}
 				var value types.String
 				diagnostics.Append(plan.GetAttribute(ctx, path.Root(f.attr), &value)...)
 				if value.IsUnknown() {
@@ -498,6 +542,18 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 				}
 			}
 			diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
+			if r.lifecycle != nil {
+				// Keep the binding even if preparation fails, so Terraform taints the object instead of losing it.
+				diagnostics.Append(state.SetAttribute(ctx, path.Root("state"), types.StringValue("unknown"))...)
+				if r.afterAdd(ctx, id, plan, diagnostics); diagnostics.HasError() {
+					return
+				}
+			}
+		}
+	}
+	if r.lifecycle != nil && command == "set" {
+		if r.afterSet(ctx, id, plan, current, diagnostics); diagnostics.HasError() {
+			return
 		}
 	}
 	// An object that should be disabled, or whose state is unmanaged, moves after the write.
@@ -568,6 +624,10 @@ func (r *generatedObject) Delete(ctx context.Context, req resource.DeleteRequest
 		return
 	}
 	defer r.lock()()
+	if r.lifecycle != nil {
+		r.deleteLifecycle(ctx, id.ValueString(), &resp.Diagnostics)
+		return
+	}
 	row, err := r.read(ctx, id.ValueString(), "")
 	if err == nil && row != nil {
 		_, _, err = r.client.run(ctx, r.menu+"/remove", "=.id="+row[".id"])
@@ -599,6 +659,10 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 		if f.mode == computedField {
 			continue
 		}
+		if f.list {
+			r.validateList(ctx, req.Config, f, &resp.Diagnostics)
+			continue
+		}
 		var value types.String
 		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr), &value)...)
 		if f.mode == writeOnlyField {
@@ -624,8 +688,36 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 			resp.Diagnostics.AddAttributeError(path.Root("place_before"), "Invalid position anchor", "Supply a RouterOS object ID or omit this attribute.")
 		}
 	}
+	if r.lifecycle != nil {
+		var running types.String
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("running"), &running)...)
+		if !running.IsNull() && !running.IsUnknown() && running.ValueString() != "yes" && running.ValueString() != "no" {
+			resp.Diagnostics.AddAttributeError(path.Root("running"), "Invalid running value", "Use yes or no.")
+		}
+	}
 	if !resp.Diagnostics.HasError() {
 		r.validateValues(values, unknown, &resp.Diagnostics)
+	}
+}
+
+// validateList requires distinct names that fit a comma-separated value.
+func (r *generatedObject) validateList(ctx context.Context, config tfsdk.Config, f generatedField, diagnostics *diag.Diagnostics) {
+	var value types.List
+	diagnostics.Append(config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+	if value.IsNull() || value.IsUnknown() {
+		return
+	}
+	seen := map[string]bool{}
+	for _, element := range value.Elements() {
+		name, ok := element.(types.String)
+		if !ok || name.IsUnknown() {
+			continue
+		}
+		if !listName.MatchString(name.ValueString()) || seen[name.ValueString()] {
+			diagnostics.AddAttributeError(path.Root(f.attr), "Invalid list reference", "Use distinct, non-empty names without commas or spaces.")
+			return
+		}
+		seen[name.ValueString()] = true
 	}
 }
 
@@ -653,7 +745,7 @@ func (r *generatedObject) validateValues(values map[string]string, unknown map[s
 				candidates = strings.Split(strings.TrimPrefix(value, "!"), ",")
 			}
 			for _, candidate := range candidates {
-				if !containsString(f.values, candidate) {
+				if !slices.Contains(f.values, candidate) {
 					diagnostics.AddAttributeError(at, "Invalid "+f.attr+" value", "Use "+strings.Join(f.values, ", ")+".")
 					break
 				}

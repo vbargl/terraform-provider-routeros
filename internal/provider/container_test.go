@@ -28,11 +28,19 @@ type fakeContainers struct {
 	absoluteRootDir bool
 }
 
+// containerFlags are the status flags of /container in RouterOS 7.25.
+var containerFlags = []string{"downloading/extracting", "deleting", "starting", "stopping", "running", "stopped"}
+
+func containerResource(t *testing.T, client commandRunner) *generatedObject {
+	t.Helper()
+	return &generatedObject{generatedMenu: testDefinition(t, "container"), client: client}
+}
+
 func newFakeContainers(t *testing.T) *fakeContainers {
 	t.Helper()
-	previous := containerPollInterval
-	containerPollInterval = time.Millisecond
-	t.Cleanup(func() { containerPollInterval = previous })
+	previous := lifecyclePollInterval
+	lifecyclePollInterval = time.Millisecond
+	t.Cleanup(func() { lifecyclePollInterval = previous })
 	return &fakeContainers{t: t, rows: map[string]map[string]string{}, steps: map[string][]string{}}
 }
 
@@ -174,10 +182,10 @@ var knockerupperPlan = map[string]string{
 
 func TestContainerLifecycleWaitsForExtractionAndRunState(t *testing.T) {
 	fake := newFakeContainers(t)
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, knockerupperPlan)
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if created.Diagnostics.HasError() {
 		t.Fatal(created.Diagnostics)
 	}
@@ -213,7 +221,7 @@ func TestContainerLifecycleWaitsForExtractionAndRunState(t *testing.T) {
 		t.Fatalf("running after crash = %s", got)
 	}
 	updated := resource.UpdateResponse{State: read.State}
-	r.Update(t.Context(), resource.UpdateRequest{Plan: tfsdk.Plan(created.State), State: read.State}, &updated)
+	r.Update(t.Context(), resource.UpdateRequest{Plan: tfsdk.Plan(created.State), Config: tfsdk.Config(tfsdk.Plan(created.State)), State: read.State}, &updated)
 	if updated.Diagnostics.HasError() || len(fake.sent("/container/start")) != 2 || stateValue(t, updated.State, "running") != "yes" {
 		t.Fatalf("restart failed: %v", updated.Diagnostics)
 	}
@@ -234,13 +242,13 @@ func TestContainerLifecycleWaitsForExtractionAndRunState(t *testing.T) {
 func TestContainerCreateKeepsBindingWhenExtractionFails(t *testing.T) {
 	fake := newFakeContainers(t)
 	fake.failPull = true
-	previous := containerExtractTimeout
-	containerExtractTimeout = 20 * time.Millisecond
-	t.Cleanup(func() { containerExtractTimeout = previous })
-	r := &container{client: fake}
+	previous := lifecycleReadyTimeout
+	lifecycleReadyTimeout = 20 * time.Millisecond
+	t.Cleanup(func() { lifecycleReadyTimeout = previous })
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, knockerupperPlan)
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if !created.Diagnostics.HasError() {
 		t.Fatal("expected an extraction error")
 	}
@@ -254,10 +262,10 @@ func TestContainerCreateKeepsBindingWhenExtractionFails(t *testing.T) {
 
 func TestContainerUpdatesInPlaceFieldsOnly(t *testing.T) {
 	fake := newFakeContainers(t)
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, knockerupperPlan)
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	changed := map[string]string{}
 	for key, value := range knockerupperPlan {
 		changed[key] = value
@@ -265,7 +273,7 @@ func TestContainerUpdatesInPlaceFieldsOnly(t *testing.T) {
 	changed["start_on_boot"], changed["comment"], changed["running"] = "no", "changed", "no"
 	next := resourcePlan(t, r, changed)
 	updated := resource.UpdateResponse{State: created.State}
-	r.Update(t.Context(), resource.UpdateRequest{Plan: next, State: created.State}, &updated)
+	r.Update(t.Context(), resource.UpdateRequest{Plan: next, Config: tfsdk.Config(next), State: created.State}, &updated)
 	if updated.Diagnostics.HasError() {
 		t.Fatal(updated.Diagnostics)
 	}
@@ -280,7 +288,7 @@ func TestContainerUpdatesInPlaceFieldsOnly(t *testing.T) {
 
 func TestContainerSchemaReplacesOnImageChange(t *testing.T) {
 	var resp resource.SchemaResponse
-	(&container{}).Schema(t.Context(), resource.SchemaRequest{}, &resp)
+	containerResource(t, nil).Schema(t.Context(), resource.SchemaRequest{}, &resp)
 	replaces := func(name string) bool {
 		var descriptions []string
 		switch attribute := resp.Schema.Attributes[name].(type) {
@@ -308,7 +316,7 @@ func TestContainerSchemaReplacesOnImageChange(t *testing.T) {
 }
 
 func TestContainerValidation(t *testing.T) {
-	r := &container{}
+	r := containerResource(t, nil)
 	for label, values := range map[string]map[string]string{
 		"no image":       {"name": "a", "interface": "veth", "root_dir": "disk1/a"},
 		"two images":     {"name": "a", "interface": "veth", "root_dir": "disk1/a", "remote_image": "x", "file": "x.tar"},
@@ -332,7 +340,7 @@ func TestContainerValidation(t *testing.T) {
 }
 
 // rootDirReplaces runs the root_dir plan modifiers for a change from state to plan.
-func rootDirReplaces(t *testing.T, r *container, state tfsdk.State, plan tfsdk.Plan) bool {
+func rootDirReplaces(t *testing.T, r *generatedObject, state tfsdk.State, plan tfsdk.Plan) bool {
 	t.Helper()
 	var resp resource.SchemaResponse
 	r.Schema(t.Context(), resource.SchemaRequest{}, &resp)
@@ -363,10 +371,10 @@ func withRootDir(dir string) map[string]string {
 func TestContainerRootDirIgnoresLeadingSlash(t *testing.T) {
 	fake := newFakeContainers(t)
 	fake.absoluteRootDir = true
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, withRootDir("usb1/containers/agent"))
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if created.Diagnostics.HasError() {
 		t.Fatal(created.Diagnostics)
 	}
@@ -406,10 +414,10 @@ func TestContainerRootDirIgnoresLeadingSlash(t *testing.T) {
 
 func TestContainerRootDirKeepsConfiguredSlash(t *testing.T) {
 	fake := newFakeContainers(t)
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, withRootDir("/usb1/containers/agent"))
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if created.Diagnostics.HasError() {
 		t.Fatal(created.Diagnostics)
 	}
@@ -424,10 +432,10 @@ func TestContainerRootDirKeepsConfiguredSlash(t *testing.T) {
 func TestContainerImportKeepsRootDirInPlace(t *testing.T) {
 	fake := newFakeContainers(t)
 	fake.absoluteRootDir = true
-	r := &container{client: fake}
+	r := containerResource(t, fake)
 	plan := resourcePlan(t, r, withRootDir("usb1/containers/agent"))
 	created := resource.CreateResponse{State: emptyState(plan)}
-	r.Create(t.Context(), resource.CreateRequest{Plan: plan}, &created)
+	r.Create(t.Context(), resource.CreateRequest{Plan: plan, Config: tfsdk.Config(plan)}, &created)
 	if created.Diagnostics.HasError() {
 		t.Fatal(created.Diagnostics)
 	}
@@ -446,7 +454,7 @@ func TestContainerImportKeepsRootDirInPlace(t *testing.T) {
 		t.Fatal("the relative spelling of the imported root_dir requires replacement")
 	}
 	updated := resource.UpdateResponse{State: read.State}
-	r.Update(t.Context(), resource.UpdateRequest{Plan: plan, State: read.State}, &updated)
+	r.Update(t.Context(), resource.UpdateRequest{Plan: plan, Config: tfsdk.Config(plan), State: read.State}, &updated)
 	if updated.Diagnostics.HasError() {
 		t.Fatal(updated.Diagnostics)
 	}
