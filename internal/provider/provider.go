@@ -109,10 +109,7 @@ func credential(value types.String, env string) string {
 }
 
 func (*routerProvider) Resources(context.Context) []func() resource.Resource {
-	result := make([]func() resource.Resource, 0, len(objects)+len(generatedMenus)+4)
-	for _, object := range objects {
-		result = append(result, func() resource.Resource { return &managedObject{definition: object} })
-	}
+	result := make([]func() resource.Resource, 0, len(generatedMenus)+4)
 	for _, menu := range generatedMenus {
 		result = append(result, func() resource.Resource { return &generatedObject{generatedMenu: menu} })
 	}

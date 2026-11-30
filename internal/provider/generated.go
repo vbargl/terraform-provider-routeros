@@ -14,6 +14,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -27,9 +28,30 @@ const (
 	durationField
 )
 
+// fieldMode is how an attribute is managed. A loose attribute is managed
+// only when configured. The other modes come from allowlist overrides.
+type fieldMode int
+
+const (
+	looseField fieldMode = iota
+	requiredField
+	optionalField
+	computedField
+)
+
 type generatedField struct {
 	attr, field, description string
 	kind                     fieldKind
+	mode                     fieldMode
+	// defaultValue applies to an omitted optional field.
+	defaultValue string
+	// empty is the value that an empty router value stands for.
+	empty      string
+	normalizer string
+	values     []string
+	validate   []string
+	// present requires a computed value on every read.
+	present bool
 }
 
 // pattern is the behavior a generated resource shares with other menus.
@@ -46,14 +68,27 @@ const (
 
 // generatedMenu describes a resource derived from the RouterOS command tree.
 type generatedMenu struct {
-	name, menu string
-	pattern    pattern
-	dynamic    bool
-	fields     []generatedField
+	name, menu, description string
+	pattern                 pattern
+	dynamic                 bool
+	// strict resources manage exactly their listed fields. Required and
+	// optional fields are always sent; optional ones have defaults.
+	strict bool
+	checks []string
+	fields []generatedField
 }
 
 func (m generatedMenu) ordered() bool   { return m.pattern == orderedListPattern }
 func (m generatedMenu) singleton() bool { return m.pattern == settingsPattern }
+
+func (m generatedMenu) field(name string) (generatedField, bool) {
+	for _, f := range m.fields {
+		if f.field == name {
+			return f, true
+		}
+	}
+	return generatedField{}, false
+}
 
 type generatedObject struct {
 	generatedMenu
@@ -61,7 +96,17 @@ type generatedObject struct {
 	menuLock *sync.Mutex
 }
 
+// normalize returns the form in which router and configured values compare.
 func (f generatedField) normalize(value string) string {
+	if f.mode != looseField {
+		if value == "" && f.empty != "" {
+			value = f.empty
+		}
+		if normalizer, ok := normalizers[f.normalizer]; ok {
+			return normalizer(value)
+		}
+		return value
+	}
 	switch f.kind {
 	case boolField:
 		switch value {
@@ -76,6 +121,17 @@ func (f generatedField) normalize(value string) string {
 	return value
 }
 
+// normalize compares a value of the named RouterOS property.
+func (r *generatedObject) normalize(field, value string) string {
+	if field == "place-before" {
+		return strings.ToUpper(value)
+	}
+	if f, ok := r.field(field); ok {
+		return f.normalize(value)
+	}
+	return value
+}
+
 func (r *generatedObject) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_" + r.name
 }
@@ -86,23 +142,28 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 		"id": schema.StringAttribute{Computed: true, PlanModifiers: keep, Description: "RouterOS object ID."},
 	}
 	for _, f := range r.fields {
-		attributes[f.attr] = schema.StringAttribute{
-			Optional: true, Computed: true, PlanModifiers: keep,
-			Description: strings.TrimSpace(f.description + " RouterOS property " + f.field + "."),
+		description := strings.TrimSpace(f.description + " RouterOS property " + f.field + ".")
+		switch f.mode {
+		case requiredField:
+			attributes[f.attr] = schema.StringAttribute{Required: true, Description: description}
+		case optionalField:
+			attributes[f.attr] = schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(f.defaultValue), Description: description}
+		default:
+			attributes[f.attr] = schema.StringAttribute{Optional: f.mode == looseField, Computed: true, PlanModifiers: keep, Description: description}
 		}
 	}
 	if r.ordered() {
 		attributes["place_before"] = schema.StringAttribute{Optional: true, Description: "ID of an object that must appear later in the same menu. Omit to leave position unmanaged."}
 	}
-	summary := "Manage objects in the RouterOS " + r.menu + " menu."
-	if r.singleton() {
-		summary = "Manage the settings of the RouterOS " + r.menu + " menu. Destroying the resource leaves the settings unchanged."
+	summary := r.description
+	if summary == "" {
+		summary = "Manage objects in the RouterOS " + r.menu + " menu."
+		if r.singleton() {
+			summary = "Manage the settings of the RouterOS " + r.menu + " menu. Destroying the resource leaves the settings unchanged."
+		}
+		summary += " Generated from the RouterOS " + generatedSchemaVersion + " command tree. Omitted attributes are not managed."
 	}
-	resp.Schema = schema.Schema{
-		Attributes: attributes,
-		Description: summary + " Generated from the RouterOS " + generatedSchemaVersion +
-			" command tree. Omitted attributes are not managed.",
-	}
+	resp.Schema = schema.Schema{Attributes: attributes, Description: summary}
 }
 
 func (r *generatedObject) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -168,6 +229,11 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 		if row["dynamic"] == "true" || row["dynamic"] == "yes" {
 			return nil, errors.New("dynamic RouterOS objects cannot be managed")
 		}
+		for _, f := range r.fields {
+			if f.present && row[f.field] == "" {
+				return nil, fmt.Errorf("RouterOS did not expose %s", f.attr)
+			}
+		}
 		delete(row, "place-before")
 		if anchor != "" {
 			for _, later := range rows[index+1:] {
@@ -182,10 +248,11 @@ func (r *generatedObject) read(ctx context.Context, id, anchor string) (map[stri
 	return nil, nil
 }
 
-// store writes the row to state. A property that RouterOS omits keeps its
-// prior value, because RouterOS leaves out some properties at their default.
-// Attributes in planned keep their planned value: a write can change
-// unmanaged properties, and the next refresh records them.
+// store writes the row to state. A strict attribute keeps its prior spelling
+// when it means the same value. A loose property that RouterOS omits keeps
+// its prior value, because RouterOS leaves out some properties at their
+// default. Loose attributes in planned keep their planned value: a write can
+// change unmanaged properties, and the next refresh records them.
 func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior objectAttributes, id string, row map[string]string, planned map[string]bool, diagnostics *diag.Diagnostics) {
 	diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
 	for _, f := range r.fields {
@@ -194,6 +261,11 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 		known := !before.IsNull() && !before.IsUnknown()
 		value, present := row[f.field]
 		switch {
+		case f.mode != looseField:
+			value = f.normalize(value)
+			if known && value == f.normalize(before.ValueString()) {
+				value = before.ValueString()
+			}
 		case known && planned[f.attr]:
 			value = before.ValueString()
 		case !present && known:
@@ -211,7 +283,10 @@ func (r *generatedObject) store(ctx context.Context, state *tfsdk.State, prior o
 		if row["place-before"] != "" {
 			var before types.String
 			diagnostics.Append(prior.GetAttribute(ctx, path.Root("place_before"), &before)...)
-			anchor = before
+			anchor = types.StringValue(strings.ToUpper(row["place-before"]))
+			if strings.EqualFold(before.ValueString(), row["place-before"]) {
+				anchor = before
+			}
 		}
 		diagnostics.Append(state.SetAttribute(ctx, path.Root("place_before"), anchor)...)
 	}
@@ -241,10 +316,22 @@ func (r *generatedObject) Read(ctx context.Context, req resource.ReadRequest, re
 	}
 }
 
+// observed is the router value of a field. A loose property that RouterOS
+// omits is at its default, which state recorded when it was last written.
+func (r *generatedObject) observed(ctx context.Context, prior *tfsdk.State, row map[string]string, f generatedField) string {
+	if value, present := row[f.field]; present || prior == nil || f.mode != looseField {
+		return value
+	}
+	var before types.String
+	prior.GetAttribute(ctx, path.Root(f.attr), &before)
+	return before.ValueString()
+}
+
 func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan tfsdk.Plan, prior *tfsdk.State, state *tfsdk.State, id string, diagnostics *diag.Diagnostics) {
 	if !r.ready(diagnostics) {
 		return
 	}
+	defer r.lock()()
 	var anchor types.String
 	if r.ordered() {
 		diagnostics.Append(plan.GetAttribute(ctx, path.Root("place_before"), &anchor)...)
@@ -255,7 +342,6 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 	if diagnostics.HasError() {
 		return
 	}
-	defer r.lock()()
 	if r.singleton() {
 		id = r.menu
 	}
@@ -277,29 +363,73 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 	if command == "set" && !r.singleton() {
 		words = append(words, "=.id="+id)
 	}
+	values := map[string]string{}
 	omitted := map[string]bool{}
 	for _, f := range r.fields {
-		// Only configured attributes are managed. The plan also carries
-		// values of omitted attributes from state.
+		if f.mode == computedField {
+			continue
+		}
+		// Strict values come from the plan, which includes defaults. Loose
+		// values come from the configuration: the plan also carries values
+		// of omitted attributes from state.
 		var value types.String
-		diagnostics.Append(config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+		if f.mode == looseField {
+			diagnostics.Append(config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+		} else {
+			diagnostics.Append(plan.GetAttribute(ctx, path.Root(f.attr), &value)...)
+		}
 		switch {
 		case value.IsNull():
 			omitted[f.attr] = true
+			continue
 		case value.IsUnknown():
 			diagnostics.AddError("Unknown RouterOS setting", fmt.Sprintf("The value of %s must be known before writing the object.", f.attr))
+			continue
+		}
+		values[f.field] = value.ValueString()
+		switch {
 		case command == "add" && value.ValueString() == "":
 			// Let RouterOS apply its default.
 		case command == "set" && f.normalize(r.observed(ctx, prior, current, f)) == f.normalize(value.ValueString()):
+			// Send only changes, including an empty value to clear a setting.
 		default:
 			words = append(words, "="+f.field+"="+value.ValueString())
 		}
 	}
-	if command == "add" && !anchor.IsNull() {
+	if diagnostics.HasError() {
+		return
+	}
+	r.validateValues(values, nil, diagnostics)
+	for _, name := range r.checks {
+		if check, ok := applyChecks[name]; ok && !diagnostics.HasError() {
+			check(ctx, r.client, values, diagnostics)
+		}
+	}
+	if command == "add" && !anchor.IsNull() && anchor.ValueString() != "" {
 		words = append(words, "=place-before="+strings.ToUpper(anchor.ValueString()))
 	}
 	if diagnostics.HasError() {
 		return
+	}
+	needsMove := r.ordered() && command == "set" && !anchor.IsNull() && current["place-before"] == ""
+	move := func() bool {
+		_, _, err := r.client.run(ctx, r.menu+"/move", "=numbers="+id, "=destination="+strings.ToUpper(anchor.ValueString()))
+		if err != nil {
+			diagnostics.AddError("Move RouterOS object", err.Error())
+		}
+		return err == nil
+	}
+	// Move an object that should be enabled before applying its settings. A
+	// failed move must not enable a rule at the old position.
+	if needsMove && values["disabled"] == "no" {
+		if !move() {
+			return
+		}
+		position, err := r.read(ctx, id, anchor.ValueString())
+		if err != nil || position["place-before"] == "" {
+			diagnostics.AddError("Verify RouterOS rule position", "The rule's position could not be verified. Rule settings were left untouched.")
+			return
+		}
 	}
 	minimum := 2
 	if r.singleton() {
@@ -317,13 +447,21 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 				return
 			}
 			id = created
+			// Keep a known binding if the subsequent read fails.
+			diagnostics.Append(state.Set(ctx, plan.Raw)...)
+			for _, f := range r.fields {
+				var value types.String
+				diagnostics.Append(plan.GetAttribute(ctx, path.Root(f.attr), &value)...)
+				if value.IsUnknown() {
+					diagnostics.Append(state.SetAttribute(ctx, path.Root(f.attr), types.StringNull())...)
+				}
+			}
+			diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
 		}
 	}
-	if r.ordered() && command == "set" && !anchor.IsNull() && current["place-before"] == "" {
-		if _, _, err := r.client.run(ctx, r.menu+"/move", "=numbers="+id, "=destination="+strings.ToUpper(anchor.ValueString())); err != nil {
-			diagnostics.AddError("Move RouterOS object", err.Error())
-			return
-		}
+	// An object that should be disabled, or whose state is unmanaged, moves after the write.
+	if needsMove && values["disabled"] != "no" && !move() {
+		return
 	}
 	row, err := r.read(ctx, id, anchor.ValueString())
 	if err != nil || row == nil {
@@ -332,26 +470,19 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 			detail += " " + err.Error()
 		}
 		if command == "add" {
-			// Keep the binding so that a refresh can recover the object.
-			diagnostics.Append(state.SetAttribute(ctx, path.Root("id"), types.StringValue(id))...)
-			diagnostics.AddError("RouterOS object was created but could not be verified", detail+" Its ID was retained. Refresh before applying again.")
+			detail += " Its ID was retained. Refresh before applying again."
+			for _, f := range r.fields {
+				if f.mode == computedField {
+					detail += fmt.Sprintf(" The %s output is null until refresh succeeds. Do not deploy dependent configuration from this result.", f.attr)
+				}
+			}
+			diagnostics.AddWarning("RouterOS object was created but could not be verified", detail)
 		} else {
 			diagnostics.AddError("Verify RouterOS object", detail)
 		}
 		return
 	}
 	r.store(ctx, state, plan, id, row, omitted, diagnostics)
-}
-
-// observed is the router value of a field. A property that RouterOS omits is
-// at its default, which state recorded when it was last written.
-func (r *generatedObject) observed(ctx context.Context, prior *tfsdk.State, row map[string]string, f generatedField) string {
-	if value, present := row[f.field]; present || prior == nil {
-		return value
-	}
-	var before types.String
-	prior.GetAttribute(ctx, path.Root(f.attr), &before)
-	return before.ValueString()
 }
 
 func (r *generatedObject) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -401,12 +532,72 @@ func (r *generatedObject) ImportState(ctx context.Context, req resource.ImportSt
 }
 
 func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
-	if !r.ordered() {
-		return
+	values := map[string]string{}
+	unknown := map[string]bool{}
+	for _, f := range r.fields {
+		if f.mode == computedField {
+			continue
+		}
+		var value types.String
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(f.attr), &value)...)
+		switch {
+		case value.IsUnknown():
+			unknown[f.field] = true
+		case !value.IsNull():
+			values[f.field] = value.ValueString()
+		}
 	}
-	var anchor types.String
-	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("place_before"), &anchor)...)
-	if !anchor.IsNull() && !anchor.IsUnknown() && !objectID.MatchString(anchor.ValueString()) {
-		resp.Diagnostics.AddAttributeError(path.Root("place_before"), "Invalid position anchor", "Supply a RouterOS object ID or omit this attribute.")
+	if r.ordered() {
+		var anchor types.String
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("place_before"), &anchor)...)
+		if !anchor.IsNull() && !anchor.IsUnknown() && !objectID.MatchString(anchor.ValueString()) {
+			resp.Diagnostics.AddAttributeError(path.Root("place_before"), "Invalid position anchor", "Supply a RouterOS object ID or omit this attribute.")
+		}
+	}
+	if !resp.Diagnostics.HasError() {
+		r.validateValues(values, unknown, &resp.Diagnostics)
+	}
+}
+
+// validateValues checks known values against the field and resource rules.
+func (r *generatedObject) validateValues(values map[string]string, unknown map[string]bool, diagnostics *diag.Diagnostics) {
+	for _, f := range r.fields {
+		value, known := values[f.field]
+		if !known {
+			continue
+		}
+		at := path.Root(f.attr)
+		switch {
+		case value == "" && f.mode == requiredField:
+			diagnostics.AddAttributeError(at, "Empty required RouterOS setting", "Supply a value.")
+			continue
+		case value == "" && f.mode == optionalField && f.defaultValue != "":
+			diagnostics.AddAttributeError(at, "Empty RouterOS setting", "Supply a value or omit the attribute to use its default.")
+			continue
+		case value == "":
+			continue
+		}
+		if len(f.values) > 0 {
+			candidates := []string{value}
+			if f.normalizer == "state-set" {
+				candidates = strings.Split(strings.TrimPrefix(value, "!"), ",")
+			}
+			for _, candidate := range candidates {
+				if !containsString(f.values, candidate) {
+					diagnostics.AddAttributeError(at, "Invalid "+f.attr+" value", "Use "+strings.Join(f.values, ", ")+".")
+					break
+				}
+			}
+		}
+		for _, name := range f.validate {
+			if ok, summary, detail := validators[name](value); !ok {
+				diagnostics.AddAttributeError(at, summary, detail)
+			}
+		}
+	}
+	for _, name := range r.checks {
+		if check, ok := checks[name]; ok {
+			check(values, unknown, diagnostics)
+		}
 	}
 }

@@ -1,29 +1,177 @@
 {
-  "_meta": {"version": "7.25.2"},
-  "ip": {"_type": "path",
-    "dns": {"_type": "dir",
-      "print": {"_type": "cmd"},
-      "set": {"_type": "cmd", "servers": {"_type": "arg"}, "cache-max-ttl": {"_type": "arg", "desc": "time interval"}},
-      "static": {"_type": "dir",
-        "add": {"_type": "cmd", "name": {"_type": "arg"}, "copy-from": {"_type": "arg"}, "place-before": {"_type": "arg"},
-          "match-subdomain": {"_type": "arg", "_completion": {"yes": {"style": "arg"}, "no": {"style": "arg"}}},
-          "write-only": {"_type": "arg"}},
-        "set": {"_type": "cmd", "numbers": {"_type": "arg"}},
-        "remove": {"_type": "cmd"}, "move": {"_type": "cmd"},
-        "print": {"_type": "cmd", "proplist": {"_type": "arg", "_completion": {"name": {"style": "none", "desc": "Host name"}, "match-subdomain": {"style": "none"}, "copy-from": {"style": "none"}, "dynamic": {"style": "none"}}}}
+ "_meta": {
+  "version": "7.25.2"
+ },
+ "ip": {
+  "_type": "path",
+  "dns": {
+   "_type": "dir",
+   "print": {
+    "_type": "cmd"
+   },
+   "set": {
+    "_type": "cmd",
+    "servers": {
+     "_type": "arg"
+    },
+    "cache-max-ttl": {
+     "_type": "arg",
+     "desc": "time interval"
+    }
+   },
+   "static": {
+    "_type": "dir",
+    "add": {
+     "_type": "cmd",
+     "name": {
+      "_type": "arg"
+     },
+     "copy-from": {
+      "_type": "arg"
+     },
+     "place-before": {
+      "_type": "arg"
+     },
+     "match-subdomain": {
+      "_type": "arg",
+      "_completion": {
+       "yes": {
+        "style": "arg"
+       },
+       "no": {
+        "style": "arg"
+       }
       }
+     },
+     "write-only": {
+      "_type": "arg"
+     }
+    },
+    "set": {
+     "_type": "cmd",
+     "numbers": {
+      "_type": "arg"
+     }
+    },
+    "remove": {
+     "_type": "cmd"
+    },
+    "move": {
+     "_type": "cmd"
+    },
+    "print": {
+     "_type": "cmd",
+     "proplist": {
+      "_type": "arg",
+      "_completion": {
+       "name": {
+        "style": "none",
+        "desc": "Host name"
+       },
+       "match-subdomain": {
+        "style": "none"
+       },
+       "copy-from": {
+        "style": "none"
+       },
+       "dynamic": {
+        "style": "none"
+       }
+      }
+     }
     }
-  },
-  "interface": {"_type": "path",
-    "ethernet": {"_type": "dir", "print": {"_type": "cmd"}, "set": {"_type": "cmd", "numbers": {"_type": "arg"}, "mtu": {"_type": "arg"}}},
-    "tunnel": {"_type": "dir",
-      "add": {"_type": "cmd", "name": {"_type": "arg"}, "ipsec-secret": {"_type": "arg"}, "public-key": {"_type": "arg"}, "802.1-mode": {"_type": "arg"}},
-      "set": {"_type": "cmd"}, "remove": {"_type": "cmd"},
-      "print": {"_type": "cmd", "proplist": {"_type": "arg", "_completion": {"name": {"style": "none"}, "ipsec-secret": {"style": "none"}, "public-key": {"style": "none"}, "802.1-mode": {"style": "none"}}}}
-    }
-  },
-  "user": {"_type": "dir",
-    "add": {"_type": "cmd", "name": {"_type": "arg"}}, "set": {"_type": "cmd"}, "remove": {"_type": "cmd"},
-    "print": {"_type": "cmd", "proplist": {"_type": "arg", "_completion": {"name": {"style": "none"}}}}
+   }
   }
+ },
+ "interface": {
+  "_type": "path",
+  "ethernet": {
+   "_type": "dir",
+   "print": {
+    "_type": "cmd"
+   },
+   "set": {
+    "_type": "cmd",
+    "numbers": {
+     "_type": "arg"
+    },
+    "mtu": {
+     "_type": "arg"
+    }
+   }
+  },
+  "tunnel": {
+   "_type": "dir",
+   "add": {
+    "_type": "cmd",
+    "name": {
+     "_type": "arg"
+    },
+    "ipsec-secret": {
+     "_type": "arg"
+    },
+    "public-key": {
+     "_type": "arg"
+    },
+    "802.1-mode": {
+     "_type": "arg"
+    }
+   },
+   "set": {
+    "_type": "cmd"
+   },
+   "remove": {
+    "_type": "cmd"
+   },
+   "print": {
+    "_type": "cmd",
+    "proplist": {
+     "_type": "arg",
+     "_completion": {
+      "name": {
+       "style": "none"
+      },
+      "ipsec-secret": {
+       "style": "none"
+      },
+      "public-key": {
+       "style": "none"
+      },
+      "802.1-mode": {
+       "style": "none"
+      },
+      "running": {
+       "style": "none"
+      }
+     }
+    }
+   }
+  }
+ },
+ "user": {
+  "_type": "dir",
+  "add": {
+   "_type": "cmd",
+   "name": {
+    "_type": "arg"
+   }
+  },
+  "set": {
+   "_type": "cmd"
+  },
+  "remove": {
+   "_type": "cmd"
+  },
+  "print": {
+   "_type": "cmd",
+   "proplist": {
+    "_type": "arg",
+    "_completion": {
+     "name": {
+      "style": "none"
+     }
+    }
+   }
+  }
+ }
 }

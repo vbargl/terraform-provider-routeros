@@ -141,7 +141,7 @@ func TestVethValidation(t *testing.T) {
 		{"interface_veth", "gateway", "192.168.88.1", true},
 		{"interface_veth", "gateway", "router", false},
 	} {
-		r := managedObject{definition: testDefinition(t, tc.name)}
+		r := generatedObject{generatedMenu: testDefinition(t, tc.name)}
 		var diagnostics diag.Diagnostics
 		r.validateValues(map[string]string{tc.field: tc.value}, nil, &diagnostics)
 		if diagnostics.HasError() == tc.valid {

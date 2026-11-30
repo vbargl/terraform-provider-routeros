@@ -61,3 +61,30 @@ func TestExtractAndSelect(t *testing.T) {
 		t.Fatalf("unexpected resources: %v", got)
 	}
 }
+
+func TestStrictOverrides(t *testing.T) {
+	schema, err := extract("7.25.2", nil, []string{"testdata/dump.json"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	menus, err := selectMenus(schema, []Resource{{Menu: "/interface/tunnel", Pattern: "list", Name: "tunnel", Fields: []Override{
+		{Name: "name", Required: true}, {Name: "running", Computed: true, Present: true},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := menus[0]; got.Name != "tunnel" || !reflect.DeepEqual(got.Attrs, []string{"name", "running"}) || !got.Overrides[1].Computed {
+		t.Fatalf("unexpected strict resource: %+v", got)
+	}
+	for _, fields := range [][]Override{
+		{{Name: "missing"}},
+		{{Name: "ipsec-secret"}},
+		{{Name: "name", Computed: true}},
+		{{Name: "name", Required: true, Default: "x"}},
+		{{Name: "name"}, {Name: "name"}},
+	} {
+		if _, err := selectMenus(schema, []Resource{{Menu: "/interface/tunnel", Pattern: "list", Fields: fields}}); err == nil {
+			t.Errorf("expected %+v to be rejected", fields)
+		}
+	}
+}
