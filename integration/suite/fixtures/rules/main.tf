@@ -70,3 +70,18 @@ resource "routeros_firewall_rule" "https" {
   disabled             = "no"
   comment              = "suite:https"
 }
+
+# A public service forward that needs no VPN interface.
+resource "routeros_service_nat_rule" "smtp" {
+  chain        = "dstnat"
+  action       = "dst-nat"
+  in_interface = "ether1"
+  dst_address  = "192.0.2.10/32"
+  protocol     = ["tcp", "tcp", "udp"][local.step]
+  dst_port     = "25"
+  to_addresses = "172.27.27.20"
+  to_ports     = ["", "2525", "25"][local.step]
+  place_before = routeros_nat_rule.dst.id
+  disabled     = "no"
+  comment      = "suite:smtp"
+}

@@ -328,6 +328,25 @@
       ]
     },
     {
+      "menu": "/ip/firewall/nat",
+      "pattern": "ordered-list",
+      "name": "service_nat_rule",
+      "description": "Forward one public IPv4 service: destination NAT scoped to one ingress interface, one /32 destination and one TCP or UDP port, to a single IPv4 target. Unlike routeros_nat_rule, it does not need a WireGuard or ZeroTier interface. It supports no port ranges, subnets or masquerade. Set place_before to the ID of a rule that must appear later in the same menu. Rules default to disabled.",
+      "manual_docs": true,
+      "fields": [
+        {"name": "chain", "required": true, "values": ["dstnat"]},
+        {"name": "action", "required": true, "values": ["dst-nat"]},
+        {"name": "in-interface", "required": true},
+        {"name": "dst-address", "required": true, "normalize": "prefix", "validate": ["ipv4-host"]},
+        {"name": "protocol", "required": true, "values": ["tcp", "udp"]},
+        {"name": "dst-port", "required": true, "validate": ["port"]},
+        {"name": "to-addresses", "required": true, "validate": ["ipv4"]},
+        {"name": "to-ports", "validate": ["port"]},
+        {"name": "comment"},
+        {"name": "disabled", "default": "yes", "normalize": "yes-no", "values": ["yes", "no"]}
+      ]
+    },
+    {
       "menu": "/interface/wireguard",
       "pattern": "list",
       "name": "wireguard_interface",
