@@ -135,6 +135,12 @@
         {
           "name": "variables-to-use-in-environment"
         }
+      ],
+      "commands": [
+        "cleanup",
+        "restart",
+        "setup",
+        "update"
       ]
     },
     {
@@ -864,6 +870,12 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "hw-info",
+        "possible-channels",
+        "reselect-channel",
+        "scan"
       ]
     },
     {
@@ -1219,6 +1231,21 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "acme-renew",
+        "add-acme",
+        "add-scep",
+        "card-reinstall",
+        "card-verify",
+        "create-certificate-request",
+        "enable-ssl-certificate",
+        "export-certificate",
+        "import",
+        "issued-revoke",
+        "scep-renew",
+        "sign",
+        "sign-certificate-request"
       ]
     },
     {
@@ -1267,6 +1294,10 @@
         {
           "name": "trust-store"
         }
+      ],
+      "commands": [
+        "download",
+        "flush"
       ]
     },
     {
@@ -1361,6 +1392,9 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "renew"
       ]
     },
     {
@@ -1684,6 +1718,17 @@
         {
           "name": "unhealthy"
         }
+      ],
+      "commands": [
+        "kill",
+        "repull",
+        "restart",
+        "run",
+        "save",
+        "shell",
+        "start",
+        "stop",
+        "update"
       ]
     },
     {
@@ -2252,6 +2297,23 @@
         {
           "name": "write-time"
         }
+      ],
+      "commands": [
+        "blink",
+        "check",
+        "copy",
+        "eject",
+        "format",
+        "monitor-traffic",
+        "nvme-discover",
+        "raid-scrub",
+        "raid-scrub-cancel",
+        "repair",
+        "reset-counters",
+        "scan",
+        "smart-info",
+        "test",
+        "trim"
       ]
     },
     {
@@ -2372,6 +2434,11 @@
           "name": "enabled",
           "bool": true
         }
+      ],
+      "commands": [
+        "export-db",
+        "import-db",
+        "vacuum-db"
       ]
     },
     {
@@ -3014,6 +3081,13 @@
         {
           "name": "url"
         }
+      ],
+      "commands": [
+        "copy",
+        "head",
+        "read",
+        "recursive-print",
+        "tail"
       ]
     },
     {
@@ -3072,6 +3146,9 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -3244,6 +3321,10 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor",
+        "monitor-slaves"
       ]
     },
     {
@@ -3478,6 +3559,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -3717,6 +3801,10 @@
           "name": "packets",
           "description": "The count of packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -3960,6 +4048,10 @@
           "name": "packets",
           "description": "The count of packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -4099,6 +4191,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -4354,6 +4449,10 @@
           "name": "packets",
           "description": "The count of packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -4577,6 +4676,9 @@
         {
           "name": "tx-tc"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -4612,6 +4714,9 @@
         {
           "name": "debug-info"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -5574,6 +5679,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -5686,6 +5794,9 @@
         {
           "name": "unmanaged"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -5736,6 +5847,9 @@
           "name": "uptime",
           "description": "Time the L2TP client is associated with the access point"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -6091,6 +6205,9 @@
         {
           "name": "tx-untagged"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -6277,6 +6394,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "traceroute"
       ]
     },
     {
@@ -6421,6 +6541,10 @@
         {
           "name": "tls-crypt"
         }
+      ],
+      "commands": [
+        "import-ovpn-configuration",
+        "monitor"
       ]
     },
     {
@@ -6468,6 +6592,9 @@
         {
           "name": "uptime"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -6573,6 +6700,9 @@
         {
           "name": "inactive"
         }
+      ],
+      "commands": [
+        "export-client-configuration"
       ]
     },
     {
@@ -6689,6 +6819,13 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "at-chat",
+        "firmware-upgrade",
+        "info",
+        "monitor",
+        "scan"
       ]
     },
     {
@@ -6754,6 +6891,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -6847,6 +6987,10 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor",
+        "scan"
       ]
     },
     {
@@ -6907,6 +7051,9 @@
         {
           "name": "vid"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -7059,6 +7206,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -7109,6 +7259,9 @@
           "name": "uptime",
           "description": "shows how long the client is connected"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -7244,6 +7397,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -7291,6 +7447,9 @@
         {
           "name": "uptime"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -7564,6 +7723,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -8349,6 +8511,21 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "devel",
+        "flat-snoop",
+        "frequency-scan",
+        "liberate",
+        "monitor",
+        "reset-mac-address",
+        "roam",
+        "scan",
+        "sniffer",
+        "spectral-history",
+        "spectral-scan",
+        "wps-client",
+        "wps-push-button"
       ]
     },
     {
@@ -10026,6 +10203,10 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "wg-export",
+        "wg-import"
       ]
     },
     {
@@ -10118,6 +10299,9 @@
         {
           "name": "tx"
         }
+      ],
+      "commands": [
+        "show-client-config"
       ]
     },
     {
@@ -10479,6 +10663,18 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "frequency-monitor",
+        "monitor",
+        "reset-configuration",
+        "reset-mac-address",
+        "scan",
+        "setup-repeater",
+        "spectral-history",
+        "spectral-scan",
+        "wps-client",
+        "wps-push-button"
       ]
     },
     {
@@ -10593,6 +10789,10 @@
           "name": "ssid-all",
           "bool": true
         }
+      ],
+      "commands": [
+        "monitor",
+        "test-audio"
       ]
     },
     {
@@ -11021,6 +11221,10 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -11220,6 +11424,10 @@
           "name": "streaming-server",
           "description": "A.B.C.D (IP address)"
         }
+      ],
+      "commands": [
+        "save",
+        "sniff"
       ]
     },
     {
@@ -11239,6 +11447,10 @@
           "name": "receive-errors",
           "bool": true
         }
+      ],
+      "commands": [
+        "flat-snoop",
+        "snoop"
       ]
     },
     {
@@ -11295,6 +11507,9 @@
         {
           "name": "running"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -11475,6 +11690,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "reset-servers"
       ]
     },
     {
@@ -11517,6 +11735,10 @@
         {
           "name": "timeout"
         }
+      ],
+      "commands": [
+        "read-holding-registers",
+        "transceive"
       ]
     },
     {
@@ -11638,6 +11860,9 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "monitor-data"
       ]
     },
     {
@@ -11670,6 +11895,9 @@
         {
           "name": "wi-fi"
         }
+      ],
+      "commands": [
+        "clear"
       ]
     },
     {
@@ -11809,6 +12037,9 @@
           "name": "vpn-prefer-relay-code",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "force-update"
       ]
     },
     {
@@ -11874,6 +12105,9 @@
           "name": "prefer-relay-code",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "remove-certificate"
       ]
     },
     {
@@ -11934,6 +12168,9 @@
         {
           "name": "file-access-token"
         }
+      ],
+      "commands": [
+        "show-client-config"
       ]
     },
     {
@@ -12067,6 +12304,10 @@
           "name": "status",
           "description": "Shows the status of DHCP Client"
         }
+      ],
+      "commands": [
+        "release",
+        "renew"
       ]
     },
     {
@@ -12152,6 +12393,10 @@
           "name": "invalid",
           "description": "An invalid DHCP relay"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -12288,6 +12533,9 @@
           "name": "invalid",
           "description": "Find or not an invalid DHCP server"
         }
+      ],
+      "commands": [
+        "setup"
       ]
     },
     {
@@ -12330,6 +12578,9 @@
           "name": "unknown-server",
           "description": "MAC address of the unknown server"
         }
+      ],
+      "commands": [
+        "reset-alert"
       ]
     },
     {
@@ -12517,6 +12768,11 @@
           "name": "status",
           "description": "Lease status"
         }
+      ],
+      "commands": [
+        "check-status",
+        "make-static",
+        "send-reconfigure"
       ]
     },
     {
@@ -12793,6 +13049,10 @@
         {
           "name": "name-count"
         }
+      ],
+      "commands": [
+        "pause",
+        "reload"
       ]
     },
     {
@@ -13156,6 +13416,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -13500,6 +13764,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -13821,6 +14089,10 @@
           "name": "packets",
           "description": "Count of packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -14088,6 +14360,10 @@
           "name": "packets",
           "description": "Count of packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -14268,6 +14544,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -14328,6 +14608,10 @@
         {
           "name": "proxy-status"
         }
+      ],
+      "commands": [
+        "reset-html",
+        "setup"
       ]
     },
     {
@@ -14590,6 +14874,9 @@
           "name": "uptime",
           "description": "Current session time for this IP address"
         }
+      ],
+      "commands": [
+        "reset-counters"
       ]
     },
     {
@@ -14766,6 +15053,10 @@
         {
           "name": "hits"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -14894,6 +15185,9 @@
         {
           "name": "uptime"
         }
+      ],
+      "commands": [
+        "kill-connections"
       ]
     },
     {
@@ -15446,6 +15740,10 @@
         {
           "name": "rate-limited"
         }
+      ],
+      "commands": [
+        "pause",
+        "resume"
       ]
     },
     {
@@ -15504,6 +15802,9 @@
         {
           "name": "rate-up"
         }
+      ],
+      "commands": [
+        "reset-counters"
       ]
     },
     {
@@ -15771,6 +16072,11 @@
         {
           "name": "src-address"
         }
+      ],
+      "commands": [
+        "clear-cache",
+        "monitor",
+        "reset-html"
       ]
     },
     {
@@ -15822,6 +16128,10 @@
         {
           "name": "hits"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -15869,6 +16179,10 @@
         {
           "name": "hits"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -15916,6 +16230,10 @@
         {
           "name": "hits"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -16056,6 +16374,9 @@
         {
           "name": "vpn"
         }
+      ],
+      "commands": [
+        "check"
       ]
     },
     {
@@ -16454,6 +16775,11 @@
           "name": "strong-crypto",
           "bool": true
         }
+      ],
+      "commands": [
+        "export-host-key",
+        "import-host-key",
+        "regenerate-host-key"
       ]
     },
     {
@@ -16553,6 +16879,9 @@
         {
           "name": "sampling-space"
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -17015,6 +17344,10 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "release",
+        "renew"
       ]
     },
     {
@@ -17097,6 +17430,10 @@
         {
           "name": "invalid"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -17338,6 +17675,10 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "make-static",
+        "send-reconfigure"
       ]
     },
     {
@@ -17622,6 +17963,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -17859,6 +18204,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -18054,6 +18403,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -18224,6 +18577,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -19044,6 +19401,10 @@
         {
           "name": "packets"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -19305,6 +19666,9 @@
         {
           "name": "session"
         }
+      ],
+      "commands": [
+        "reoptimize"
       ]
     },
     {
@@ -19902,6 +20266,10 @@
           "name": "total-rate",
           "description": "Total data rate in bits/s"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -19998,6 +20366,10 @@
           "name": "rate",
           "description": "Data rate in bits/s"
         }
+      ],
+      "commands": [
+        "reset-counters",
+        "reset-counters-all"
       ]
     },
     {
@@ -20276,6 +20648,10 @@
         {
           "name": "status"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -20292,6 +20668,10 @@
         {
           "name": "vrf"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -22456,6 +22836,10 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "rpki-check",
+        "rpki-query"
       ]
     },
     {
@@ -22618,6 +23002,9 @@
         {
           "name": "vrf"
         }
+      ],
+      "commands": [
+        "send-trap"
       ]
     },
     {
@@ -22829,6 +23216,9 @@
           "name": "set-system-time",
           "bool": true
         }
+      ],
+      "commands": [
+        "monitor"
       ]
     },
     {
@@ -22880,6 +23270,9 @@
         {
           "name": "use-fan"
         }
+      ],
+      "commands": [
+        "detect-fans"
       ]
     },
     {
@@ -22951,6 +23344,11 @@
           "name": "qkd-total-keys-received",
           "description": "total number of received keys"
         }
+      ],
+      "commands": [
+        "qkd-get-key",
+        "qkd-get-key-with-ids",
+        "qkd-get-status"
       ]
     },
     {
@@ -23142,6 +23540,9 @@
         {
           "name": "managed"
         }
+      ],
+      "commands": [
+        "clear"
       ]
     },
     {
@@ -23179,6 +23580,9 @@
         {
           "name": "vrf"
         }
+      ],
+      "commands": [
+        "reset-freq-drift"
       ]
     },
     {
@@ -23306,6 +23710,9 @@
           "name": "user",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "force-check"
       ]
     },
     {
@@ -23345,6 +23752,12 @@
         {
           "name": "mode"
         }
+      ],
+      "commands": [
+        "cancel",
+        "check-for-updates",
+        "download",
+        "install"
       ]
     },
     {
@@ -23482,6 +23895,9 @@
         {
           "name": "usb-mode"
         }
+      ],
+      "commands": [
+        "power-reset"
       ]
     },
     {
@@ -23601,6 +24017,9 @@
           "name": "run-count",
           "description": "Usage counter"
         }
+      ],
+      "commands": [
+        "run"
       ]
     },
     {
@@ -23672,6 +24091,12 @@
         {
           "name": "version"
         }
+      ],
+      "commands": [
+        "beep",
+        "monitor",
+        "rtc",
+        "self-test"
       ]
     },
     {
@@ -23845,6 +24270,9 @@
         {
           "name": "vrf"
         }
+      ],
+      "commands": [
+        "send"
       ]
     },
     {
@@ -24305,6 +24733,11 @@
           "name": "secrets",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "discover",
+        "ping",
+        "ssh"
       ]
     },
     {
@@ -24381,6 +24814,9 @@
         {
           "name": "sms-storage"
         }
+      ],
+      "commands": [
+        "send"
       ]
     },
     {
@@ -24486,6 +24922,12 @@
           "name": "streaming-server",
           "description": "A.B.C.D (IP address)"
         }
+      ],
+      "commands": [
+        "quick",
+        "save",
+        "start",
+        "stop"
       ]
     },
     {
@@ -24507,6 +24949,13 @@
         {
           "name": "test-id"
         }
+      ],
+      "commands": [
+        "inject",
+        "inject-pcap",
+        "quick",
+        "start",
+        "stop"
       ]
     },
     {
@@ -25001,6 +25450,9 @@
           "name": "username",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "reset-tr069-config"
       ]
     },
     {
@@ -25050,6 +25502,10 @@
         {
           "name": "last-logged-in"
         }
+      ],
+      "commands": [
+        "expire-password",
+        "recursive-print"
       ]
     },
     {
@@ -25079,6 +25535,10 @@
           "name": "use-profiles",
           "bool": true
         }
+      ],
+      "commands": [
+        "generate-report",
+        "monitor"
       ]
     },
     {
@@ -25163,6 +25623,12 @@
           "name": "db-path",
           "description": "string value"
         }
+      ],
+      "commands": [
+        "load",
+        "migrate-legacy-db",
+        "optimize-db",
+        "save"
       ]
     },
     {
@@ -25381,6 +25847,10 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "monitor",
+        "reset-counters"
       ]
     },
     {
@@ -25424,6 +25894,11 @@
         {
           "name": "about"
         }
+      ],
+      "commands": [
+        "add-batch-users",
+        "generate-voucher",
+        "monitor"
       ]
     },
     {
