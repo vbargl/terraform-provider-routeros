@@ -74,6 +74,15 @@ func generatedConfig(t *testing.T, r *generatedObject, config map[string]string,
 			*target = s.Raw
 		}
 	}
+	if r.menu == dnsStaticMenu {
+		for target, raw := range map[*tftypes.Value]tftypes.Value{&cfg.Raw: cfg.Raw, &plan.Raw: plan.Raw, &prior.Raw: prior.Raw} {
+			state := tfsdk.State{Schema: schema.Schema, Raw: raw}
+			if diags := state.SetAttribute(t.Context(), path.Root("refresh_parent_ids"), types.SetNull(types.StringType)); diags.HasError() {
+				t.Fatal(diags)
+			}
+			*target = state.Raw
+		}
+	}
 	return cfg, plan, prior
 }
 
@@ -462,5 +471,101 @@ func TestDNSRecordChangesFlushTheCache(t *testing.T) {
 	if created.Diagnostics.HasError() || deleted.Diagnostics.HasError() ||
 		!slices.Equal(commands, []string{"/ip/dns/static/add", "/ip/dns/static/print", "/ip/dns/cache/flush", "/ip/dns/static/print", "/ip/dns/static/remove", "/ip/dns/cache/flush"}) {
 		t.Fatalf("unexpected commands: %v %v %v", commands, created.Diagnostics, deleted.Diagnostics)
+	}
+}
+
+func TestDNSOrderingLifecycle(t *testing.T) {
+	parent := map[string]string{".id": "*B", "name": "example.test", "address": "192.0.2.1", "match-subdomain": "true"}
+	child := map[string]string{".id": "*A", "name": "child.example.test", "address": "192.0.2.2", "regexp": "old"}
+	rows := []map[string]string{parent}
+	var writes [][]string
+	r := generatedResource(t, "ip_dns_static", runFunc(func(_ context.Context, words ...string) ([]map[string]string, string, error) {
+		switch words[0] {
+		case "/ip/dns/static/print":
+			return rows, "", nil
+		case "/ip/dns/static/add":
+			if !slices.Contains(words, "=place-before=*B") {
+				t.Fatalf("missing create anchor: %v", words)
+			}
+			rows = []map[string]string{child, parent}
+			writes = append(writes, words)
+			return nil, "*A", nil
+		case "/ip/dns/static/move":
+			if !slices.Equal(words, []string{"/ip/dns/static/move", "=numbers=*A", "=destination=*B"}) {
+				t.Fatalf("bad move: %v", words)
+			}
+			rows = []map[string]string{child, parent}
+		case "/ip/dns/static/set":
+			if !slices.Contains(words, "=regexp=") {
+				t.Fatalf("bad clear: %v", words)
+			}
+			delete(child, "regexp")
+		case "/ip/dns/cache/flush":
+		default:
+			t.Fatalf("unexpected command: %v", words)
+		}
+		writes = append(writes, words)
+		return nil, "", nil
+	}))
+	config := map[string]string{"name": "child.example.test", "address": "192.0.2.2", "place_before": "*B"}
+	cfg, plan, _ := generatedConfig(t, r, config, nil)
+	created := resource.CreateResponse{State: tfsdk.State{Schema: plan.Schema, Raw: tftypes.NewValue(plan.Schema.Type().TerraformType(t.Context()), nil)}}
+	r.Create(t.Context(), resource.CreateRequest{Config: cfg, Plan: plan}, &created)
+	if created.Diagnostics.HasError() {
+		t.Fatal(created.Diagnostics)
+	}
+	if len(writes) != 2 || writes[1][0] != "/ip/dns/cache/flush" {
+		t.Fatalf("create did not flush: %v", writes)
+	}
+	var anchor types.String
+	created.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if anchor.ValueString() != "*B" {
+		t.Fatalf("create position: %v", anchor)
+	}
+	// An external writer puts the parent first. Refresh must expose drift.
+	rows = []map[string]string{parent, child}
+	refreshed := resource.ReadResponse{State: created.State}
+	r.Read(t.Context(), resource.ReadRequest{State: created.State}, &refreshed)
+	if refreshed.Diagnostics.HasError() {
+		t.Fatal(refreshed.Diagnostics)
+	}
+	refreshed.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if !anchor.IsNull() {
+		t.Fatalf("order drift hidden: %v", anchor)
+	}
+	state := map[string]string{"id": "*A", "name": "child.example.test", "address": "192.0.2.2", "regexp": "old"}
+	cfg, plan, prior := generatedConfig(t, r, config, state)
+	writes = nil
+	updated := resource.UpdateResponse{State: prior}
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: prior}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 2 || writes[0][0] != "/ip/dns/static/move" || writes[1][0] != "/ip/dns/cache/flush" {
+		t.Fatalf("order-only update must move then flush without set: %v", writes)
+	}
+	updated.State.GetAttribute(t.Context(), path.Root("place_before"), &anchor)
+	if anchor.ValueString() != "*B" {
+		t.Fatalf("move position: %v", anchor)
+	}
+	// Reapply does not move again or change unmanaged fields.
+	writes = nil
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: updated.State}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 1 || writes[0][0] != "/ip/dns/cache/flush" {
+		t.Fatalf("reapply writes: %v", writes)
+	}
+	// Clearing regexp still uses the menu's empty-value set semantics.
+	config["regexp"] = ""
+	cfg, plan, prior = generatedConfig(t, r, config, state)
+	writes = nil
+	r.Update(t.Context(), resource.UpdateRequest{Config: cfg, Plan: plan, State: prior}, &updated)
+	if updated.Diagnostics.HasError() {
+		t.Fatal(updated.Diagnostics)
+	}
+	if len(writes) != 2 || writes[0][0] != "/ip/dns/static/set" || writes[1][0] != "/ip/dns/cache/flush" {
+		t.Fatalf("clear writes: %v", writes)
 	}
 }

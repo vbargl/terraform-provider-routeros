@@ -117,7 +117,7 @@ var patterns = map[string]struct {
 var sensitive = regexp.MustCompile(`(password|passphrase|secrets?|(^|-)key(-[0-9])?|key-val)$`)
 
 var reserved = map[string]bool{
-	"id": true, "place_before": true, "connection": true, "count": true, "depends_on": true,
+	"id": true, "place_before": true, "refresh_parent_ids": true, "connection": true, "count": true, "depends_on": true,
 	"for_each": true, "lifecycle": true, "provider": true, "provisioner": true,
 }
 
@@ -497,7 +497,11 @@ func writeDocs(version string, menus []generated, dir string) error {
 		fmt.Fprintf(&page, "---\npage_title: \"routeros_%s (Resource)\"\ndescription: %q\n---\n\n", menu.Name, summary)
 		fmt.Fprintf(&page, "%s\n\n# routeros_%s (Resource)\n\n%s\n\n", docMarker, menu.Name, summary)
 		fmt.Fprintf(&page, "This resource is generated from the RouterOS %s command tree. ", version)
-		page.WriteString("Every attribute is an optional RouterOS string. Attributes that you set are managed. ")
+		if menu.Path == "/ip/dns/static" {
+			page.WriteString("RouterOS properties are optional strings; `refresh_parent_ids` is an optional set of IDs. Attributes that you set are managed. ")
+		} else {
+			page.WriteString("Every attribute is an optional RouterOS string. Attributes that you set are managed. ")
+		}
 		page.WriteString("Attributes that you omit take the router's value and are not changed. Removing an attribute from the configuration stops managing it and leaves the router value. ")
 		page.WriteString("Set an attribute to an empty string to clear it on the router.\n\n")
 		if menu.Singleton {
@@ -510,6 +514,9 @@ func writeDocs(version string, menus []generated, dir string) error {
 				page.WriteString("Set `place_before` to the ID of an object that must appear later in the same menu. Omit it to leave the position unmanaged.\n\n")
 			}
 		}
+		if menu.Path == "/ip/dns/static" {
+			page.WriteString("RouterOS can retain stale DNS matchers after a move. `place_before` alone does not guarantee resolver precedence. Opt in with `refresh_parent_ids` referencing managed parents or the permission output of `routeros_ip_dns_static_record` with `can_refresh = true`. Observing a data source never writes to the router. Only authorized, enabled static records after this record are refreshed by reasserting their current name or regexp; their other values and disabled state are unchanged. Cache flush still follows the write. Use an anchored regexp child when overriding a match-subdomain parent; plain-name precedence is not guaranteed.\n\n")
+		}
 		page.WriteString("Settings that carry passwords, keys or other secrets are not part of the resource.\n\n")
 		page.WriteString("| Attribute | RouterOS property | Description |\n| --- | --- | --- |\n")
 		for index, field := range menu.Fields {
@@ -517,6 +524,9 @@ func writeDocs(version string, menus []generated, dir string) error {
 		}
 		if menu.Ordered && !menu.Singleton {
 			page.WriteString("| `place_before` | | ID of an object that must appear later in the same menu. |\n")
+		}
+		if menu.Path == "/ip/dns/static" {
+			page.WriteString("| `refresh_parent_ids` | | Optional set of authorized parent IDs to refresh after an ordered write. Requires `place_before`. |\n")
 		}
 		page.WriteString("| `id` | | RouterOS object ID. Computed. |\n\n## Import\n\n")
 		if menu.Singleton {

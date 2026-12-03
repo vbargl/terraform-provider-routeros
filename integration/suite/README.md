@@ -23,3 +23,15 @@ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure nixpkgs#terraform nixpkgs#qemu nixpkgs
 Pass fixture names to run only those. `--keep` leaves the CHR and the work directory in place for debugging; stop it with the PID in `qemu.pid` and remove the directory afterwards.
 
 Add a menu to `schema/resources.json` only together with a fixture that passes here.
+
+## DNS ordering regressions
+
+Run `run.nu dns-ordering dns-ordering-data dns-ordering-create` to test the explicit parent-refresh permission modes. The first fixture uses `refresh_parent_ids` referencing managed parents; the second observes parents with `routeros_ip_dns_static_record` data sources and consumes their permission sets only when `can_refresh = true`; the third creates the child before its parent from the start and updates its TTL without changing order.
+
+Each fixture has two overlapping enabled parents, an anchored-regexp child, a disabled parent and a sentinel. Real UDP DNS queries verify the parent answer before ordering, the child answer after an order-only update (or anchored create), the parent answer after external order drift, and the child answer after reconciliation. DNS drift is forced by a separate lab API writer that moves only the child and reasserts its matcher; merely changing to a different anchor already later in the list would not force a move. Clean plans, import and destroy are required as for other fixtures. The disabled parent remains disabled.
+
+All three fixtures passed on fresh disposable CHR **7.25.1 and 7.25.2**. The suite remains pinned to 7.25.2; the 7.25.1 run used only the alternate CHR filename/version/checksum recorded in [the investigation](dns-ordering-findings.md). Both VMs and their temporary credentials were removed. No production router was changed.
+
+The data-source fixture verifies that observation alone leaves the original parent DNS answer unchanged before the child is ordered. Unit tests cover the false/omitted `can_refresh` output, read-only behavior even when true, selectors, duplicate names and dynamic records.
+
+Parent refresh remains **off by default**, with no provider-wide allowlist. The unapproved child-only workaround is not disguised as a repair: placement and cache flush alone still do not guarantee precedence over a match-subdomain parent. A plain-name child is not a substitute for the anchored regexp in these tests. See [the provider documentation](../../docs/index.md#explicit-dns-parent-refresh) for the opt-in boundary and examples.

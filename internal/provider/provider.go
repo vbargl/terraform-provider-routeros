@@ -122,6 +122,7 @@ func (*routerProvider) Resources(context.Context) []func() resource.Resource {
 func (*routerProvider) DataSources(context.Context) []func() datasource.DataSource {
 	result := []func() datasource.DataSource{
 		func() datasource.DataSource { return &dynamicLeases{} },
+		func() datasource.DataSource { return &dnsStaticRecord{} },
 		func() datasource.DataSource { return &deviceMode{} },
 		func() datasource.DataSource { return &systemPackage{} },
 	}

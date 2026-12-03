@@ -43,7 +43,7 @@ def fetch [name: string, cache: string] {
 def start-chr [work: string, ports: record] {
   (^qemu-system-x86_64 -enable-kvm -m 1024 -smp 2
     -drive $"file=($work)/disk.img,format=raw,if=virtio"
-    -nic $"user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:($ports.api)-:8728,hostfwd=tcp:127.0.0.1:($ports.ssl)-:8729"
+    -nic $"user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:($ports.api)-:8728,hostfwd=tcp:127.0.0.1:($ports.ssl)-:8729,hostfwd=udp:127.0.0.1:($ports.dns)-:53"
     -display none -serial $"file:($work)/serial.log" -pidfile $"($work)/qemu.pid" -daemonize)
 }
 
@@ -105,27 +105,38 @@ def check-clean [contents: string, secrets: list<string>] {
 }
 
 # Runs create, re-plan, update, drift, import and destroy for one fixture.
-def check-fixture [work: string, name: string, secrets: list<string>] {
+def check-fixture [work: string, name: string, secrets: list<string>, ports: record] {
   let options = $suite | path join fixtures $name suite.nuon | if ($in | path exists) { open $in } else { {} }
   let allowed = $options | get -o import_changes | default []
+  let dns_ordering = $name in ["dns-ordering" "dns-ordering-data" "dns-ordering-create"]
   let dir = prepare $work $name
   cd $dir
   print $"== ($name)"
 
   tf apply -auto-approve -var step=create | ignore
   clean-plan create $"($name) after create"
+  if $name == "dns-ordering-create" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" } else if $name in ["dns-ordering" "dns-ordering-data"] { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
   tf apply -auto-approve -var step=update | ignore
   clean-plan update $"($name) after update"
+  if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
   print "   create, update: ok"
 
   if not ($options | get -o skip_drift | default false) {
-    # Change the managed values through a second state copy.
-    cp terraform.tfstate external.tfstate
-    tf apply -auto-approve -state=external.tfstate -var step=drift | ignore
+    # Simulate an external writer; ordinary value drift uses a second state copy.
+    if $dns_ordering {
+      # An external writer forces an actual move; changing to an anchor
+      # already later in the list would not constitute order drift.
+      lab $work $ports dns-drift
+    } else {
+      cp terraform.tfstate external.tfstate
+      tf apply -auto-approve -state=external.tfstate -var step=drift | ignore
+    }
+    if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
     let drift = tf-exit plan -detailed-exitcode -var step=update
     require ($drift.exit_code == 2) $"($name): expected Terraform to detect out-of-band changes"
     tf apply -auto-approve -var step=update | ignore
     clean-plan update $"($name) after reconciling drift"
+    if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
     rm -f external.tfstate external.tfstate.backup
     print "   drift: ok"
   }
@@ -167,7 +178,7 @@ def main [
   let cache = $suite | path join .cache
   mkdir $cache
   let work = ^mktemp -d | str trim
-  let ports = {api: $api, ssl: $ssl}
+  let ports = {api: $api, ssl: $ssl, dns: ($ssl + 1)}
   try {
     mkdir ($work | path join bin) ($work | path join lab) ($work | path join fixtures)
     ^chmod 700 ($work | path join lab)
@@ -213,7 +224,7 @@ def main [
       TF_VAR_policy_password: ($secrets | get 3)
     } {
       hide-env -i TF_LOG TF_LOG_CORE TF_LOG_PROVIDER TF_LOG_PATH
-      for name in $selected { check-fixture $work $name $secrets }
+      for name in $selected { check-fixture $work $name $secrets $ports }
     }
   } catch {|failure|
     if not $keep {

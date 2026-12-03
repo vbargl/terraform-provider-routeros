@@ -228,6 +228,9 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 				PlanModifiers: stringModifiers(f, []planmodifier.String{stringplanmodifier.UseStateForUnknown()})}
 		}
 	}
+	if r.menu == dnsStaticMenu {
+		attributes["refresh_parent_ids"] = schema.SetAttribute{Optional: true, ElementType: types.StringType, Description: "Explicit IDs of static DNS parent records whose existing name or regexp may be reasserted in list order after this resource is written. Use references to managed parent resources. Requires place_before. Disabled and dynamic records are never refreshed."}
+	}
 	r.lifecycleSchema(attributes)
 	if r.ordered() {
 		attributes["place_before"] = schema.StringAttribute{Optional: true, Description: "ID of an object that must appear later in the same menu. Omit to leave position unmanaged."}
@@ -699,6 +702,28 @@ func (r *generatedObject) write(ctx context.Context, config tfsdk.Config, plan t
 		return
 	}
 	r.store(ctx, state, plan, id, row, omitted, diagnostics)
+	if r.menu == dnsStaticMenu {
+		var parents, before types.Set
+		diagnostics.Append(plan.GetAttribute(ctx, path.Root("refresh_parent_ids"), &parents)...)
+		diagnostics.Append(state.SetAttribute(ctx, path.Root("refresh_parent_ids"), parents)...)
+		if prior != nil {
+			diagnostics.Append(prior.GetAttribute(ctx, path.Root("refresh_parent_ids"), &before)...)
+		}
+		changed := command == "add" || len(words) > minimum || len(clears) > 0 || needsMove || !parents.Equal(before)
+		if prior != nil {
+			var priorAnchor types.String
+			diagnostics.Append(prior.GetAttribute(ctx, path.Root("place_before"), &priorAnchor)...)
+			changed = changed || !anchor.Equal(priorAnchor)
+		}
+		if changed && !anchor.IsNull() && !diagnostics.HasError() {
+			if err := r.refreshDNSParents(ctx, id, parents); err != nil {
+				// Keep an unsatisfied anchor in state so refresh/reapply retries even
+				// though the visible API order may already be correct.
+				diagnostics.Append(state.SetAttribute(ctx, path.Root("place_before"), types.StringNull())...)
+				diagnostics.AddError("Refresh DNS parent matchers", err.Error())
+			}
+		}
+	}
 }
 
 // writeOnly returns the word that sends a write-only value, or "" when it is
@@ -826,6 +851,9 @@ func (r *generatedObject) ValidateConfig(ctx context.Context, req resource.Valid
 		if !anchor.IsNull() && !anchor.IsUnknown() && !objectID.MatchString(anchor.ValueString()) {
 			resp.Diagnostics.AddAttributeError(path.Root("place_before"), "Invalid position anchor", "Supply a RouterOS object ID or omit this attribute.")
 		}
+	}
+	if r.menu == dnsStaticMenu {
+		r.validateDNSParents(ctx, req.Config, &resp.Diagnostics)
 	}
 	if r.lifecycle != nil {
 		var running types.String
