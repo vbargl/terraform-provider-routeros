@@ -1,0 +1,44 @@
+# DNS ordering: API position is not resolver convergence
+
+## Scope
+
+These are disposable x86 CHR observations, not production RB5009 tests. No production router was changed. The provider must write only its own DNS static object; refreshing other static entries, even by setting their existing values, is outside the approved resource boundary.
+
+Tested images from the official MikroTik HTTPS download service:
+
+- CHR 7.25.2: `chr-7.25.2.img.zip`, SHA-256 `b0df0acb3f2070fb94d9e30bd8a8566bb622034786bb4f759f837cf2aa05bacb` (suite default).
+- CHR 7.25.1: `chr-7.25.1.img.zip`, SHA-256 `c78e8e24ca78d7f13496140e600702df07fe5c57d1a5d6d025654c8476ed2ed2` (same firmware version as the reported production router).
+
+The 7.25.1 check used the same runner and fixture, substituting only the CHR version, image filename and checksum. No extra packages were installed.
+
+## Reproduction
+
+Run `integration/suite/run.nu dns-ordering` as described in the suite README. The parent is `name=ordering.test address=192.0.2.1 match-subdomain=yes`; the child is `regexp=^child[.]ordering[.]test$ address=192.0.2.2`. The update changes only the child's `place_before` to the parent's ID. The API row dump confirms child before parent, and the Terraform plan is clean.
+
+Queries use a Go resolver with a custom UDP dialer directly to the CHR's loopback-only QEMU port forward, not the host resolver. Both A and AAAA lookups may be issued by `LookupHost`; the assertion checks the returned IPv4 address. The anchored regexp uses `[.]` to avoid CLI/HCL escape ambiguity. Disabling the parent in the disposable lab yields the child address, confirming that the pattern and query path work.
+
+## Observed results
+
+On fresh CHR 7.25.1 and 7.25.2, the update still returns **192.0.2.1** after the provider's move and cache flush. Additional child-only operations followed by cache flush did not repair the answer:
+
+- Set the child's current name and regexp to their existing values.
+- Disable the child, then restore its original enabled state.
+- Remove and recreate the child with `place-before` in the add command.
+
+On 7.25.2, changing the child to another equivalent anchored regexp or to a name with `match-subdomain=yes` also failed. The latter is not a suitable workaround anyway: it expands the intended match scope. RouterOS rejects simultaneous nonempty name and regexp.
+
+On 7.25.1, `set place-before=...` is rejected as an unknown parameter, and `/ip/dns/cache/all/flush` does not exist. Re-setting the child's A type and address also left the parent answer unchanged.
+
+A cold restart of the already ordered 7.25.2 lab repaired the anchored-regexp child, but not the plain-name child. Both child-alone baselines pass.
+
+## Effective lab-only operation, not an approved provider fix
+
+On 7.25.2, setting the parent's name to the **same current value**, then flushing the cache, repaired the anchored-regexp child answer without disabling any record. A probe that reasserted the existing name or regexp of enabled records from the moved child to the end of the list, in API order, also passed forward/backward ordering queries with multiple overlapping matchers and a disabled record. Disabled records were skipped.
+
+This suggests resolver matcher registration order differs from API row order, but it does not establish RouterOS internals or guarantee behavior on other configurations. It also writes outside the child resource's ownership. This operation was explicitly rejected for the provider and has **not** been implemented. Child recreation alone is not a solution.
+
+## External evidence and release gate
+
+The [current official DNS manual](https://manual.mikrotik.com/docs/network-management/dns/#more-record-types-and-regular-expressions) says list order does not decide the answer when static entries overlap, specifically mentioning `match-subdomain=yes`. The [community reproduction](https://forum.mikrotik.com/t/order-of-static-dns-entries-with-subdomains/179541) reports the same child/parent refresh asymmetry; this is supporting context, not a substitute for the live checks above.
+
+The desired-answer assertion remains failing. API ordering and green CI are not a functional DNS fix. Do not publish this PR as a solution to parent shadowing. A safe next implementation needs either supported RouterOS behavior that converges with child-only writes, or an explicitly approved DNS design without this overlap. There is no verified child-only workaround in this investigation.
