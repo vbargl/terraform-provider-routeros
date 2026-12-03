@@ -14,6 +14,7 @@
 package main
 
 import (
+	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
@@ -29,6 +30,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -44,6 +46,8 @@ func main() {
 	dir := flags.String("dir", "", "directory for the CA and passwords")
 	_ = flags.Parse(os.Args[2:])
 	switch os.Args[1] {
+	case "dns-check":
+		fail(checkDNS(*api, *dir, flags.Args()))
 	case "bootstrap":
 		fail(bootstrap(*api, *dir))
 	case "install":
@@ -276,5 +280,38 @@ func deviceMode(api, dir string, features []string) error {
 	go func() { _, _ = client.RunArgs(words) }()
 	time.Sleep(5 * time.Second)
 	fmt.Println("lab: device-mode update requested; restart the CHR to confirm")
+	return nil
+}
+
+// checkDNS queries the disposable CHR through its loopback UDP forward.
+func checkDNS(api, dir string, args []string) error {
+	client, err := dial(api, dir)
+	if err != nil {
+		return err
+	}
+	defer client.Close()
+	rows, err := client.Run("/ip/dns/static/print", "=.proplist=.id,name,address,match-subdomain,disabled,regexp")
+	if err != nil {
+		return err
+	}
+	for _, row := range rows.Re {
+		fmt.Println("   DNS static:", row.Map)
+	}
+	if len(args) != 2 {
+		return errors.New("dns-check requires endpoint and expected IPv4 address")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	resolver := &net.Resolver{PreferGo: true, Dial: func(ctx context.Context, _, _ string) (net.Conn, error) {
+		return (&net.Dialer{}).DialContext(ctx, "udp", args[0])
+	}}
+	addresses, err := resolver.LookupHost(ctx, "child.ordering.test")
+	if err != nil {
+		return err
+	}
+	if !slices.Contains(addresses, args[1]) {
+		return fmt.Errorf("DNS returned %v, want %s", addresses, args[1])
+	}
+	fmt.Println("   DNS answer:", args[1])
 	return nil
 }

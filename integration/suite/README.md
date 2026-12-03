@@ -23,3 +23,11 @@ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure nixpkgs#terraform nixpkgs#qemu nixpkgs
 Pass fixture names to run only those. `--keep` leaves the CHR and the work directory in place for debugging; stop it with the PID in `qemu.pid` and remove the directory afterwards.
 
 Add a menu to `schema/resources.json` only together with a fixture that passes here.
+
+## DNS ordering regression
+
+The `dns-ordering` fixture starts with a `match-subdomain=yes` parent ahead of an anchored-regexp child. A real UDP DNS query must return the parent address. The update changes only `place_before`; the next query must return the child address. External-state drift moves the child behind the parent, and reconciliation restores the child answer. Each stage also requires a clean Terraform plan, followed by import and destroy checks.
+
+The fixture deliberately uses an anchored regexp. On fresh CHR 7.25.2, both exact-name and anchored-regexp children still returned the parent after an order-only move and cache flush, despite a clean plan and confirmed API row order. The anchored-regexp child alone resolves correctly. Refreshing only the child's current name/regexp or disabling and restoring it did not repair the answer; a cold restart did for the regexp child. The plain-name child still returned the parent after cold restart. Re-enabling the parent also repaired the answer in a diagnostic lab run, but this is not a proposed production workaround.
+
+**Known failing live regression:** the child-answer assertion after the first move currently fails on fresh CHR 7.25.2. Do not treat successful unit tests or an ordered API row dump as proof of DNS convergence. The fixture retains the desired assertion to expose this blocker. No RouterOS 7.25.1 / RB5009 production behavior has been validated here.
