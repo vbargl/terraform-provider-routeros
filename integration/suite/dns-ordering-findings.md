@@ -31,6 +31,21 @@ On 7.25.1, `set place-before=...` is rejected as an unknown parameter, and `/ip/
 
 A cold restart of the already ordered 7.25.2 lab repaired the anchored-regexp child, but not the plain-name child. Both child-alone baselines pass.
 
+## Numeric destination comparison
+
+Fresh CHR 7.25.1 and 7.25.2 were each tested with the child initially last, after the parent and sentinel. Before any provider order update, the probe sent:
+
+```text
+/ip/dns/static/move =numbers=*3 =destination=0
+/ip/dns/cache/flush
+```
+
+In both versions, API row order changed from `parent (*1), sentinel (*2), child (*3)` to `child (*3), parent (*1), sentinel (*2)`. This was a real move, not the previously rejected move-before-self operation. A direct UDP query still returned the parent's **192.0.2.1**, not the child's **192.0.2.2**.
+
+The probe then moved only the child back behind the parent, verified the parent answer, and moved the child before the parent using `destination=*1`. API row order was again correct but the DNS answer was still the parent. Thus the numeric destination did not repair the resolver on either firmware version.
+
+A separate diagnostic with numeric `numbers=1` did not select the child at the current printed index 1: the before/after ID dump showed the sentinel moving instead. This is not counted as a child-ordering test, and is another reason not to substitute printed numeric selections for object IDs. The probe logged failed DNS assertions explicitly; its normal process exit was diagnostic completion, not a passing DNS regression. Both disposable VMs and their temporary credentials were removed.
+
 ## Effective lab-only operation, not an approved provider fix
 
 On 7.25.2, setting the parent's name to the **same current value**, then flushing the cache, repaired the anchored-regexp child answer without disabling any record. A probe that reasserted the existing name or regexp of enabled records from the moved child to the end of the list, in API order, also passed forward/backward ordering queries with multiple overlapping matchers and a disabled record. Disabled records were skipped.
