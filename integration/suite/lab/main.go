@@ -289,7 +289,7 @@ func checkDNS(api, dir string, args []string) error {
 	if err != nil {
 		return err
 	}
-	defer client.Close()
+	defer func() { _ = client.Close() }()
 	rows, err := client.Run("/ip/dns/static/print", "=.proplist=.id,name,address,match-subdomain,disabled,regexp")
 	if err != nil {
 		return err
