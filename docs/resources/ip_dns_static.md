@@ -13,6 +13,8 @@ This resource is generated from the RouterOS 7.25.2 command tree. Every attribut
 
 Dynamic objects cannot be managed or imported.
 
+Set `place_before` to the ID of an object that must appear later in the same menu. Omit it to leave the position unmanaged.
+
 Settings that carry passwords, keys or other secrets are not part of the resource.
 
 | Attribute | RouterOS property | Description |
@@ -36,6 +38,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `text` | `text` | string value |
 | `ttl` | `ttl` | Time To Live |
 | `type` | `type` |  |
+| `place_before` | | ID of an object that must appear later in the same menu. |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

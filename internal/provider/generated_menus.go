@@ -216,7 +216,7 @@ var generatedMenus = []generatedMenu{
 			{attr: "verify_doh_cert", field: "verify-doh-cert", kind: boolField, description: ""},
 			{attr: "vrf", field: "vrf", kind: textField, description: ""},
 		}},
-	{name: "ip_dns_static", menu: "/ip/dns/static", pattern: listPattern, dynamic: true, strict: false, id: "", description: "", checks: []string(nil),
+	{name: "ip_dns_static", menu: "/ip/dns/static", pattern: orderedListPattern, dynamic: true, strict: false, id: "", description: "", checks: []string(nil),
 		afterWrite: "/ip/dns/cache/flush",
 		fields: []generatedField{
 			{attr: "address", field: "address", kind: textField, description: "IP address"},
