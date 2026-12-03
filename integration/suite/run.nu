@@ -108,14 +108,14 @@ def check-clean [contents: string, secrets: list<string>] {
 def check-fixture [work: string, name: string, secrets: list<string>, ports: record] {
   let options = $suite | path join fixtures $name suite.nuon | if ($in | path exists) { open $in } else { {} }
   let allowed = $options | get -o import_changes | default []
-  let dns_ordering = $name in ["dns-ordering" "dns-ordering-optin" "dns-ordering-create"]
+  let dns_ordering = $name in ["dns-ordering" "dns-ordering-data" "dns-ordering-create"]
   let dir = prepare $work $name
   cd $dir
   print $"== ($name)"
 
   tf apply -auto-approve -var step=create | ignore
   clean-plan create $"($name) after create"
-  if $name == "dns-ordering-create" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" } else if $name in ["dns-ordering" "dns-ordering-optin"] { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
+  if $name == "dns-ordering-create" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" } else if $name in ["dns-ordering" "dns-ordering-data"] { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
   tf apply -auto-approve -var step=update | ignore
   clean-plan update $"($name) after update"
   if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }

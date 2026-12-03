@@ -17,7 +17,6 @@ type commandRunner interface {
 }
 
 type routerClient struct {
-	dnsRefreshDomains  map[string]bool
 	address            string
 	tlsConfig          *tls.Config
 	username, password string

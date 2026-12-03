@@ -6,7 +6,6 @@ import (
 	"crypto/x509"
 	"net"
 	"os"
-	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/ephemeral"
@@ -24,12 +23,11 @@ func New(version string) func() provider.Provider {
 }
 
 type providerConfig struct {
-	DNSStaticRefreshParentDomains types.Set    `tfsdk:"dns_static_refresh_parent_domains"`
-	Address                       types.String `tfsdk:"address"`
-	CACertFile                    types.String `tfsdk:"ca_cert_file"`
-	EphemeralAccess               types.Bool   `tfsdk:"ephemeral_access"`
-	Username                      types.String `tfsdk:"username"`
-	Password                      types.String `tfsdk:"password"`
+	Address         types.String `tfsdk:"address"`
+	CACertFile      types.String `tfsdk:"ca_cert_file"`
+	EphemeralAccess types.Bool   `tfsdk:"ephemeral_access"`
+	Username        types.String `tfsdk:"username"`
+	Password        types.String `tfsdk:"password"`
 }
 
 func (p *routerProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
@@ -38,10 +36,9 @@ func (p *routerProvider) Metadata(_ context.Context, _ provider.MetadataRequest,
 
 func (*routerProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
-		"dns_static_refresh_parent_domains": schema.SetAttribute{Optional: true, ElementType: types.StringType, Description: "Explicitly permit reasserting the current name of enabled match-subdomain DNS static records in these domains after an ordered DNS write. Can write records outside Terraform state. Empty by default; does not change record values or disabled state."},
-		"address":                           schema.StringAttribute{Required: true, Description: "API-SSL host and port."},
-		"ca_cert_file":                      schema.StringAttribute{Optional: true, Description: "Additional trusted CA PEM file."},
-		"ephemeral_access":                  schema.BoolAttribute{Optional: true, Description: "Select the dedicated key-reading credentials and disable managed resources for this configuration."},
+		"address":          schema.StringAttribute{Required: true, Description: "API-SSL host and port."},
+		"ca_cert_file":     schema.StringAttribute{Optional: true, Description: "Additional trusted CA PEM file."},
+		"ephemeral_access": schema.BoolAttribute{Optional: true, Description: "Select the dedicated key-reading credentials and disable managed resources for this configuration."},
 		"username": schema.StringAttribute{
 			Optional:    true,
 			Description: "RouterOS account. Defaults to ROUTEROS_USERNAME, or ROUTEROS_EPHEMERAL_USERNAME with ephemeral_access.",
@@ -61,23 +58,8 @@ func (*routerProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if cfg.DNSStaticRefreshParentDomains.IsUnknown() || cfg.Address.IsUnknown() || cfg.CACertFile.IsUnknown() || cfg.EphemeralAccess.IsUnknown() || cfg.Username.IsUnknown() || cfg.Password.IsUnknown() {
+	if cfg.Address.IsUnknown() || cfg.CACertFile.IsUnknown() || cfg.EphemeralAccess.IsUnknown() || cfg.Username.IsUnknown() || cfg.Password.IsUnknown() {
 		resp.Diagnostics.AddError("Unknown RouterOS configuration", "API-SSL settings must be known before the provider is configured.")
-		return
-	}
-	domains := map[string]bool{}
-	if !cfg.DNSStaticRefreshParentDomains.IsNull() {
-		var names []types.String
-		resp.Diagnostics.Append(cfg.DNSStaticRefreshParentDomains.ElementsAs(ctx, &names, false)...)
-		for _, name := range names {
-			if name.IsUnknown() || name.IsNull() || strings.TrimSpace(name.ValueString()) != name.ValueString() || dnsDomain(name.ValueString()) == "" {
-				resp.Diagnostics.AddError("Invalid DNS refresh domain", "Supply known nonempty DNS parent domain names.")
-				continue
-			}
-			domains[dnsDomain(name.ValueString())] = true
-		}
-	}
-	if resp.Diagnostics.HasError() {
 		return
 	}
 	address := cfg.Address.ValueString()
@@ -101,11 +83,10 @@ func (*routerProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		prefix = "ROUTEROS_EPHEMERAL_"
 	}
 	client := &routerClient{
-		address:           address,
-		dnsRefreshDomains: domains,
-		tlsConfig:         tlsConfig,
-		username:          credential(cfg.Username, prefix+"USERNAME"),
-		password:          credential(cfg.Password, prefix+"PASSWORD"),
+		address:   address,
+		tlsConfig: tlsConfig,
+		username:  credential(cfg.Username, prefix+"USERNAME"),
+		password:  credential(cfg.Password, prefix+"PASSWORD"),
 	}
 	if client.username == "" || client.password == "" {
 		resp.Diagnostics.AddError("Missing RouterOS credentials",
@@ -141,6 +122,7 @@ func (*routerProvider) Resources(context.Context) []func() resource.Resource {
 func (*routerProvider) DataSources(context.Context) []func() datasource.DataSource {
 	result := []func() datasource.DataSource{
 		func() datasource.DataSource { return &dynamicLeases{} },
+		func() datasource.DataSource { return &dnsStaticRecord{} },
 		func() datasource.DataSource { return &deviceMode{} },
 		func() datasource.DataSource { return &systemPackage{} },
 	}

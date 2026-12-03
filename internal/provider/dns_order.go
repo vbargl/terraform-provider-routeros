@@ -13,8 +13,6 @@ import (
 
 const dnsStaticMenu = "/ip/dns/static"
 
-func dnsDomain(name string) string { return strings.ToLower(strings.TrimSuffix(name, ".")) }
-
 func (r *generatedObject) validateDNSParents(ctx context.Context, config tfsdk.Config, diagnostics *diag.Diagnostics) {
 	var parents types.Set
 	diagnostics.Append(config.GetAttribute(ctx, path.Root("refresh_parent_ids"), &parents)...)
@@ -55,7 +53,7 @@ func (r *generatedObject) refreshDNSParents(ctx context.Context, id string, pare
 			ids[strings.ToUpper(value.ValueString())] = true
 		}
 	}
-	if len(ids) == 0 && len(r.dnsRefreshDomains) == 0 {
+	if len(ids) == 0 {
 		return nil
 	}
 	rows, _, err := r.client.run(ctx, dnsStaticMenu+"/print", "=.proplist=.id,name,regexp,match-subdomain,disabled,dynamic")
@@ -92,8 +90,7 @@ func (r *generatedObject) refreshDNSParents(ctx context.Context, id string, pare
 		}
 	}
 	for i, row := range rows[index:] {
-		domainAllowed := r.dnsRefreshDomains[dnsDomain(row["name"])] && enabledFlag(row["match-subdomain"])
-		if (i != 0 && !ids[strings.ToUpper(row[".id"])] && !domainAllowed) || enabledFlag(row["disabled"]) || enabledFlag(row["dynamic"]) {
+		if (i != 0 && !ids[strings.ToUpper(row[".id"])]) || enabledFlag(row["disabled"]) || enabledFlag(row["dynamic"]) {
 			continue
 		}
 		field := "name"

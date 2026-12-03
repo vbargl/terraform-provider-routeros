@@ -46,7 +46,6 @@ func TestDNSRefreshPermissionAndScope(t *testing.T) {
 	if len(writes) != 0 {
 		t.Fatal("default permission wrote another record")
 	}
-	r.dnsRefreshDomains = map[string]bool{"example.test": true}
 	// The set order is irrelevant; API order governs matcher re-registration.
 	if err := r.refreshDNSParents(t.Context(), "*A", dnsParentSet(t, "*D", "*B", "*C", "*0")); err != nil {
 		t.Fatal(err)
@@ -143,28 +142,6 @@ func TestDNSRefreshFailureRetryAndReapply(t *testing.T) {
 	}
 }
 
-func TestDNSRefreshProviderConfiguration(t *testing.T) {
-	cfg := providerConfig{Username: types.StringValue("lab"), Password: types.StringValue("not-a-real-password")}
-	client, resp := configureCredentials(t, cfg)
-	if resp.Diagnostics.HasError() {
-		t.Fatal(resp.Diagnostics)
-	}
-	if len(client.dnsRefreshDomains) != 0 {
-		t.Fatal("DNS parent refresh enabled by default")
-	}
-	cfg.DNSStaticRefreshParentDomains = dnsParentSet(t, "Example.TEST.")
-	client, resp = configureCredentials(t, cfg)
-	if resp.Diagnostics.HasError() {
-		t.Fatal(resp.Diagnostics)
-	}
-	r := generatedResource(t, "ip_dns_static", nil)
-	configured := resource.ConfigureResponse{}
-	r.Configure(t.Context(), resource.ConfigureRequest{ProviderData: client}, &configured)
-	if !r.dnsRefreshDomains["example.test"] || r.menuLock == nil {
-		t.Fatal("permission/lock not propagated to resource")
-	}
-}
-
 func TestDNSRefreshConfigurationValidation(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
@@ -190,11 +167,5 @@ func TestDNSRefreshConfigurationValidation(t *testing.T) {
 				t.Fatal("invalid refresh configuration accepted")
 			}
 		})
-	}
-	for _, domain := range []string{"", ".", " trailing.test "} {
-		_, resp := configureCredentials(t, providerConfig{Username: types.StringValue("lab"), Password: types.StringValue("not-a-real-password"), DNSStaticRefreshParentDomains: dnsParentSet(t, domain)})
-		if !resp.Diagnostics.HasError() {
-			t.Fatalf("invalid refresh domain accepted: %q", domain)
-		}
 	}
 }

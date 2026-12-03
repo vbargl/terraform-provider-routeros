@@ -50,19 +50,27 @@ RouterOS values are strings, including numeric settings and `yes` / `no` flags. 
 
 ## Explicit DNS parent refresh
 
-On tested RouterOS 7.25.1 and 7.25.2, moving a static DNS record can leave the resolver's matcher order stale even after cache flush. DNS parent refresh is **off by default**. To permit refreshing specific parent domains, configure an allowlist:
+On tested RouterOS 7.25.1 and 7.25.2, moving a static DNS record can leave the resolver's matcher order stale even after cache flush. Parent refresh is **off by default** and has no provider-wide permission setting.
+
+For an observed, unmanaged parent, select one record and explicitly grant refresh permission:
 
 ```hcl
-provider "routeros" {
-  address                           = "router.example.net:8729"
-  ca_cert_file                      = "/etc/ssl/local/router-ca.pem"
-  dns_static_refresh_parent_domains = ["barglici.net"]
+data "routeros_ip_dns_static_record" "parent" {
+  name        = "barglici.net"
+  can_refresh = true
+}
+
+resource "routeros_ip_dns_static" "child" {
+  regexp             = "^kanzo[.]barglici[.]net$"
+  address            = "192.0.2.2"
+  place_before       = data.routeros_ip_dns_static_record.parent.id
+  refresh_parent_ids = data.routeros_ip_dns_static_record.parent.refresh_parent_ids
 }
 ```
 
-This authorizes reasserting the **current** name of enabled static records with `match-subdomain=yes` in those domains, including records outside Terraform state. Only authorized records after an ordered DNS resource are refreshed, in router list order. No parent settings, IDs, positions or disabled flags are changed. Dynamic and disabled parents are not refreshed. The provider also reasserts the ordered resource's own matcher, then flushes the cache. Rebuilding a broad parent matcher can affect answers for its other matching queries even though its stored configuration is unchanged.
+The data source never manages or writes the record, including during plan/refresh. `can_refresh` defaults to false and exports an empty permission set unless explicitly true. It has no effect unless the child consumes that output. Select by `id` instead of `name` for regexp parents or ambiguous names. Current readable values are available in `properties`.
 
-For parents explicitly managed in Terraform, use resource references instead; the provider allowlist is not required:
+For parents explicitly managed in Terraform, use resource references directly:
 
 ```hcl
 resource "routeros_ip_dns_static" "parent" {
@@ -79,8 +87,8 @@ resource "routeros_ip_dns_static" "child" {
 }
 ```
 
-`refresh_parent_ids` is an explicit write permission for those IDs, not automatic ownership detection. It can also authorize a parent expressed as a regexp. All IDs must identify static records in the same DNS menu. References establish parent-before-child dependencies without a reverse dependency or cycle. Omitted permissions never authorize writing other records, even if they happen to be managed elsewhere in the configuration.
+`refresh_parent_ids` is explicit write permission for those IDs, not automatic ownership detection. All IDs must identify static records in the same DNS menu. References establish parent-before-child dependencies without a reverse dependency or cycle. Omitted permissions never authorize writing other records, even if they happen to be managed elsewhere in the configuration. For multiple observed parents, combine their permission sets with `setunion`.
 
-Authorize every overlapping parent that needs to be refreshed. Permission does not extend to other matching records. Use an anchored-regexp child for this case: plain-name precedence over a match-subdomain parent is not guaranteed. Refresh occurs after an anchored create or update, including order drift repair and changes to `refresh_parent_ids`; a clean reapply does not rewrite parent matchers. Changing only provider configuration does not schedule Terraform resource updates. Inspect the resource plan when enabling this feature on an already ordered record.
+After an anchored create or update, the resource reasserts its own current name or regexp, then the authorized enabled parents that follow it, in router list order, before flushing the cache. Parent IDs, positions, other properties and disabled flags are unchanged; disabled and dynamic parents are not refreshed. Rebuilding a broad parent matcher can affect answers for its other matching queries even though its stored configuration is unchanged.
 
-If matcher refresh fails, the operation returns an error and records `place_before` as unsatisfied so that refresh/reapply retries rather than trusting visible API order. Cache flush is not reported as a successful repair after a failed matcher refresh. See the [disposable CHR findings](../integration/suite/dns-ordering-findings.md) for the investigated failure and scope.
+Authorize every overlapping parent that needs to be refreshed. Permission does not extend to other matching records. Use an anchored-regexp child for this case: plain-name precedence over a match-subdomain parent is not guaranteed. Order drift repair and changes to `refresh_parent_ids` trigger the repair; clean reapply does not rewrite parent matchers. If matcher refresh fails, the operation returns an error and records `place_before` as unsatisfied so that refresh/reapply retries rather than trusting visible API order. See the [disposable CHR findings](../integration/suite/dns-ordering-findings.md) for the investigated failure and scope.

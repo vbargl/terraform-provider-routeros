@@ -139,7 +139,6 @@ func (m generatedMenu) field(name string) (generatedField, bool) {
 }
 
 type generatedObject struct {
-	dnsRefreshDomains map[string]bool
 	generatedMenu
 	client   commandRunner
 	menuLock *sync.Mutex
@@ -250,7 +249,6 @@ func (r *generatedObject) Schema(_ context.Context, _ resource.SchemaRequest, re
 func (r *generatedObject) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	r.client, _ = req.ProviderData.(commandRunner)
 	if client, ok := req.ProviderData.(*routerClient); ok && r.ordered() {
-		r.dnsRefreshDomains = client.dnsRefreshDomains
 		r.menuLock = orderedMenuLock(client.address, r.menu)
 	}
 }

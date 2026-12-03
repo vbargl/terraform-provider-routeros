@@ -515,7 +515,7 @@ func writeDocs(version string, menus []generated, dir string) error {
 			}
 		}
 		if menu.Path == "/ip/dns/static" {
-			page.WriteString("RouterOS can retain stale DNS matchers after a move. `place_before` alone does not guarantee resolver precedence. Opt in with `refresh_parent_ids` referencing managed parents, or the provider's `dns_static_refresh_parent_domains` allowlist. Only authorized, enabled static records after this record are refreshed by reasserting their current name or regexp; their other values and disabled state are unchanged. Cache flush still follows the write. Use an anchored regexp child when overriding a match-subdomain parent; plain-name precedence is not guaranteed.\n\n")
+			page.WriteString("RouterOS can retain stale DNS matchers after a move. `place_before` alone does not guarantee resolver precedence. Opt in with `refresh_parent_ids` referencing managed parents or the permission output of `routeros_ip_dns_static_record` with `can_refresh = true`. Observing a data source never writes to the router. Only authorized, enabled static records after this record are refreshed by reasserting their current name or regexp; their other values and disabled state are unchanged. Cache flush still follows the write. Use an anchored regexp child when overriding a match-subdomain parent; plain-name precedence is not guaranteed.\n\n")
 		}
 		page.WriteString("Settings that carry passwords, keys or other secrets are not part of the resource.\n\n")
 		page.WriteString("| Attribute | RouterOS property | Description |\n| --- | --- | --- |\n")
