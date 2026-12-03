@@ -1,1 +1,1 @@
-{import_changes: [place_before]}
+{import_changes: [place_before refresh_parent_ids]}

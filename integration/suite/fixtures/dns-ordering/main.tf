@@ -5,7 +5,7 @@ resource "routeros_ip_dns" "settings" {
 resource "routeros_ip_dns_static" "sentinel" {
   name       = "sentinel.ordering.test"
   address    = "192.0.2.4"
-  depends_on = [routeros_ip_dns_static.parent]
+  depends_on = [routeros_ip_dns_static.disabled_parent]
 }
 
 resource "routeros_ip_dns_static" "parent" {
@@ -14,9 +14,25 @@ resource "routeros_ip_dns_static" "parent" {
   match_subdomain = "yes"
 }
 
+resource "routeros_ip_dns_static" "outer_parent" {
+  name            = "test"
+  address         = "192.0.2.5"
+  match_subdomain = "yes"
+  depends_on      = [routeros_ip_dns_static.parent]
+}
+
+resource "routeros_ip_dns_static" "disabled_parent" {
+  name            = "ordering.test"
+  address         = "192.0.2.6"
+  match_subdomain = "yes"
+  disabled        = "yes"
+  depends_on      = [routeros_ip_dns_static.outer_parent]
+}
+
 resource "routeros_ip_dns_static" "child" {
-  name         = ""
-  address      = "192.0.2.2"
-  regexp       = "^child[.]ordering[.]test$"
-  place_before = local.step == 1 ? routeros_ip_dns_static.parent.id : (local.step == 2 ? routeros_ip_dns_static.sentinel.id : null)
+  name               = ""
+  address            = "192.0.2.2"
+  regexp             = "^child[.]ordering[.]test$"
+  refresh_parent_ids = local.step == 0 ? null : [routeros_ip_dns_static.parent.id, routeros_ip_dns_static.outer_parent.id, routeros_ip_dns_static.disabled_parent.id]
+  place_before       = local.step == 0 ? null : routeros_ip_dns_static.parent.id
 }

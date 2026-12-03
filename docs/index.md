@@ -60,7 +60,7 @@ provider "routeros" {
 }
 ```
 
-This authorizes reasserting the **current** name of enabled static records with `match-subdomain=yes` in those domains, including records outside Terraform state. Only authorized records after an ordered DNS resource are refreshed, in router list order. No parent settings, IDs, positions or disabled flags are changed. Dynamic and disabled parents are not refreshed. The provider also reasserts the ordered resource's own matcher, then flushes the cache.
+This authorizes reasserting the **current** name of enabled static records with `match-subdomain=yes` in those domains, including records outside Terraform state. Only authorized records after an ordered DNS resource are refreshed, in router list order. No parent settings, IDs, positions or disabled flags are changed. Dynamic and disabled parents are not refreshed. The provider also reasserts the ordered resource's own matcher, then flushes the cache. Rebuilding a broad parent matcher can affect answers for its other matching queries even though its stored configuration is unchanged.
 
 For parents explicitly managed in Terraform, use resource references instead; the provider allowlist is not required:
 

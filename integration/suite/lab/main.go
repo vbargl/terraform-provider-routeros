@@ -4,6 +4,8 @@
 //	lab install -api 127.0.0.1:PORT -dir DIR FILE.npk...
 //	lab device-mode -api 127.0.0.1:PORT -dir DIR container
 //	lab wait -api 127.0.0.1:PORT -dir DIR
+//	lab dns-check -api 127.0.0.1:PORT -dir DIR DNS-ENDPOINT EXPECTED-IP
+//	lab dns-drift -api 127.0.0.1:PORT -dir DIR
 //
 // bootstrap sets a random admin password, creates a CA and a server
 // certificate for localhost, enables API-SSL with it and adds the accounts
@@ -39,13 +41,15 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail(errors.New("usage: lab bootstrap|install|device-mode|wait -api ADDR -dir DIR"))
+		fail(errors.New("usage: lab bootstrap|install|device-mode|wait|dns-check|dns-drift -api ADDR -dir DIR"))
 	}
 	flags := flag.NewFlagSet(os.Args[1], flag.ExitOnError)
 	api := flags.String("api", "", "plain API address of the CHR")
 	dir := flags.String("dir", "", "directory for the CA and passwords")
 	_ = flags.Parse(os.Args[2:])
 	switch os.Args[1] {
+	case "dns-drift":
+		fail(driftDNS(*api, *dir))
 	case "dns-check":
 		fail(checkDNS(*api, *dir, flags.Args()))
 	case "bootstrap":
@@ -314,4 +318,37 @@ func checkDNS(api, dir string, args []string) error {
 	}
 	fmt.Println("   DNS answer:", args[1])
 	return nil
+}
+
+// driftDNS is an external writer restricted to the disposable DNS fixture.
+func driftDNS(api, dir string) error {
+	client, err := dial(api, dir)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = client.Close() }()
+	rows, err := client.Run("/ip/dns/static/print", "=.proplist=.id,name,regexp")
+	if err != nil {
+		return err
+	}
+	var child, sentinel string
+	for _, row := range rows.Re {
+		if row.Map["regexp"] == "^child[.]ordering[.]test$" {
+			child = row.Map[".id"]
+		}
+		if row.Map["name"] == "sentinel.ordering.test" {
+			sentinel = row.Map[".id"]
+		}
+	}
+	if child == "" || sentinel == "" {
+		return errors.New("disposable DNS fixture not found")
+	}
+	if _, err := client.Run("/ip/dns/static/move", "=numbers="+child, "=destination="+sentinel); err != nil {
+		return err
+	}
+	if _, err := client.Run("/ip/dns/static/set", "=.id="+child, "=regexp=^child[.]ordering[.]test$"); err != nil {
+		return err
+	}
+	_, err = client.Run("/ip/dns/cache/flush")
+	return err
 }

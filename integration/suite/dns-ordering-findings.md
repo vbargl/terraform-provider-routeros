@@ -2,7 +2,7 @@
 
 ## Scope
 
-These are disposable x86 CHR observations, not production RB5009 tests. No production router was changed. The provider must write only its own DNS static object; refreshing other static entries, even by setting their existing values, is outside the approved resource boundary.
+These are disposable x86 CHR observations, not production RB5009 tests. No production router was changed. The initial investigation required child-only writes. The user subsequently approved explicit opt-in parent refresh; the implemented permission boundary is described below. Without that opt-in, the provider still writes only its own DNS static object.
 
 Tested images from the official MikroTik HTTPS download service:
 
@@ -46,14 +46,20 @@ The probe then moved only the child back behind the parent, verified the parent 
 
 A separate diagnostic with numeric `numbers=1` did not select the child at the current printed index 1: the before/after ID dump showed the sentinel moving instead. This is not counted as a child-ordering test, and is another reason not to substitute printed numeric selections for object IDs. The probe logged failed DNS assertions explicitly; its normal process exit was diagnostic completion, not a passing DNS regression. Both disposable VMs and their temporary credentials were removed.
 
-## Effective lab-only operation, not an approved provider fix
+## Effective lab operation and subsequent explicit opt-in
 
 On 7.25.2, setting the parent's name to the **same current value**, then flushing the cache, repaired the anchored-regexp child answer without disabling any record. A probe that reasserted the existing name or regexp of enabled records from the moved child to the end of the list, in API order, also passed forward/backward ordering queries with multiple overlapping matchers and a disabled record. Disabled records were skipped.
 
-This suggests resolver matcher registration order differs from API row order, but it does not establish RouterOS internals or guarantee behavior on other configurations. It also writes outside the child resource's ownership. This operation was explicitly rejected for the provider and has **not** been implemented. Child recreation alone is not a solution.
+This suggests resolver matcher registration order differs from API row order, but it does not establish RouterOS internals or guarantee behavior on other configurations. An automatic whole-suffix refresh was initially rejected because it writes outside the child resource's ownership. Child recreation alone is not a solution.
+
+The later approved implementation is narrower than that prototype: the provider reasserts the child's own matcher and only explicitly authorized enabled static parents that follow it. Authorization is either by `refresh_parent_ids` on the child (for example references to managed parent resources), or by the provider's `dns_static_refresh_parent_domains` allowlist for name-based match-subdomain parents. Parents before the child, unauthorized records, disabled records and dynamic records are not refreshed. Current name/regexp values are reasserted in API order; no disabled flags or other properties are written.
 
 ## External evidence and release gate
 
 The [current official DNS manual](https://manual.mikrotik.com/docs/network-management/dns/#more-record-types-and-regular-expressions) says list order does not decide the answer when static entries overlap, specifically mentioning `match-subdomain=yes`. The [community reproduction](https://forum.mikrotik.com/t/order-of-static-dns-entries-with-subdomains/179541) reports the same child/parent refresh asymmetry; this is supporting context, not a substitute for the live checks above.
 
-The desired-answer assertion remains failing. API ordering and green CI are not a functional DNS fix. Do not publish this PR as a solution to parent shadowing. A safe next implementation needs either supported RouterOS behavior that converges with child-only writes, or an explicitly approved DNS design without this overlap. There is no verified child-only workaround in this investigation.
+The original child-only desired-answer assertion remains a known failure mode; there is no verified child-only workaround. The explicit opt-in implementation now passes real DNS assertions on fresh CHR 7.25.1 and 7.25.2 in all three fixtures (`dns-ordering`, `dns-ordering-optin`, `dns-ordering-create`). These cover managed-parent IDs, provider domain permission, anchored creation, ordinary field update, order-only update, forced external order drift, repair, clean reapply, import and destroy, with two enabled overlapping parents and a disabled parent. No restart or parent disable/enable is used.
+
+Unit tests additionally enforce the default no-parent-write policy, precise permission scope and API-order refresh (including regexp parents), rejection of invalid/missing/dynamic/self IDs, configuration validation, and retry after a failed matcher refresh despite already-correct visible row order. On refresh failure, state leaves `place_before` unsatisfied so that the next refresh/apply retries.
+
+This is a tested opt-in correction for the documented configurations, not a general RouterOS DNS precedence guarantee. Every relevant overlapping parent must be explicitly authorized, and the child must use an anchored regexp. Provider-option changes alone do not schedule a resource update. Publication still requires PR checks and explicit merge approval; no production router has been changed.

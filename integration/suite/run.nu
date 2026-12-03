@@ -108,28 +108,35 @@ def check-clean [contents: string, secrets: list<string>] {
 def check-fixture [work: string, name: string, secrets: list<string>, ports: record] {
   let options = $suite | path join fixtures $name suite.nuon | if ($in | path exists) { open $in } else { {} }
   let allowed = $options | get -o import_changes | default []
+  let dns_ordering = $name in ["dns-ordering" "dns-ordering-optin" "dns-ordering-create"]
   let dir = prepare $work $name
   cd $dir
   print $"== ($name)"
 
   tf apply -auto-approve -var step=create | ignore
   clean-plan create $"($name) after create"
-  if $name == "dns-ordering" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
+  if $name == "dns-ordering-create" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" } else if $name in ["dns-ordering" "dns-ordering-optin"] { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
   tf apply -auto-approve -var step=update | ignore
   clean-plan update $"($name) after update"
-  if $name == "dns-ordering" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
+  if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
   print "   create, update: ok"
 
   if not ($options | get -o skip_drift | default false) {
-    # Change the managed values through a second state copy.
-    cp terraform.tfstate external.tfstate
-    tf apply -auto-approve -state=external.tfstate -var step=drift | ignore
-    if $name == "dns-ordering" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
+    # Simulate an external writer; ordinary value drift uses a second state copy.
+    if $dns_ordering {
+      # An external writer forces an actual move; changing to an anchor
+      # already later in the list would not constitute order drift.
+      lab $work $ports dns-drift
+    } else {
+      cp terraform.tfstate external.tfstate
+      tf apply -auto-approve -state=external.tfstate -var step=drift | ignore
+    }
+    if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.1" }
     let drift = tf-exit plan -detailed-exitcode -var step=update
     require ($drift.exit_code == 2) $"($name): expected Terraform to detect out-of-band changes"
     tf apply -auto-approve -var step=update | ignore
     clean-plan update $"($name) after reconciling drift"
-    if $name == "dns-ordering" { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
+    if $dns_ordering { lab $work $ports dns-check $"127.0.0.1:($ports.dns)" "192.0.2.2" }
     rm -f external.tfstate external.tfstate.backup
     print "   drift: ok"
   }
