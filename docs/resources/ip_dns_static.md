@@ -9,11 +9,13 @@ description: "Manage objects in the RouterOS /ip/dns/static menu."
 
 Manage objects in the RouterOS /ip/dns/static menu.
 
-This resource is generated from the RouterOS 7.25.2 command tree. Every attribute is an optional RouterOS string. Attributes that you set are managed. Attributes that you omit take the router's value and are not changed. Removing an attribute from the configuration stops managing it and leaves the router value. Set an attribute to an empty string to clear it on the router.
+This resource is generated from the RouterOS 7.25.2 command tree. RouterOS properties are optional strings; `refresh_parent_ids` is an optional set of IDs. Attributes that you set are managed. Attributes that you omit take the router's value and are not changed. Removing an attribute from the configuration stops managing it and leaves the router value. Set an attribute to an empty string to clear it on the router.
 
 Dynamic objects cannot be managed or imported.
 
 Set `place_before` to the ID of an object that must appear later in the same menu. Omit it to leave the position unmanaged.
+
+RouterOS can retain stale DNS matchers after a move. `place_before` alone does not guarantee resolver precedence. Opt in with `refresh_parent_ids` referencing managed parents, or the provider's `dns_static_refresh_parent_domains` allowlist. Only authorized, enabled static records after this record are refreshed by reasserting their current name or regexp; their other values and disabled state are unchanged. Cache flush still follows the write. Use an anchored regexp child when overriding a match-subdomain parent; plain-name precedence is not guaranteed.
 
 Settings that carry passwords, keys or other secrets are not part of the resource.
 
@@ -39,6 +41,7 @@ Settings that carry passwords, keys or other secrets are not part of the resourc
 | `ttl` | `ttl` | Time To Live |
 | `type` | `type` |  |
 | `place_before` | | ID of an object that must appear later in the same menu. |
+| `refresh_parent_ids` | | Optional set of authorized parent IDs to refresh after an ordered write. Requires `place_before`. |
 | `id` | | RouterOS object ID. Computed. |
 
 ## Import

@@ -107,6 +107,7 @@ func TestTLSAuthenticationAndRedactedTrap(t *testing.T) {
 		config := tfsdk.State{Schema: schema.Schema}
 		if diagnostics := config.Set(t.Context(), providerConfig{
 			Address: types.StringValue(address), CACertFile: types.StringValue(caFile),
+			DNSStaticRefreshParentDomains: types.SetNull(types.StringType),
 		}); diagnostics.HasError() {
 			t.Fatal(diagnostics)
 		}

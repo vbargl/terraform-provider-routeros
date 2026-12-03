@@ -74,6 +74,15 @@ func generatedConfig(t *testing.T, r *generatedObject, config map[string]string,
 			*target = s.Raw
 		}
 	}
+	if r.menu == dnsStaticMenu {
+		for target, raw := range map[*tftypes.Value]tftypes.Value{&cfg.Raw: cfg.Raw, &plan.Raw: plan.Raw, &prior.Raw: prior.Raw} {
+			state := tfsdk.State{Schema: schema.Schema, Raw: raw}
+			if diags := state.SetAttribute(t.Context(), path.Root("refresh_parent_ids"), types.SetNull(types.StringType)); diags.HasError() {
+				t.Fatal(diags)
+			}
+			*target = state.Raw
+		}
+	}
 	return cfg, plan, prior
 }
 

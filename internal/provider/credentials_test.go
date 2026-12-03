@@ -16,6 +16,9 @@ func configureCredentials(t *testing.T, cfg providerConfig) (*routerClient, prov
 	if cfg.Address.IsNull() {
 		cfg.Address = types.StringValue("router.example:8729")
 	}
+	if cfg.DNSStaticRefreshParentDomains.ElementType(t.Context()) == nil {
+		cfg.DNSStaticRefreshParentDomains = types.SetNull(types.StringType)
+	}
 	config := tfsdk.State{Schema: schema.Schema}
 	if diagnostics := config.Set(t.Context(), cfg); diagnostics.HasError() {
 		t.Fatal(diagnostics)
